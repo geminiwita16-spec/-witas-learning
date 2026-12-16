@@ -233,7 +233,7 @@ body.punya-nav .wrap{ padding-bottom:96px; }
 #btn-simpan-soal{margin-bottom:12px}
 .v15-spacer-bawah{height:90px}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script></head><body>
-<div class="topbar"><div><h1>Wita's Learning <span style="font-size:11px;background:#16a34a;padding:2px 7px;border-radius:99px">ONLINE</span> <span id="label-versi" style="font-size:11px;background:#fff;color:#2563eb;padding:2px 7px;border-radius:99px;font-weight:900">V.58 Mode Perangkat</span></h1><p id="top-sub">📷 Instagram: @krisnagita97</p></div><button id="btn-segarkan" style="display:none;" type="button" onclick="segarkanAplikasi()" title="Muat ulang: ambil versi + data terbaru" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-right:8px">🔄 Segarkan</button><button type="button" onclick="logout()" id="btn-logout" class="hidden" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer">Keluar</button></div>
+<div class="topbar"><div><h1>Wita's Learning <span style="font-size:11px;background:#16a34a;padding:2px 7px;border-radius:99px">ONLINE</span> <span id="label-versi" style="font-size:11px;background:#fff;color:#2563eb;padding:2px 7px;border-radius:99px;font-weight:900">V.59 Mode Perangkat</span></h1><p id="top-sub">📷 Instagram: @krisnagita97</p></div><button id="btn-segarkan" style="display:none;" type="button" onclick="segarkanAplikasi()" title="Muat ulang: ambil versi + data terbaru" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-right:8px">🔄 Segarkan</button><button type="button" onclick="logout()" id="btn-logout" class="hidden" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer">Keluar</button></div>
 <div class="wrap">
 <div id="js-status">Memuat...</div>
 <div id="online-status">⏳ Menghubungkan ke Supabase...</div>
@@ -604,13 +604,16 @@ function supaKoleksi(nama){
   q.onSnapshot = function(cb, errCb){
     var jalan = true;
     async function tarik(){
-      if(!window.__SYNC_GURU_OK) return; // V.58: cuma Guru yg boleh tarik
-      if(document.hidden) return; // V.58 Mode Perangkat: tab sembunyi = berhenti narik
+      // V.59: tarikan PERTAMA selalu boleh (buat ngisi daftar pas Guru baru login).
+      // Tarikan ke-2 dst cuma boleh kalau Guru pencet Segarkan.
+      if(!window.__TARIK_AWAL_DONE){ window.__TARIK_AWAL_DONE = true; }
+      else if(!window.__SYNC_GURU_OK) return;
+      if(document.hidden) return; // V.59 Mode Perangkat: tab sembunyi = berhenti narik
       try{ var snap = await q.get(); if(jalan) cb(snap); }
       catch(e){ if(jalan && errCb) errCb(e); }
     }
     tarik();
-    var timer = null /* V.58: polling MATI - hanya sync manual Guru */; // V.58 Mode Perangkat: poll 60 detik + pause saat tab sembunyi, tabel cuma digambar ulang kalau data berubah
+    var timer = null /* V.58: polling MATI - hanya sync manual Guru */; // V.59 Mode Perangkat: poll 60 detik + pause saat tab sembunyi, tabel cuma digambar ulang kalau data berubah
     return function(){ jalan = false; clearInterval(timer); };
   };
   q.add = async function(data){
@@ -1943,7 +1946,7 @@ function cekTesSudahHariIni(materiJudul, subbabJudul, tesId){
 function segarkanAplikasi(){
   /* V.58: Segarkan HANYA Guru - variabel asli: peran */
   if(typeof peran!=="undefined" && peran!=="guru"){ try{ alert("Tombol Segarkan hanya untuk Guru."); }catch(e){} return; }
-  window.__SYNC_GURU_OK = true;
+  window.__SYNC_GURU_OK = true; try{ sessionStorage.setItem("wita_sync_sekali","1"); }catch(e){}
   setTimeout(function(){ window.__SYNC_GURU_OK = false; }, 30000); location.reload(); }
 function tampilkanVersi(){ try{ var lv=el("label-versi"); if(lv) lv.textContent=VERSI_APLIKASI; document.title="Wita’s Learning — "+VERSI_APLIKASI; }catch(e){} }
 function tanggalHariIniISO(){ var n=new Date(); return n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2); }
@@ -4119,6 +4122,8 @@ try{
 <div id="modal-preview-soal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:18px 12px;overflow-y:auto" onclick="if(event.target===this) tutupPreviewSoal()"><div style="background:#fff;border-radius:18px;width:100%;max-width:520px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,0.3);margin-top:20px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><h2 style="font-size:19px;margin:0">👁 Preview Soal — Seperti Siswa</h2><p id="preview-soal-meta" class="sub" style="text-align:left;margin:6px 0 0"></p></div><button type="button" class="btn btn-gray btn-small" onclick="tutupPreviewSoal()">Tutup</button></div><p class="hint" style="text-align:left;margin:10px 0 0">Ini tampilan persis yang siswa lihat saat tes. Klik opsi / ketik esai untuk coba, tidak tersimpan dan tidak masuk nilai.</p><div id="preview-soal-siswa" style="margin-top:14px"></div><div id="preview-soal-guru" style="margin-top:12px;background:#fffbeb;border:2px solid #fde68a;border-radius:12px;padding:12px"></div><div id="preview-soal-nav" style="display:flex;gap:8px;margin-top:14px"><button type="button" class="btn btn-gray" id="preview-btn-prev" onclick="geserPreviewSoal(-1)" style="flex:1">← Sebelumnya</button><button type="button" class="btn" id="preview-btn-next" onclick="geserPreviewSoal(1)" style="flex:1">Selanjutnya →</button></div><p class="hint" id="preview-soal-catatan" style="margin-top:10px"></p></div></div>
 
 <script>
+/* V.59 - Segarkan Guru = tarik 1x habis reload */
+  try{ if(sessionStorage.getItem("wita_sync_sekali")==="1"){ window.__SYNC_GURU_OK = true; sessionStorage.removeItem("wita_sync_sekali"); setTimeout(function(){ window.__SYNC_GURU_OK = false; }, 30000); } }catch(e){}
 /* V.58 - Segarkan hanya Guru, sembunyi di Login & Siswa */
 (function(){
   function aturSegarkan(){
