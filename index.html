@@ -233,7 +233,7 @@ body.punya-nav .wrap{ padding-bottom:96px; }
 #btn-simpan-soal{margin-bottom:12px}
 .v15-spacer-bawah{height:90px}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script></head><body>
-<div class="topbar"><div><h1>Wita's Learning <span style="font-size:11px;background:#16a34a;padding:2px 7px;border-radius:99px">ONLINE</span> <span id="label-versi" style="font-size:11px;background:#fff;color:#2563eb;padding:2px 7px;border-radius:99px;font-weight:900">V.56k</span></h1><p id="top-sub">📷 Instagram: @krisnagita97</p></div><button type="button" onclick="segarkanAplikasi()" title="Muat ulang: ambil versi + data terbaru" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-right:8px">🔄 Segarkan</button><button type="button" onclick="logout()" id="btn-logout" class="hidden" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer">Keluar</button></div>
+<div class="topbar"><div><h1>Wita's Learning <span style="font-size:11px;background:#16a34a;padding:2px 7px;border-radius:99px">ONLINE</span> <span id="label-versi" style="font-size:11px;background:#fff;color:#2563eb;padding:2px 7px;border-radius:99px;font-weight:900">V.58 Mode Perangkat</span></h1><p id="top-sub">📷 Instagram: @krisnagita97</p></div><button id="btn-segarkan" style="display:none;" type="button" onclick="segarkanAplikasi()" title="Muat ulang: ambil versi + data terbaru" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-right:8px">🔄 Segarkan</button><button type="button" onclick="logout()" id="btn-logout" class="hidden" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer">Keluar</button></div>
 <div class="wrap">
 <div id="js-status">Memuat...</div>
 <div id="online-status">⏳ Menghubungkan ke Supabase...</div>
@@ -604,11 +604,13 @@ function supaKoleksi(nama){
   q.onSnapshot = function(cb, errCb){
     var jalan = true;
     async function tarik(){
+      if(!window.__SYNC_GURU_OK) return; // V.58: cuma Guru yg boleh tarik
+      if(document.hidden) return; // V.58 Mode Perangkat: tab sembunyi = berhenti narik
       try{ var snap = await q.get(); if(jalan) cb(snap); }
       catch(e){ if(jalan && errCb) errCb(e); }
     }
     tarik();
-    var timer = setInterval(tarik, 5000); // V.56k - Opsi B: poll 5 detik, tabel cuma digambar ulang kalau data berubah
+    var timer = null /* V.58: polling MATI - hanya sync manual Guru */; // V.58 Mode Perangkat: poll 60 detik + pause saat tab sembunyi, tabel cuma digambar ulang kalau data berubah
     return function(){ jalan = false; clearInterval(timer); };
   };
   q.add = async function(data){
@@ -1938,7 +1940,11 @@ function cekTesSudahHariIni(materiJudul, subbabJudul, tesId){
 }
 /* V.56i/V.56j - Tombol Segarkan di atas: muat ulang halaman (versi + data terbaru).
    Aman dipencet kapan aja: kalau lagi tes, jawaban udah auto-save & bisa dilanjutin. */
-function segarkanAplikasi(){ location.reload(); }
+function segarkanAplikasi(){
+  /* V.58: Segarkan HANYA Guru */
+  if(typeof peranAktif!=="undefined" && peranAktif!=="guru" && peranAktif!=="Guru"){ try{ alert("Tombol Segarkan hanya untuk Guru."); }catch(e){} return; }
+  window.__SYNC_GURU_OK = true;
+  setTimeout(function(){ window.__SYNC_GURU_OK = false; }, 30000); location.reload(); }
 function tampilkanVersi(){ try{ var lv=el("label-versi"); if(lv) lv.textContent=VERSI_APLIKASI; document.title="Wita’s Learning — "+VERSI_APLIKASI; }catch(e){} }
 function tanggalHariIniISO(){ var n=new Date(); return n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2); }
 function hitungPermata(){ var d=ambilBintang(); return Math.max(0, Math.floor((d.total||0)/10)-(d.permata_pakai||0)); }
@@ -3190,9 +3196,67 @@ var pilihWorksheetId=null;
 function bukaPilihWorksheet(id){ var m=materiCache.find(function(x){return x.id===id}); var _sbWs=wsSubbabId?getSubbab(m,wsSubbabId):null; var bankWs=wsSubbabId?soalDiSubbab(m,wsSubbabId):(wsTestId?soalDiTes(m,wsTestId):(m.soal||[])); if(!m||bankWs.length===0){ alert("Materi '"+(m?m.judul:"")+"' belum ada soalnya"+(wsTestId?" di Tes ini.":"")+ " Buat soal dulu, baru bisa print worksheet."); return; } pilihWorksheetId=id; var pg=bankWs.filter(function(x){return jenisSoal(x)==="pg";}).length; var es=bankWs.filter(function(x){return jenisSoal(x)==="esai";}).length; var tesWs=getTes(m,wsTestId); el("pilih-ws-info").textContent=m.judul+(_sbWs?" • Sub Bab: "+_sbWs.judul:(tesWs?" • Tes: "+tesWs.nama:""))+" • Bank soal: "+bankWs.length+" soal (PG: "+pg+" • Esai: "+es+") — tidak mentok di 20, bisa buat sebanyak-banyaknya!"; var inpPG=el("pilih-ws-pg"); var inpEs=el("pilih-ws-esai"); if(inpPG){ inpPG.max=pg; inpPG.value=Math.min(pg,10); } if(inpEs){ inpEs.max=es; inpEs.value=0; } show("modal-pilih-worksheet"); }
 function tutupPilihWorksheet(){ hide("modal-pilih-worksheet"); pilihWorksheetId=null; }
 function downloadWorksheetPilihan(){ var jPG=el("pilih-ws-pg")?parseInt(el("pilih-ws-pg").value,10):0; var jEs=el("pilih-ws-esai")?parseInt(el("pilih-ws-esai").value,10):0; if(isNaN(jPG)) jPG=0; if(isNaN(jEs)) jEs=0; if(jPG<0) jPG=0; if(jEs<0) jEs=0; if(jPG===0 && jEs===0){ alert("Pilih dulu: PG atau Esai minimal 1. Contoh: PG 10 + Esai 5."); return; } var id=pilihWorksheetId; tutupPilihWorksheet(); downloadWorksheetPDF(id, jPG, jEs); }
-function bukaWorksheetPrint(id){ var m=materiCache.find(function(x){return x.id===id}); if(!m) return; var soalUrut=(m.soal||[]).filter(function(x){return jenisSoal(x)==="pg";}).concat((m.soal||[]).filter(function(x){return jenisSoal(x)==="esai";})); var mPrint2={judul:m.judul, kelas:m.kelas, mapel:m.mapel, soal:soalUrut}; var perPage=5; var chunks=[]; for(var i=0;i<soalUrut.length;i+=perPage) chunks.push(soalUrut.slice(i,i+perPage)); chunks.push("KUNCI"); var html="<html><head><meta charset='utf-8'><title>Wita’s Learning — V.1</title><style>@page{size:A4;margin:0}body{margin:0}</style></head><body>"; chunks.forEach(function(ch, idx){ html+=buildWorksheetPageHTML(mPrint2, ch==="KUNCI"?[]:ch, idx+1, chunks.length, ch==="KUNCI"); if(idx<chunks.length-1) html+='<div style="page-break-after:always"></div>'; }); html+="</body></html>"; var w=window.open("", "_blank"); w.document.write(html); w.document.close(); setTimeout(function(){ w.print(); }, 500); }
+function bukaWorksheetPrint(id){ var m=materiCache.find(function(x){return x.id===id}); if(!m) return; var soalUrut=(m.soal||[]).filter(function(x){return jenisSoal(x)==="pg";}).concat((m.soal||[]).filter(function(x){return jenisSoal(x)==="esai";})); var mPrint2={judul:m.judul, kelas:m.kelas, mapel:m.mapel, soal:soalUrut}; var perPage=5; var chunks=[]; for(var i=0;i<soalUrut.length;i+=perPage) chunks.push(soalUrut.slice(i,i+perPage)); chunks.push("KUNCI"); var html="<html><head><meta charset='utf-8'><title>Wita’s Learning — V.1</title><style>@page{size:A4;margin:0}body{margin:0}</style></head><body>"; chunks.forEach(function(ch, idx){ html+=buildWorksheetPageHTML(mPrint2, ch==="KUNCI"?[]:ch, idx+1, chunks.length, ch==="KUNCI"); if(idx<chunks.length-1) html+='<div style="page-break-after:always"></div>'; }); html+="
+<script>
+/* V.58 - Segarkan hanya Guru, sembunyi di Login & Siswa */
+(function(){
+  function peranSekarang(){
+    try{
+      if(typeof peranAktif!=="undefined" && peranAktif) return String(peranAktif).toLowerCase();
+      var h=document.body ? document.body.innerHTML : "";
+      if(document.getElementById('page-guru') && !document.getElementById('page-guru').classList.contains('hidden')) return 'guru';
+      return '';
+    }catch(e){ return ''; }
+  }
+  function aturSegarkan(){
+    var b=document.getElementById('btn-segarkan');
+    if(!b) return;
+    var p=peranSekarang();
+    // Hanya tampil kalau halaman guru aktif & peran guru
+    var guruPage=document.getElementById('page-guru');
+    var diGuru = guruPage && !guruPage.classList.contains('hidden');
+    var isGuru = (p==='guru' || p==='teacher' || diGuru);
+    b.style.display = isGuru ? '' : 'none';
+    // Status kecil: kalau bukan guru, pastikan tidak ada tombol segarkan lain yang kelihatan
+  }
+  // Cek berkala ringan (bukan polling Supabase, cuma cek tampilan tombol)
+  setInterval(aturSegarkan, 1000);
+  document.addEventListener('click', function(){ setTimeout(aturSegarkan, 200); });
+  window.aturSegarkan = aturSegarkan;
+})();
+</script>
+</body></html>"; var w=window.open("", "_blank"); w.document.write(html); w.document.close(); setTimeout(function(){ w.print(); }, 500); }
 function escapeHtmlWorksheet(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-function downloadWorksheetWord(id){ var m=materiCache.find(function(x){return x.id===id}); if(!m){ alert("Materi tidak ditemukan."); return; } if(!m.soal||m.soal.length===0){ alert("Materi '"+m.judul+"' belum ada soalnya. Buat soal dulu, baru bisa download worksheet."); return; } var abjad=["a","b","c","d"]; var htmlSoal=""; var pgW=(m.soal||[]).filter(function(x){return jenisSoal(x)==="pg";}); var esW=(m.soal||[]).filter(function(x){return jenisSoal(x)==="esai";}); if(pgW.length>0){ htmlSoal+='<p style="line-height:1.5;font-size:12pt"><b><u>Soal Pilihan Ganda</u></b></p>'; pgW.forEach(function(s, i){ htmlSoal+='<p style="line-height:1.5;margin:0 0 14px 0;font-size:12pt">'+(i+1)+'. '+escapeHtmlWorksheet(s.tanya)+'<br>'+abjad.map(function(huruf, j){ return huruf+'. &nbsp;'+escapeHtmlWorksheet((s.opsi||[])[j]||""); }).join('&nbsp;&nbsp;&nbsp;&nbsp;')+'</p>'; }); } if(esW.length>0){ htmlSoal+='<p style="line-height:1.5;font-size:12pt"><b><u>Soal Esai</u></b></p>'; esW.forEach(function(s, i){ htmlSoal+='<p style="line-height:1.5;margin:0 0 14px 0;font-size:12pt">'+(i+1)+'. '+escapeHtmlWorksheet(s.tanya)+'<br>Jawab : ................................................................................................................</p>'; }); } var htmlKunci=m.soal.map(function(s, i){ return (i+1)+'. '+(jenisSoal(s)==="esai"?("Esai - Acuan: "+(s.kunciEsai||"-")):["A","B","C","D"][s.kunci]); }).join('&nbsp;&nbsp;&nbsp;'); var html='<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Wita’s Learning — V.1</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>@page{size:A4;margin:2.54cm}body{font-family:"Times New Roman",serif;font-size:12pt;line-height:1.5}h1{font-size:16pt;text-align:center}</style></head><body><h1>'+escapeHtmlWorksheet(m.judul)+'</h1><p style="line-height:1.5">Nama &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: &hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;<br>No Absen &nbsp;: &hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;</p><p style="line-height:1.5"><b><u>Soal</u></b></p>'+htmlSoal+'<br style="page-break-before:always"><p style="line-height:1.5"><b><u>Kunci Jawaban (Untuk Guru - Jangan dibagikan ke siswa)</u></b></p><p style="line-height:1.5">'+htmlKunci+'</p><p style="line-height:1.5">Materi: '+escapeHtmlWorksheet(m.judul)+' &bull; Kelas: '+escapeHtmlWorksheet(m.kelas||"-")+' &bull; Mapel: '+escapeHtmlWorksheet(m.mapel||"-")+'</p></body></html>'; var blob=new Blob(['\ufeff', html], {type:'application/msword'}); var url=URL.createObjectURL(blob); var a=document.createElement("a"); a.href=url; a.download="Worksheet - "+m.judul+".doc"; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){ URL.revokeObjectURL(url); }, 2000); }
+function downloadWorksheetWord(id){ var m=materiCache.find(function(x){return x.id===id}); if(!m){ alert("Materi tidak ditemukan."); return; } if(!m.soal||m.soal.length===0){ alert("Materi '"+m.judul+"' belum ada soalnya. Buat soal dulu, baru bisa download worksheet."); return; } var abjad=["a","b","c","d"]; var htmlSoal=""; var pgW=(m.soal||[]).filter(function(x){return jenisSoal(x)==="pg";}); var esW=(m.soal||[]).filter(function(x){return jenisSoal(x)==="esai";}); if(pgW.length>0){ htmlSoal+='<p style="line-height:1.5;font-size:12pt"><b><u>Soal Pilihan Ganda</u></b></p>'; pgW.forEach(function(s, i){ htmlSoal+='<p style="line-height:1.5;margin:0 0 14px 0;font-size:12pt">'+(i+1)+'. '+escapeHtmlWorksheet(s.tanya)+'<br>'+abjad.map(function(huruf, j){ return huruf+'. &nbsp;'+escapeHtmlWorksheet((s.opsi||[])[j]||""); }).join('&nbsp;&nbsp;&nbsp;&nbsp;')+'</p>'; }); } if(esW.length>0){ htmlSoal+='<p style="line-height:1.5;font-size:12pt"><b><u>Soal Esai</u></b></p>'; esW.forEach(function(s, i){ htmlSoal+='<p style="line-height:1.5;margin:0 0 14px 0;font-size:12pt">'+(i+1)+'. '+escapeHtmlWorksheet(s.tanya)+'<br>Jawab : ................................................................................................................</p>'; }); } var htmlKunci=m.soal.map(function(s, i){ return (i+1)+'. '+(jenisSoal(s)==="esai"?("Esai - Acuan: "+(s.kunciEsai||"-")):["A","B","C","D"][s.kunci]); }).join('&nbsp;&nbsp;&nbsp;'); var html='<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Wita’s Learning — V.1</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>@page{size:A4;margin:2.54cm}body{font-family:"Times New Roman",serif;font-size:12pt;line-height:1.5}h1{font-size:16pt;text-align:center}</style></head><body><h1>'+escapeHtmlWorksheet(m.judul)+'</h1><p style="line-height:1.5">Nama &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: &hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;<br>No Absen &nbsp;: &hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;</p><p style="line-height:1.5"><b><u>Soal</u></b></p>'+htmlSoal+'<br style="page-break-before:always"><p style="line-height:1.5"><b><u>Kunci Jawaban (Untuk Guru - Jangan dibagikan ke siswa)</u></b></p><p style="line-height:1.5">'+htmlKunci+'</p><p style="line-height:1.5">Materi: '+escapeHtmlWorksheet(m.judul)+' &bull; Kelas: '+escapeHtmlWorksheet(m.kelas||"-")+' &bull; Mapel: '+escapeHtmlWorksheet(m.mapel||"-")+'</p>
+<script>
+/* V.58 - Segarkan hanya Guru, sembunyi di Login & Siswa */
+(function(){
+  function peranSekarang(){
+    try{
+      if(typeof peranAktif!=="undefined" && peranAktif) return String(peranAktif).toLowerCase();
+      var h=document.body ? document.body.innerHTML : "";
+      if(document.getElementById('page-guru') && !document.getElementById('page-guru').classList.contains('hidden')) return 'guru';
+      return '';
+    }catch(e){ return ''; }
+  }
+  function aturSegarkan(){
+    var b=document.getElementById('btn-segarkan');
+    if(!b) return;
+    var p=peranSekarang();
+    // Hanya tampil kalau halaman guru aktif & peran guru
+    var guruPage=document.getElementById('page-guru');
+    var diGuru = guruPage && !guruPage.classList.contains('hidden');
+    var isGuru = (p==='guru' || p==='teacher' || diGuru);
+    b.style.display = isGuru ? '' : 'none';
+    // Status kecil: kalau bukan guru, pastikan tidak ada tombol segarkan lain yang kelihatan
+  }
+  // Cek berkala ringan (bukan polling Supabase, cuma cek tampilan tombol)
+  setInterval(aturSegarkan, 1000);
+  document.addEventListener('click', function(){ setTimeout(aturSegarkan, 200); });
+  window.aturSegarkan = aturSegarkan;
+})();
+</script>
+</body></html>'; var blob=new Blob(['\ufeff', html], {type:'application/msword'}); var url=URL.createObjectURL(blob); var a=document.createElement("a"); a.href=url; a.download="Worksheet - "+m.judul+".doc"; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){ URL.revokeObjectURL(url); }, 2000); }
 function bukaMateri(id){
   materiAktifId=id; var m=materiCache.find(function(x){return x.id===id}); if(!m) return;
   el("detail-judul").textContent=m.judul; el("detail-desk").textContent="Kelas "+(m.kelas||"-")+" • "+(m.mapel||"-")+(m.desk?" • "+m.desk:"");
@@ -4111,4 +4175,33 @@ try{
 
 
 <div id="modal-preview-soal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:18px 12px;overflow-y:auto" onclick="if(event.target===this) tutupPreviewSoal()"><div style="background:#fff;border-radius:18px;width:100%;max-width:520px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,0.3);margin-top:20px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><h2 style="font-size:19px;margin:0">👁 Preview Soal — Seperti Siswa</h2><p id="preview-soal-meta" class="sub" style="text-align:left;margin:6px 0 0"></p></div><button type="button" class="btn btn-gray btn-small" onclick="tutupPreviewSoal()">Tutup</button></div><p class="hint" style="text-align:left;margin:10px 0 0">Ini tampilan persis yang siswa lihat saat tes. Klik opsi / ketik esai untuk coba, tidak tersimpan dan tidak masuk nilai.</p><div id="preview-soal-siswa" style="margin-top:14px"></div><div id="preview-soal-guru" style="margin-top:12px;background:#fffbeb;border:2px solid #fde68a;border-radius:12px;padding:12px"></div><div id="preview-soal-nav" style="display:flex;gap:8px;margin-top:14px"><button type="button" class="btn btn-gray" id="preview-btn-prev" onclick="geserPreviewSoal(-1)" style="flex:1">← Sebelumnya</button><button type="button" class="btn" id="preview-btn-next" onclick="geserPreviewSoal(1)" style="flex:1">Selanjutnya →</button></div><p class="hint" id="preview-soal-catatan" style="margin-top:10px"></p></div></div>
+
+<script>
+/* V.58 - Segarkan hanya Guru, sembunyi di Login & Siswa */
+(function(){
+  function peranSekarang(){
+    try{
+      if(typeof peranAktif!=="undefined" && peranAktif) return String(peranAktif).toLowerCase();
+      var h=document.body ? document.body.innerHTML : "";
+      if(document.getElementById('page-guru') && !document.getElementById('page-guru').classList.contains('hidden')) return 'guru';
+      return '';
+    }catch(e){ return ''; }
+  }
+  function aturSegarkan(){
+    var b=document.getElementById('btn-segarkan');
+    if(!b) return;
+    var p=peranSekarang();
+    // Hanya tampil kalau halaman guru aktif & peran guru
+    var guruPage=document.getElementById('page-guru');
+    var diGuru = guruPage && !guruPage.classList.contains('hidden');
+    var isGuru = (p==='guru' || p==='teacher' || diGuru);
+    b.style.display = isGuru ? '' : 'none';
+    // Status kecil: kalau bukan guru, pastikan tidak ada tombol segarkan lain yang kelihatan
+  }
+  // Cek berkala ringan (bukan polling Supabase, cuma cek tampilan tombol)
+  setInterval(aturSegarkan, 1000);
+  document.addEventListener('click', function(){ setTimeout(aturSegarkan, 200); });
+  window.aturSegarkan = aturSegarkan;
+})();
+</script>
 </body></html>
