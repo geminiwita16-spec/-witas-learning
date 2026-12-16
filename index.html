@@ -233,7 +233,7 @@ body.punya-nav .wrap{ padding-bottom:96px; }
 #btn-simpan-soal{margin-bottom:12px}
 .v15-spacer-bawah{height:90px}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script></head><body>
-<div class="topbar"><div><h1>Wita's Learning <span style="font-size:11px;background:#16a34a;padding:2px 7px;border-radius:99px">ONLINE</span> <span id="label-versi" style="font-size:11px;background:#fff;color:#2563eb;padding:2px 7px;border-radius:99px;font-weight:900">V.59 Mode Perangkat</span></h1><p id="top-sub">📷 Instagram: @krisnagita97</p></div><button id="btn-segarkan" style="display:none;" type="button" onclick="segarkanAplikasi()" title="Muat ulang: ambil versi + data terbaru" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-right:8px">🔄 Segarkan</button><button type="button" onclick="logout()" id="btn-logout" class="hidden" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer">Keluar</button></div>
+<div class="topbar"><div><h1>Wita's Learning <span style="font-size:11px;background:#16a34a;padding:2px 7px;border-radius:99px">ONLINE</span> <span id="label-versi" style="font-size:11px;background:#fff;color:#2563eb;padding:2px 7px;border-radius:99px;font-weight:900">V.62 Mode Perangkat</span></h1><p id="top-sub">📷 Instagram: @krisnagita97</p></div><button id="btn-segarkan" style="display:none;" type="button" onclick="segarkanAplikasi()" title="Muat ulang: ambil versi + data terbaru" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-right:8px">🔄 Segarkan</button><button id="btn-kirim-materi" style="display:none;" type="button" onclick="kirimMateriKeCloud()" title="Sesekali aja: kirim materi + soal dari perangkat ke Supabase" style="width:auto;padding:9px 12px;font-size:13px;background:#f59e0b;color:#fff;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-right:8px">☁️ Kirim Materi ke Cloud</button><button type="button" onclick="logout()" id="btn-logout" class="hidden" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer">Keluar</button></div>
 <div class="wrap">
 <div id="js-status">Memuat...</div>
 <div id="online-status">⏳ Menghubungkan ke Supabase...</div>
@@ -554,7 +554,12 @@ UMPAN BALIK: Kucing = Cat, Anjing = Dog, Burung = Bird, Ikan = Fish.</span>
 <div id="nav-aplikasi" class="nav-aplikasi hidden"><button type="button" data-nav="beranda" onclick="navKe('beranda')">🏠<span>Beranda</span></button><button type="button" data-nav="tes" onclick="navKe('tes')">📝<span>Tes</span></button><button type="button" data-nav="latihan" onclick="navKe('latihan')">🎮<span>Latihan</span></button><button type="button" data-nav="materi" onclick="navKe('materi')">📚<span>Materi</span></button><button type="button" data-nav="bintang" onclick="navKe('bintang')">⭐<span>Bintangku</span></button><button type="button" data-nav="profil" onclick="navKe('profil')">👤<span>Profil</span></button></div> <div id="nav-guru" class="nav-aplikasi nav-guru hidden"><button type="button" data-nav-guru="beranda" onclick="navGuruKe('beranda')">🏠<span>Beranda</span></button><button type="button" data-nav-guru="materi" onclick="navGuruKe('materi')">📚<span>Materi</span></button><button type="button" data-nav-guru="soal" onclick="navGuruKe('soal')">✍️<span>Soal</span></button><button type="button" data-nav-guru="nilai" onclick="navGuruKe('nilai')">📊<span>Nilai</span><span class="badge-dot hidden" id="badge-nilai-guru"></span></button><button type="button" data-nav-guru="akses" onclick="navGuruKe('akses')">👥<span>Siswa</span></button></div>
 <script>
 // V.24 - Terapkan tema warna tersimpan
-try{ var _temaSimpan=localStorage.getItem("tema_siswa"); if(_temaSimpan) document.body.setAttribute("data-tema", _temaSimpan); }catch(e){}
+try{
+  /* Balik ke V.62: reset tema sekali ke Biru (yg sejuk itu), biar tema Hijau/Nude Sky yg nyangkut dari versi kemarin nggak kebawa. */
+  if(!localStorage.getItem("tema_v62")){ localStorage.setItem("tema_siswa","biru"); localStorage.setItem("tema_v62","1"); }
+  var _temaSimpan=localStorage.getItem("tema_siswa")||"biru";
+  document.body.setAttribute("data-tema", _temaSimpan);
+}catch(e){ document.body.setAttribute("data-tema","biru"); }
 // ===== V.42 - MESIN SUPABASE (pengganti Firebase; API dibuat mirip Firestore agar sisa kode tidak berubah) =====
 var SUPABASE_URL = "https://zitwiagrepomrvkkbpmd.supabase.co";
 var SUPABASE_KEY = "sb_publishable_e5At-HacMWX5QzEVjz-VHw_ZkeJIGRn";
@@ -604,16 +609,18 @@ function supaKoleksi(nama){
   q.onSnapshot = function(cb, errCb){
     var jalan = true;
     async function tarik(){
-      // V.59: tarikan PERTAMA selalu boleh (buat ngisi daftar pas Guru baru login).
-      // Tarikan ke-2 dst cuma boleh kalau Guru pencet Segarkan.
-      if(!window.__TARIK_AWAL_DONE){ window.__TARIK_AWAL_DONE = true; }
+      // V.60: tarikan PERTAMA PER-TABEL selalu boleh (materi, siswa, nilai masing2 dapat jatah 1x).
+      // Dulu jatahnya cuma 1x untuk SEMUA tabel: dipakai materi, siswa jadi ke-blokir -> 0.
+      // Tarikan ke-2 dst per tabel cuma boleh kalau Guru pencet Segarkan.
+      if(!window.__TARIK_AWAL_DONE) window.__TARIK_AWAL_DONE = {};
+      if(!window.__TARIK_AWAL_DONE[nama]){ window.__TARIK_AWAL_DONE[nama] = true; }
       else if(!window.__SYNC_GURU_OK) return;
-      if(document.hidden) return; // V.59 Mode Perangkat: tab sembunyi = berhenti narik
+      if(document.hidden) return; // V.62 Mode Perangkat: tab sembunyi = berhenti narik
       try{ var snap = await q.get(); if(jalan) cb(snap); }
       catch(e){ if(jalan && errCb) errCb(e); }
     }
     tarik();
-    var timer = null /* V.58: polling MATI - hanya sync manual Guru */; // V.59 Mode Perangkat: poll 60 detik + pause saat tab sembunyi, tabel cuma digambar ulang kalau data berubah
+    var timer = null /* V.58: polling MATI - hanya sync manual Guru */; // V.62 Mode Perangkat: poll 60 detik + pause saat tab sembunyi, tabel cuma digambar ulang kalau data berubah
     return function(){ jalan = false; clearInterval(timer); };
   };
   q.add = async function(data){
@@ -627,16 +634,52 @@ function supaKoleksi(nama){
   q.doc = function(id){
     return {
       set: async function(data){
+        /* V.61: materi+soal SIMPAN DI PERANGKAT dulu, bukan Supabase (kecuali lg Kirim Materi ke Cloud) */
+        if(nama==="materi" && !window.__SYNC_MATERI_OK){
+          try{
+            var dok = Object.assign({}, data||{}); dok.id = id; dok.__lokal = true;
+            if(typeof materiCache!=="undefined"){
+              var ex = materiCache.find(function(x){ return String(x.id)===String(id); });
+              if(ex){ for(var k in dok) ex[k]=dok[k]; } else { materiCache.push(dok); }
+              simpanMateriPerangkat();
+            }
+            if(typeof tampilkanMateriGuru==="function") try{ tampilkanMateriGuru(); }catch(e){}
+          }catch(e){}
+          return;
+        }
         var baris = dokumenKeSupa(nama, data); baris.id = id;
         var res = await fetch(SUPABASE_URL + "/rest/v1/" + nama + "?on_conflict=id", {method: "POST", headers: supaHeaders("return=representation,resolution=merge-duplicates"), body: JSON.stringify(baris)});
         if(!res.ok) throw new Error("Supabase set " + nama + " menjawab " + res.status);
       },
       update: async function(data){
+        /* V.61: materi+soal UPDATE DI PERANGKAT dulu (soal baru, subbab baru, file baru) */
+        if(nama==="materi" && !window.__SYNC_MATERI_OK){
+          try{
+            if(typeof materiCache!=="undefined"){
+              var m0 = materiCache.find(function(x){ return String(x.id)===String(id); });
+              if(m0){ for(var k2 in (data||{})) m0[k2]=data[k2]; m0.__lokal = true; simpanMateriPerangkat(); }
+            }
+            if(typeof tampilkanMateriGuru==="function") try{ tampilkanMateriGuru(); }catch(e){}
+          }catch(e){}
+          return;
+        }
         var baris = dokumenKeSupa(nama, data);
         var res = await fetch(SUPABASE_URL + "/rest/v1/" + nama + "?id=eq." + encodeURIComponent(id), {method: "PATCH", headers: supaHeaders("return=minimal"), body: JSON.stringify(baris)});
         if(!res.ok) throw new Error("Supabase update " + nama + " menjawab " + res.status);
       },
       delete: async function(){
+        /* V.61: hapus materi = hapus dari perangkat dulu */
+        if(nama==="materi" && !window.__SYNC_MATERI_OK){
+          try{
+            if(typeof materiCache!=="undefined"){
+              materiCache = materiCache.filter(function(x){ return String(x.id)!==String(id); });
+              simpanMateriPerangkat();
+            }
+            if(typeof tampilkanMateriGuru==="function") try{ tampilkanMateriGuru(); }catch(e){}
+          }catch(e){}
+          try{ await fetch(SUPABASE_URL + "/rest/v1/" + nama + "?id=eq." + encodeURIComponent(id), {method: "DELETE", headers: supaHeaders("return=minimal")}); }catch(e){}
+          return;
+        }
         var res = await fetch(SUPABASE_URL + "/rest/v1/" + nama + "?id=eq." + encodeURIComponent(id), {method: "DELETE", headers: supaHeaders("return=minimal")});
         if(!res.ok) throw new Error("Supabase delete " + nama + " menjawab " + res.status);
       },
@@ -827,8 +870,29 @@ function sinkronBintangDariSupabase(){
 }
 // V.42: file kecil (<=800KB) disimpan base64 di tabel materi; file 800KB-10MB diunggah ke Supabase Storage bucket "materi".
 var materiCache = []; // dari Supabase
+  /* V.61: pulihkan materi+soal dari memori perangkat (materi itu yg berat, jangan bolak-balik ke Supabase) */
+  try{ var _m = JSON.parse(localStorage.getItem("wita_materi_cache")||"[]"); if(Array.isArray(_m) && _m.length) materiCache = _m; }catch(e){}
+  function simpanMateriPerangkat(){ try{ localStorage.setItem("wita_materi_cache", JSON.stringify(materiCache||[])); }catch(e){} }
+  /* V.61: kirim materi+soal ke Cloud - HANYA kalau Guru pencet tombolnya (sesekali aja) */
+  async function kirimMateriKeCloud(){
+    if(typeof peran==="undefined" || peran!=="guru"){ alert("Hanya Guru yang boleh kirim materi ke Cloud."); return; }
+    try{ var _pg2=document.getElementById('page-guru'); if(!_pg2 || _pg2.classList.contains('hidden')){ alert("Login dulu sebagai Guru, baru bisa kirim materi."); return; } }catch(e){ return; }
+    if(!materiCache || !materiCache.length){ alert("Belum ada materi di perangkat ini."); return; }
+    if(!confirm("Kirim "+materiCache.length+" materi + semua soalnya ke Supabase sekarang? Ini yang berat, jadi cuma sesekali aja.")) return;
+    window.__SYNC_MATERI_OK = true;
+    try{
+      var gagal = 0;
+      for(var i=0;i<materiCache.length;i++){ try{ await db.collection("materi").doc(materiCache[i].id).set(materiCache[i]); }catch(e){ gagal++; } }
+      for(var j=0;j<materiCache.length;j++){ try{ delete materiCache[j].__lokal; }catch(e){} }
+      simpanMateriPerangkat();
+      alert("Beres! "+(materiCache.length-gagal)+" materi terkirim ke Cloud."+(gagal?(" "+gagal+" gagal, coba lagi nanti."):""));
+    }catch(e){ alert("Gagal kirim materi: "+e.message); }
+    window.__SYNC_MATERI_OK = false;
+  }
 var nilaiCache = [];  // dari Supabase
 var siswaAksesCache = []; // daftar siswa yang diizinkan guru
+  /* V.60: pulihkan daftar siswa dari memori perangkat (biar nggak 0 lagi pas buka ulang) */
+  try{ var _s = JSON.parse(localStorage.getItem("wita_siswa_cache")||"[]"); if(Array.isArray(_s) && _s.length) siswaAksesCache = _s; }catch(e){}
 
 var peran="siswa", siswaNama="", siswaKelas="", guruNama="", materiAktifId=null, soalList=[], jwbList=[], idx=0, materiKuis="", jumlahTerakhir=10, editSoalIndex=null; var terkunciList=[], hasilTerkunciList=[], waktuTesDetik=0, timerTesInterval=null, nomorSoalTerbuka=false;
 var tesAktifId=null, tesKuisId=null, tesKuisNama="", subbabKuisNama="", subbabKuisId=null, mapelKuis="", wsTestId=null, wsSubbabId=null;
@@ -933,7 +997,11 @@ function segarkanBeranda(){
 }
 function mulaiListener(){
   db.collection("materi").onSnapshot(function(snap){
+    /* V.61: gabung - materi lokal yg belum terkirim (bendera __lokal) MENANG lawan Cloud, biar nggak ketimpa */
+    var lokalBelumKirim = (materiCache||[]).filter(function(x){ return x && x.__lokal; });
     materiCache=[]; snap.forEach(function(d){ var m=d.data(); m.id=d.id; normalisasiMateriV7(m); materiCache.push(m); });
+    lokalBelumKirim.forEach(function(lm){ var ix = materiCache.findIndex(function(x){ return String(x.id)===String(lm.id); }); if(ix>=0) materiCache[ix]=lm; else materiCache.push(lm); });
+    try{ simpanMateriPerangkat(); }catch(e){}
     // urutkan: terbaru di atas (pakai urutan simpan, dibalik kalau perlu)
     isiDropdownMateriSiswa(); tampilkanMateriGuru(); tampilkanSoalMateri(); tampilkanPanelSubbabSoal(); tampilkanDownloadMateriSiswa(); if(typeof modalFileMateriId!=="undefined" && modalFileMateriId){ renderModalFileMateri(); } segarkanBeranda();
   }, function(err){ setOnline(false, "❌ Gagal hubung Supabase: "+err.message+" - Cek Policies di Supabase (Table Editor → Policies)"); });
@@ -1704,7 +1772,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V.1";
+var VERSI_APLIKASI="V.62 Mode Perangkat";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
@@ -1945,7 +2013,8 @@ function cekTesSudahHariIni(materiJudul, subbabJudul, tesId){
    Aman dipencet kapan aja: kalau lagi tes, jawaban udah auto-save & bisa dilanjutin. */
 function segarkanAplikasi(){
   /* V.58: Segarkan HANYA Guru - variabel asli: peran */
-  if(typeof peran!=="undefined" && peran!=="guru"){ try{ alert("Tombol Segarkan hanya untuk Guru."); }catch(e){} return; }
+  if(typeof peran==="undefined" || peran!=="guru"){ try{ alert("Tombol Segarkan hanya untuk Guru."); }catch(e){} return; }
+  try{ var _pg=document.getElementById('page-guru'); if(!_pg || _pg.classList.contains('hidden')){ alert("Login dulu sebagai Guru, baru bisa Segarkan."); return; } }catch(e){ return; }
   window.__SYNC_GURU_OK = true; try{ sessionStorage.setItem("wita_sync_sekali","1"); }catch(e){}
   setTimeout(function(){ window.__SYNC_GURU_OK = false; }, 30000); location.reload(); }
 function tampilkanVersi(){ try{ var lv=el("label-versi"); if(lv) lv.textContent=VERSI_APLIKASI; document.title="Wita’s Learning — "+VERSI_APLIKASI; }catch(e){} }
@@ -2842,9 +2911,11 @@ async function tambahSiswaAkses(){
     }catch(e2){ var ae=el("akses-error"); if(ae){ ae.textContent="Siswa tersimpan, tapi daftarnya gagal dimuat: "+e2.message+" — Coba refresh halaman ya."; ae.style.display="block"; } }
   }catch(e){ alert("Gagal daftarkan siswa: "+e.message); }
 }
-async function hapusSiswaAkses(id, nama){ if(!confirm("Hapus akses siswa '"+nama+"' ? Siswa ini tidak akan bisa login lagi.")) return; try{ await db.collection("siswa").doc(id).delete(); }catch(e){ alert("Gagal hapus: "+e.message); } }
+async function hapusSiswaAkses(id, nama){ if(!confirm("Hapus akses siswa '"+nama+"' ? Siswa ini tidak akan bisa login lagi.")) return; try{ await db.collection("siswa").doc(id).delete(); try{ siswaAksesCache = (siswaAksesCache||[]).filter(function(s){ return String(s._id||s.id)!=String(id); }); localStorage.setItem("wita_siswa_cache", JSON.stringify(siswaAksesCache)); tampilkanSiswaAkses(); }catch(e){} }catch(e){ alert("Gagal hapus: "+e.message); } }
 function salinKode(kode){ try{ navigator.clipboard.writeText(kode).then(function(){ alert("Kode "+kode+" tersalin! Tempel ke WA siswa."); }); }catch(e){ prompt("Salin kode ini:", kode); } }
 function tampilkanSiswaAkses(){
+  /* V.60: tiap daftar ke-update, simpan ke memori perangkat */
+  try{ localStorage.setItem("wita_siswa_cache", JSON.stringify(siswaAksesCache||[])); }catch(e){}
   var wrap=el("list-siswa-akses"); if(!wrap) return; while(wrap.firstChild) wrap.removeChild(wrap.firstChild);
   var title=document.createElement("p"); title.style="font-weight:800;margin:6px 0"; title.textContent="Daftar siswa yang diizinkan ("+siswaAksesCache.length+"):";
   wrap.appendChild(title);
@@ -4122,20 +4193,23 @@ try{
 <div id="modal-preview-soal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:18px 12px;overflow-y:auto" onclick="if(event.target===this) tutupPreviewSoal()"><div style="background:#fff;border-radius:18px;width:100%;max-width:520px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,0.3);margin-top:20px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><h2 style="font-size:19px;margin:0">👁 Preview Soal — Seperti Siswa</h2><p id="preview-soal-meta" class="sub" style="text-align:left;margin:6px 0 0"></p></div><button type="button" class="btn btn-gray btn-small" onclick="tutupPreviewSoal()">Tutup</button></div><p class="hint" style="text-align:left;margin:10px 0 0">Ini tampilan persis yang siswa lihat saat tes. Klik opsi / ketik esai untuk coba, tidak tersimpan dan tidak masuk nilai.</p><div id="preview-soal-siswa" style="margin-top:14px"></div><div id="preview-soal-guru" style="margin-top:12px;background:#fffbeb;border:2px solid #fde68a;border-radius:12px;padding:12px"></div><div id="preview-soal-nav" style="display:flex;gap:8px;margin-top:14px"><button type="button" class="btn btn-gray" id="preview-btn-prev" onclick="geserPreviewSoal(-1)" style="flex:1">← Sebelumnya</button><button type="button" class="btn" id="preview-btn-next" onclick="geserPreviewSoal(1)" style="flex:1">Selanjutnya →</button></div><p class="hint" id="preview-soal-catatan" style="margin-top:10px"></p></div></div>
 
 <script>
-/* V.59 - Segarkan Guru = tarik 1x habis reload */
+/* V.60 - Segarkan Guru = tarik 1x habis reload */
   try{ if(sessionStorage.getItem("wita_sync_sekali")==="1"){ window.__SYNC_GURU_OK = true; sessionStorage.removeItem("wita_sync_sekali"); setTimeout(function(){ window.__SYNC_GURU_OK = false; }, 30000); } }catch(e){}
 /* V.58 - Segarkan hanya Guru, sembunyi di Login & Siswa */
 (function(){
   function aturSegarkan(){
     var b=document.getElementById('btn-segarkan');
     if(!b) return;
+    /* V.62: tombol cuma muncul kalau Guru SUDAH LOGIN (halaman guru kebuka).
+       Klik tab Guru di halaman login saja TIDAK cukup - itu yg bikin tombol nongol di login. */
     var isGuru = false;
-    try{ if(typeof peran!=="undefined" && peran==="guru") isGuru=true; }catch(e){}
     try{
       var g=document.getElementById('page-guru');
-      if(g && !g.classList.contains('hidden')) isGuru=true;
+      var guruMasuk = !!(g && !g.classList.contains('hidden'));
+      if(typeof peran!=="undefined" && peran==="guru" && guruMasuk) isGuru=true;
     }catch(e){}
     b.style.display = isGuru ? '' : 'none';
+    var b2=document.getElementById('btn-kirim-materi'); if(b2) b2.style.display = isGuru ? '' : 'none';
   }
   setInterval(aturSegarkan, 1000);
   document.addEventListener('click', function(){ setTimeout(aturSegarkan, 200); });
