@@ -268,7 +268,7 @@ body.punya-nav .wrap{ padding-bottom:96px; }
 
 <div id="page-siswa" class="hidden">
 <div id="siswa-tab-beranda">
-<div class="card" style="text-align:center"><h2 id="siswa-halo">Halo!</h2><p class="sub" id="siswa-info"></p><p class="sub" id="siswa-bintang" style="font-weight:800;color:#b45309"></p><p class="sub" id="siswa-api-permata" style="font-weight:800;color:#c2410c"></p><p class="sub" id="beranda-semangat" style="font-style:italic"></p></div><div class="card" style="text-align:center"><h2 style="font-size:18px">Soal di HP Ini</h2><p class="sub" id="jumlah-soal-siswa">Memuat...</p><button type="button" class="btn" id="btn-tarik-manual" onclick="tarikManualSiswa()">Upgrade Materi &amp; Soal</button><p class="hint" id="status-tarik-manual" style="margin-top:8px">Upgrade terakhir: belum pernah</p></div>
+<div class="card" style="text-align:center"><h2 id="siswa-halo">Halo!</h2><p class="sub" id="siswa-info"></p><p class="sub" id="siswa-bintang" style="font-weight:800;color:#b45309"></p><p class="sub" id="siswa-api-permata" style="font-weight:800;color:#c2410c"></p><p class="sub" id="beranda-semangat" style="font-style:italic"></p></div><div class="card" style="text-align:center"><h2 style="font-size:18px">Soal di HP Ini</h2><p class="sub" id="jumlah-soal-siswa">Memuat...</p><button type="button" class="btn" id="btn-tarik-manual" onclick="tarikManualSiswa()">Upgrade Materi &amp; Soal</button><p class="hint" id="status-tarik-manual" style="margin-top:8px">Upgrade terakhir: belum pernah</p></div><div class="card" id="kartu-tantangan" style="text-align:center;display:none"><h2 style="font-size:18px">Tantangan Ulang</h2><p class="sub" id="teks-tantangan"></p><button type="button" class="btn btn-orange" onclick="mulaiTantanganUlang()">Tantang Lagi</button></div>
 <div class="card" id="pwa-card"><h2 style="font-size:18px">📲 Pasang Aplikasinya!</h2><p class="sub" style="text-align:left">Pasang Wita's Learning di HP-mu, biar ada ikonnya di layar utama dan bisa dibuka layar penuh kayak aplikasi beneran!</p><button type="button" class="btn btn-green" id="pwa-btn" onclick="pasangAplikasi()">📲 Pasang Aplikasi</button><div id="pwa-petunjuk" class="hidden" style="margin-top:10px;text-align:left;font-size:13px;color:#475569"><b>Cara pasang di HP-mu:</b><br>🍏 <b>iPhone:</b> ketuk tombol <b>Bagikan</b> (kotak + panah ke atas) → <b>Tambah ke Layar Utama</b> → <b>Tambah</b>.<br>🤖 <b>Android:</b> ketuk titik tiga <b>⋮</b> di pojok browser → <b>Tambahkan ke Layar Utama</b> / <b>Instal aplikasi</b>.<br><button type="button" class="btn btn-small" onclick="tutupPetunjukPWA()">OK, mengerti</button></div></div>
 <div class="card"><h2 style="font-size:18px">🎯 Tantangan Harian</h2><p class="sub" style="text-align:left">1 soal setiap hari. Jawab benar 7 hari berturut-turut, dapat lencana 🔥 Semangat 7 Hari!</p><div id="tantangan-harian-box"></div></div> <div class="card"><h2 style="font-size:18px">🗺️ Peta Petualanganku</h2><p class="sub" style="text-align:left">Tap nomor Pos-nya, lalu 1 kartu Pos kebuka di bawah. ⬜ Belum dicoba • 🟡 Udah latihan • 🟢 Tes lulus • 🔴 Tes belum lulus.</p><div id="peta-petualangan"></div><div id="peta-pos-aktif" style="margin-top:10px"></div></div> <div class="card"><h2 style="font-size:18px">🃏 Koleksi Kartuku</h2><p class="sub" id="kartu-beranda-teks" style="text-align:left">🃏 Koleksi Kartuku: 0 dari 0 kartu</p><button type="button" class="btn btn-green" onclick="bukaKoleksiKartu()">🃏 Lihat Koleksiku</button></div> <div class="card"><h2 style="font-size:18px">▶️ Lanjutkan Belajar</h2><div id="beranda-lanjut"></div></div>
 <div style="display:flex;gap:10px;margin-bottom:14px"><div class="card" style="flex:1;text-align:center;margin:0;padding:14px 6px"><div id="stat-tes" style="font-size:22px;font-weight:900"></div><div style="font-size:11px;color:#64748b;font-weight:700">📝 Total Tes</div></div><div class="card" style="flex:1;text-align:center;margin:0;padding:14px 6px"><div id="stat-rata" style="font-size:22px;font-weight:900"></div><div style="font-size:11px;color:#64748b;font-weight:700">📊 Rata-rata</div></div><div class="card" style="flex:1;text-align:center;margin:0;padding:14px 6px"><div id="stat-bintang" style="font-size:22px;font-weight:900"></div><div style="font-size:11px;color:#64748b;font-weight:700">⭐ Bintang</div></div></div>
@@ -407,7 +407,7 @@ body.punya-nav .wrap{ padding-bottom:96px; }
 <div class="hasil-tombol"><p id="label-simpan-nilai" style="text-align:center;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;padding:10px;border-radius:10px;font-weight:700;font-size:13px">✅ Nilai sudah tersimpan ONLINE di Supabase!</p>
 <button type="button" class="btn" onclick="window.print()">🖨 Cetak / Simpan PDF</button><div style="height:10px"></div>
 <button type="button" class="btn btn-gray" onclick="keDashboardSiswa()">Kembali ke Dashboard Siswa</button><div style="height:10px"></div><button type="button" class="btn btn-orange" id="btn-ulangi-latihan-hasil" onclick="ulangiLatihanDariHasil()" style="display:none">🔁 Ulangi Latihan</button><div style="height:10px"></div>
-<button type="button" class="btn btn-outline" onclick="ulangiKuis()">🔄 Ulangi Kuis Lagi</button><div style="height:10px"></div><button type="button" class="btn btn-orange" id="btn-ulangi-salah" onclick="ulangiSoalSalah()" style="display:none">🔁 Coba Lagi Soal yang Salah</button></div></div>
+<button type="button" class="btn btn-outline" onclick="ulangiKuis()">🔄 Ulangi Kuis Lagi</button><div style="height:10px"></div><button type="button" class="btn btn-orange" id="btn-ulangi-salah" onclick="mulaiTantanganUlang()" style="display:none">🔁 Tantang Lagi Soal yang Salah</button></div></div>
 <h3 class="hasil-koreksi-judul" style="margin:16px 4px 10px">Koreksi Jawaban:</h3><div id="box-review"></div></div>
 
 <div id="page-bintang" class="hidden"><div class="card"><h2 style="font-size:18px">⭐ Bintangku • 🃏 Koleksi Kartu</h2><div class="row"><button type="button" class="btn btn-green" id="tab-btn-bintang" onclick="tampilkanTabBintang()">⭐ Bintangku</button><button type="button" class="btn" id="tab-btn-koleksi" onclick="tampilkanTabKoleksi()">🃏 Koleksi Kartu</button></div></div><div id="bintang-tab-wrap">
@@ -570,12 +570,12 @@ var SUPA_MAP = {
 };
 function supaKeDokumen(tabel, baris){
   var peta = SUPA_MAP[tabel] || {}; var dok = {};
-  Object.keys(peta).forEach(function(k){ var kolom = peta[k]; if(baris[kolom] !== undefined && baris[kolom] !== null) dok[k] = baris[kolom]; });
+  Object.keys(peta).forEach(function(k){ var kolom = peta[k]; if(baris[kolom] !== undefined && baris[kolom] !== null){ var v=baris[kolom]; if(k==="detailJawaban" && typeof v==="string" && v){ try{ v=JSON.parse(v); }catch(e){} } dok[k]=v; } });
   return dok;
 }
 function dokumenKeSupa(tabel, dok){
   var peta = SUPA_MAP[tabel] || {}; var baris = {};
-  Object.keys(dok || {}).forEach(function(k){ if(peta[k]) baris[peta[k]] = dok[k]; });
+  Object.keys(dok || {}).forEach(function(k){ if(peta[k]){ var v=dok[k]; if(k==="detailJawaban" && v && typeof v!=="string") v=JSON.stringify(v); baris[peta[k]] = v; } });
   return baris;
 }
 function supaHeaders(prefer){
@@ -627,7 +627,7 @@ function supaKoleksi(nama){
     var baris = dokumenKeSupa(nama, data);
     if(nama !== "nilai"){ baris.id = data.id || (typeof uid === "function" ? uid() : ("id_" + Date.now() + "_" + Math.floor(Math.random()*1e6))); }
     var res = await fetch(SUPABASE_URL + "/rest/v1/" + nama, {method: "POST", headers: supaHeaders("return=representation"), body: JSON.stringify(baris)});
-    if(!res.ok) throw new Error("Supabase " + nama + " menjawab " + res.status);
+    if(!res.ok){ var _pesan=""; try{ _pesan=await res.text(); }catch(e){} throw new Error("Supabase " + nama + " menjawab " + res.status + (_pesan ? " - " + _pesan.slice(0,300) : "")); }
     var arr = await res.json();
     return {id: String((arr && arr[0] && arr[0].id !== undefined) ? arr[0].id : baris.id)};
   };
@@ -2729,7 +2729,7 @@ async function selesai(dipaksaKarenaPelanggaran){
   var _skorJenis=[]; if(nilaiPG!==null) _skorJenis.push(nilaiPG); if(nilaiEsai!==null) _skorJenis.push(nilaiEsai); if(nilaiPasangkan!==null) _skorJenis.push(nilaiPasangkan);
   if(_skorJenis.length>0){ nilaiTotal=Math.round(_skorJenis.reduce(function(a,b){return a+b;},0)/_skorJenis.length); }
   var totalUnit=jmlPG+jmlEsai+jmlPasangan;
-  daftarSalahTerakhir=soalList.filter(function(s,i){ var d=detailJawaban[i]; return d && !d.benar; }); /* V.56b - SAMA kayak aturan kartu: Tes <10 soal TIDAK dapat bintang (tutup celah 1 soal = 3 bintang!) */
+  daftarSalahTerakhir=soalList.filter(function(s,i){ var d=detailJawaban[i]; return d && !d.benar; }); try{ catatTantangan(detailJawaban); }catch(e){} /* V.56b - SAMA kayak aturan kartu: Tes <10 soal TIDAK dapat bintang (tutup celah 1 soal = 3 bintang!) */
   var bintangBaru=(modeTesAktif==="tes" && totalUnit>=10)?bintangDariNilai(nilaiTotal):0; var levelBintangLama=levelBintang(ambilBintang().total); var permataLama=hitungPermata(); var totalBintang=bintangBaru>0?tambahBintang(bintangBaru).total:ambilBintang().total; var levelBintangBaru=levelBintang(totalBintang); var permataBaru=hitungPermata()>permataLama; var infoApi=(modeTesAktif==="tes")?catatApiMain():{hari:(ambilBintang().streak||0),baru:false,milestone:false};
   var now=new Date(); var tgl=now.getDate()+"/"+(now.getMonth()+1)+"/"+now.getFullYear()+" "+("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2);
   var hasilNilai=null;
@@ -2759,7 +2759,7 @@ async function selesai(dipaksaKarenaPelanggaran){
   el("res-pesan").textContent=pesan; el("res-emoji").textContent=emoji;
   var lblSimpan=el("label-simpan-nilai"); if(lblSimpan){ lblSimpan.textContent = modeTesAktif==="tes" ? "✅ Nilai sudah tersimpan ONLINE di Supabase!" : "✅ Nilai latihan tersimpan di Papan Nilai Latihan! Bebas ngulang lagi."; lblSimpan.style.background = modeTesAktif==="tes" ? "#f0fdf4" : "#fff7ed"; lblSimpan.style.borderColor = modeTesAktif==="tes" ? "#bbf7d0" : "#fdba74"; }
   var rb=el("res-bintang"); if(rb){ rb.textContent = modeTesAktif==="tes" ? (total<10 ? "⭐ Tes ini cuma "+totalUnit+" soal, jadi belum dapat bintang. Ikuti Tes minimal 10 soal dalam 1 kali Tes ya! Total bintangmu: "+totalBintang+" • "+levelBintang(totalBintang) : (bintangBaru>0 ? "⭐ Kamu dapat "+bintangBaru+" bintang! Total bintangmu: "+totalBintang+" • "+levelBintang(totalBintang) : "⭐ Belum dapat bintang kali ini. Total bintangmu: "+totalBintang+" • "+levelBintang(totalBintang))) : "🎮 Mode Latihan — tidak dapat bintang, tapi ilmumu bertambah! ⭐ Total bintangmu: "+totalBintang; }
-  var btnSalah=el("btn-ulangi-salah"); if(btnSalah){ btnSalah.style.display = daftarSalahTerakhir.length>0 ? "block" : "none"; }
+  var btnSalah=el("btn-ulangi-salah"); if(btnSalah){ btnSalah.style.display = daftarSalahTerakhir.length>0 ? "block" : "none"; btnSalah.textContent="Tantang Lagi "+daftarSalahTerakhir.length+" Soal yang Salah"; }
   var btnUL=el("btn-ulangi-latihan-hasil"); if(btnUL){ btnUL.style.display=(modeTesAktif==="latihan"?"block":"none"); }
   tampilkanBintangSiswa();
   hasilTerakhir={nilai:nilaiTotal, materi:materiKuis, bintang:bintangBaru, total:totalBintang, level:levelBintang(totalBintang)};
@@ -4188,6 +4188,35 @@ lokal.forEach(function(lm){var ix=materiCache.findIndex(function(x){return Strin
 
 async function cekPerubahanGuru(){try{var r=await fetch(SUPABASE_URL+"/rest/v1/materi?select=diperbarui_pada&order=diperbarui_pada.desc&limit=1",{headers:supaHeaders()});if(!r.ok)return;var rows=await r.json();var s=el("jejak-perubahan-guru");if(s&&rows.length&&rows[0].diperbarui_pada){var d=new Date(rows[0].diperbarui_pada);var dd=("0"+d.getDate()).slice(-2),mm=("0"+(d.getMonth()+1)).slice(-2);s.textContent="Perubahan guru: "+dd+"/"+mm+"/"+d.getFullYear()}}catch(e){}}
 setInterval(function(){var p=el("page-siswa"),s=el("jejak-perubahan-guru");if(!p||!s)return;var tampil=!p.classList.contains("hidden");s.style.display=tampil?"":"none";if(tampil&&Date.now()-(window.__cekUbahTerakhir||0)>60000){window.__cekUbahTerakhir=Date.now();cekPerubahanGuru()}},1000);
+
+
+function kunciTantangan(){return "wita_tantangan_"+((kodeSiswaAktif||siswaNama||"siswa")+"").toUpperCase()}
+function ambilTantangan(){try{var a=JSON.parse(localStorage.getItem(kunciTantangan())||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function simpanTantangan(a){try{localStorage.setItem(kunciTantangan(),JSON.stringify(a))}catch(e){}perbaruiKartuTantangan()}
+function idSoalTantangan(s){return (s.tanya||"")+"|"+(s.materiTantangan||"")}
+function catatTantangan(detail){
+  var daftar=ambilTantangan();
+  if(modeTesAktif==="tantangan"){
+    var benarIds=soalList.filter(function(s,i){return detail[i]&&detail[i].benar}).map(idSoalTantangan);
+    daftar=daftar.filter(function(s){return benarIds.indexOf(idSoalTantangan(s))<0});
+  }else{
+    daftarSalahTerakhir.forEach(function(s){var salin=JSON.parse(JSON.stringify(s));salin.materiTantangan=materiKuis;if(!daftar.some(function(x){return idSoalTantangan(x)===idSoalTantangan(salin)}))daftar.push(salin)});
+  }
+  simpanTantangan(daftar);
+}
+function perbaruiKartuTantangan(){var k=el("kartu-tantangan");if(!k)return;var n=ambilTantangan().length;k.style.display=n>0?"":"none";var tx=el("teks-tantangan");if(tx)tx.textContent="Ada "+n+" soal yang kemarin menang. Berani tantang lagi?"}
+function mulaiTantanganUlang(){
+  var daftar=ambilTantangan();
+  if(!daftar.length){alert("Tidak ada soal yang menunggu. Kamu sudah menang semua!");return}
+  modeTesAktif="tantangan";
+  var jPG=0,jEs=0,jPa=0;daftar.forEach(function(s){if(jenisSoal(s)==="esai")jEs++;else if(jenisSoal(s)==="pasangkan")jPa++;else jPG++});
+  soalList=daftar.map(acakOpsiSoal);jumlahTerakhir=soalList.length;jumlahTerakhirPG=jPG;jumlahTerakhirEsai=jEs;jumlahTerakhirPasangkan=jPa;
+  jwbList=soalList.map(function(){return null});idx=0;terkunciList=soalList.map(function(){return false});hasilTerkunciList=soalList.map(function(){return null});waktuTesDetik=0;
+  materiKuis="Tantangan Ulang";
+  if(el("lbl-siswa"))el("lbl-siswa").textContent="Nama: "+siswaNama+" - Kelas: "+siswaKelas+" - Tantangan Ulang "+soalList.length+" soal";
+  sembunyikanSemua();show("page-kuis");show("bottom-nav");masukModeTes();renderSoal();mulaiTimerTes();aktifkanAntiCheat(false);
+}
+setInterval(perbaruiKartuTantangan,2000);
 
 // START
 try{
