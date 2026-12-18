@@ -625,7 +625,7 @@ function supaKoleksi(nama){
   };
   q.add = async function(data){
     var baris = dokumenKeSupa(nama, data);
-    if(nama !== "nilai"){ baris.id = data.id || (typeof uid === "function" ? uid() : ("id_" + Date.now() + "_" + Math.floor(Math.random()*1e6))); }
+    { baris.id = data.id || (typeof uid === "function" ? uid() : ("id_" + Date.now() + "_" + Math.floor(Math.random()*1e6))); }
     var res = await fetch(SUPABASE_URL + "/rest/v1/" + nama, {method: "POST", headers: supaHeaders("return=representation"), body: JSON.stringify(baris)});
     if(!res.ok){ var _pesan=""; try{ _pesan=await res.text(); }catch(e){} throw new Error("Supabase " + nama + " menjawab " + res.status + (_pesan ? " - " + _pesan.slice(0,300) : "")); }
     var arr = await res.json();
@@ -2780,7 +2780,7 @@ function nilaiJenisDari(r){
   var pa=r.nilaiPasangkan; if(pa===undefined||pa===null){ pa=(r.jmlPasangan>0?Math.round(((r.benarPasangan||0)/r.jmlPasangan)*100):null); }
   return {pg:pg, es:es, pa:pa};
 }
-function kunciTanggalNilai(r){ try{ var t=tanggalISOdariNilai(r); return t||""; }catch(e){ return ""; } }
+function kunciTanggalNilai(r){ try{ var t=tanggalISOdariNilai(r)||""; if(r && r.waktu){ var d=new Date(r.waktu); if(d && !isNaN(d.getTime())) return t+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)+":"+("0"+d.getSeconds()).slice(-2); } var s=String((r && r.tanggal)||""); var jam=(s.split(" ")[1]||"00:00"); if(jam.length===4) jam="0"+jam; return t+" "+jam; }catch(e){ return ""; } }
 function urutNilaiTanggal(arr){ return arr.slice().sort(function(a,b){ var ta=kunciTanggalNilai(a), tb=kunciTanggalNilai(b); if(tb<ta) return -1; if(tb>ta) return 1; return 0; }); }
 function kelompokNilaiPerMateri(arr){
   var map={}; var list=[];
