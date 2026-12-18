@@ -40,6 +40,7 @@ math{ display:inline-block !important; vertical-align:middle !important; font-si
 .opt.salah{background:#fee2e2!important;border-color:#dc2626!important;color:#7f1d1d}
 .opt.dim{opacity:.55}
 .opt:disabled{cursor:default}
+.btn:disabled{opacity:.45;cursor:default}
 .box-pembahasan{background:#fef9c3;border:2px solid #facc15;border-radius:12px;padding:12px;margin-top:10px}
 .box-pembahasan.ok{background:#dcfce7;border-color:#16a34a}
 .nomor-btn{border:1px solid #cbd5e1;background:#f1f5f9;border-radius:10px;padding:10px 0;font-weight:800;font-size:14px;cursor:pointer;color:#334155}
@@ -1515,7 +1516,7 @@ function renderSoal(){
   /* V.12: rumus sudah inline di lbl-soal, tidak lagi blok terpisah yang bikin tumpang tindih */
   if(s.gambar){ var _g=document.createElement("img"); _g.src=s.gambar; _g.alt="Gambar soal"; _g.style.cssText="max-width:100%;max-height:260px;object-fit:contain;border-radius:12px;border:1px solid #e2e8f0;display:block;margin:0 auto 12px"; box.appendChild(_g); }
   var terkunci=!!terkunciList[idx]; var hasil=hasilTerkunciList[idx];
-  if(jenisSoal(s)==="esai"){ var ta=document.createElement("textarea"); ta.placeholder="Ketik jawabanmu di sini... (bebas, pakai kalimatmu sendiri)"; ta.value=jwbList[idx]||""; ta.style.minHeight="140px"; if(terkunci){ ta.disabled=true; } else { ta.oninput=function(){ jwbList[idx]=ta.value; simpanProgress(); }; } box.appendChild(ta); if(!terkunci){ var hint=document.createElement("p"); hint.className="hint"; hint.textContent=(s.caraNilai==="urutan")?"Soal Susun Kata / Perbaiki Kalimat: urutan kata harus PERSIS sama dengan kunci. Tulis 1 kalimat dengan urutan yang benar. Huruf besar/kecil dan tanda baca tidak dihitung.":"Jawaban esai dinilai OTOMATIS dari kata kunci: kamu tidak harus menulis persis sama dengan kunci. Tulis kalimatmu sendiri — yang penting kata-kata pentingnya ada. Huruf besar/kecil dan tanda baca tidak dihitung."; box.appendChild(hint); var btnCek=document.createElement("button"); btnCek.type="button"; btnCek.className="btn btn-green"; btnCek.style.marginTop="10px"; btnCek.textContent="✅ Cek Jawaban"; btnCek.onclick=cekJawabanEsai; box.appendChild(btnCek); } else if(hasil){ box.appendChild(kotakPembahasan(s, hasil)); } }
+  if(jenisSoal(s)==="esai"){ var ta=document.createElement("textarea"); ta.placeholder="Ketik jawabanmu di sini... (bebas, pakai kalimatmu sendiri)"; ta.value=jwbList[idx]||""; ta.style.minHeight="140px"; if(terkunci){ ta.disabled=true; } else { ta.oninput=function(){ jwbList[idx]=ta.value; simpanProgress(); }; } box.appendChild(ta); if(!terkunci){ var btnCek=document.createElement("button"); btnCek.type="button"; btnCek.className="btn btn-green"; btnCek.style.marginTop="10px"; btnCek.textContent="✅ Cek Jawaban"; btnCek.onclick=cekJawabanEsai; box.appendChild(btnCek); } else if(hasil){ box.appendChild(kotakPembahasan(s, hasil)); } }
   else if(jenisSoal(s)==="pasangkan"){
     var _hasilPa=ambilHasilPasangan(idx);
     var _totPa=(s.pasangan||[]).length;
@@ -1772,7 +1773,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V2.3";
+var VERSI_APLIKASI="V2.5";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
@@ -2334,6 +2335,7 @@ function kbPasanganDariSubbab(mat, sbId){
 }
 /* V25 - daftar soal Pasangkan per soal: 1 soal Pasangkan = 1 set game (tidak digabung antar soal) */
 function daftarSoalPasangkan(mat, sbId){
+  if(!mat) return [];
   var daftar=sbId?soalDiSubbab(mat,sbId):(mat.soal||[]);
   var out=[], no=0;
   daftar.forEach(function(s){ if(jenisSoal(s)==="pasangkan"){ no++; out.push({no:no, jml:(s.pasangan||[]).length, pasangan:(s.pasangan||[]).slice(), judul:(s.tanya||s.judul||"").trim()}); } });
@@ -2380,7 +2382,17 @@ function perbaruiPanelKartuBalik(){
   var box=el("box-kartu-balik"); if(!box) return;
   if(modeTesAktif!=="latihan"){ box.classList.add("hidden"); return; }
   var p=kbMateriTerpilih();
-  if(!p.mat){ box.classList.add("hidden"); return; }
+  if(!p.mat){
+    /* V2.3: belum pilih materi -> kotak tetap nongol ngasih petunjuk, bukan hilang diam-diam */
+    box.classList.remove("hidden");
+    var _kb=(box.id==="box-kartu-balik");
+    var inf0=el(_kb?"kbalik-info":"seret-info"), btn0=el(_kb?"kbalik-btn-main":"seret-btn-main"), sel0=el(_kb?"kbalik-soal":"seret-soal");
+    if(sel0) sel0.innerHTML="";
+    if(inf0) inf0.textContent="Pilih Kelas \u2192 Mata Pelajaran \u2192 Materi \u2192 Subbab dulu di atas ya, nanti tombol Main-nya aktif di sini.";
+    if(btn0) btn0.disabled=true;
+    if(_kb){ try{ perbaruiTampilanModeLatihan(); }catch(e){} }
+    return;
+  }
   box.classList.remove("hidden");
   var info=el("kbalik-info");
   var btn=el("kbalik-btn-main");
@@ -2543,7 +2555,17 @@ function perbaruiPanelSeretPasangan(){
   var box=el("box-seret-pasangan"); if(!box) return;
   if(modeTesAktif!=="latihan"){ box.classList.add("hidden"); return; }
   var p=kbMateriTerpilih();
-  if(!p.mat){ box.classList.add("hidden"); return; }
+  if(!p.mat){
+    /* V2.3: belum pilih materi -> kotak tetap nongol ngasih petunjuk, bukan hilang diam-diam */
+    box.classList.remove("hidden");
+    var _kb=(box.id==="box-kartu-balik");
+    var inf0=el(_kb?"kbalik-info":"seret-info"), btn0=el(_kb?"kbalik-btn-main":"seret-btn-main"), sel0=el(_kb?"kbalik-soal":"seret-soal");
+    if(sel0) sel0.innerHTML="";
+    if(inf0) inf0.textContent="Pilih Kelas \u2192 Mata Pelajaran \u2192 Materi \u2192 Subbab dulu di atas ya, nanti tombol Main-nya aktif di sini.";
+    if(btn0) btn0.disabled=true;
+    if(_kb){ try{ perbaruiTampilanModeLatihan(); }catch(e){} }
+    return;
+  }
   box.classList.remove("hidden");
   var info=el("seret-info");
   var btn=el("seret-btn-main");
@@ -3435,9 +3457,7 @@ function renderPreviewSoal(){
     var ta=document.createElement("textarea"); ta.placeholder="Ketik jawabanmu di sini... (bebas, pakai kalimatmu sendiri)"; ta.value=previewSoalState.jawabanPreview||""; ta.style.minHeight="140px";
     ta.oninput=function(){ previewSoalState.jawabanPreview=ta.value; };
     card.appendChild(ta);
-    var hint=document.createElement("p"); hint.className="hint";
-    hint.textContent=(s.caraNilai==="urutan")?"Soal Susun Kata / Perbaiki Kalimat: urutan kata harus PERSIS sama dengan kunci. Tulis 1 kalimat dengan urutan yang benar. Huruf besar/kecil dan tanda baca tidak dihitung.":"Jawaban esai dinilai OTOMATIS dari kata kunci: kamu tidak harus menulis persis sama dengan kunci. Tulis kalimatmu sendiri — yang penting kata-kata pentingnya ada. Huruf besar/kecil dan tanda baca tidak dihitung.";
-    card.appendChild(hint);
+
   } else {
     var tampilOpsi=(s.opsi||[]).map(function(teks,i){ return {teks:teks, orig:i, rumus:((s.opsiRumus||[])[i]||""), html:((s.opsiHtml||[])[i]||"")}; });
     if(previewSoalState.acak){
