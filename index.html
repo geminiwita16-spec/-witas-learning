@@ -614,13 +614,12 @@ function supaKoleksi(nama){
       // Tarikan ke-2 dst per tabel cuma boleh kalau Guru pencet Segarkan.
       if(!window.__TARIK_AWAL_DONE) window.__TARIK_AWAL_DONE = {};
       if(!window.__TARIK_AWAL_DONE[nama]){ window.__TARIK_AWAL_DONE[nama] = true; }
-      else if(!window.__SYNC_GURU_OK) return;
+      else if(!window.__SYNC_GURU_OK && !(nama==="nilai" && window.__SYNC_NILAI_OK)) return;
       if(document.hidden) return; // V.62 Mode Perangkat: tab sembunyi = berhenti narik
       try{ var snap = await q.get(); if(jalan) cb(snap); }
       catch(e){ if(jalan && errCb) errCb(e); }
     }
-    tarik();
-    var timer = null /* V.58: polling MATI - hanya sync manual Guru */; // V.62 Mode Perangkat: poll 60 detik + pause saat tab sembunyi, tabel cuma digambar ulang kalau data berubah
+    if(nama==="nilai") window.__tarikNilai=function(){ window.__SYNC_NILAI_OK=true; return tarik().finally(function(){ window.__SYNC_NILAI_OK=false; }); }; tarik(); var timer = null /* V.58: polling MATI - hanya sync manual Guru */; // V.62 Mode Perangkat: poll 60 detik + pause saat tab sembunyi, tabel cuma digambar ulang kalau data berubah
     return function(){ jalan = false; clearInterval(timer); };
   };
   q.add = async function(data){
@@ -1167,7 +1166,7 @@ var papanNilaiSiswaAktif="tes";
 var papanNilaiGuruAktif="tes";
 var posAktifIdx=0;
 function modeNilai(r){ try{ if(r && r.modeNilai) return r.modeNilai; if(r && r.jenisTes==="LATIHAN") return "latihan"; }catch(e){} return "tes"; }
-function pilihPapanNilaiSiswa(mode){ papanNilaiSiswaAktif=mode; _fpNilaiSiswa=""; try{ tampilkanNilaiSiswa(); }catch(e){} }
+function pilihPapanNilaiSiswa(mode){ try{ tarikNilaiUlang(); }catch(e){} papanNilaiSiswaAktif=mode; _fpNilaiSiswa=""; try{ tampilkanNilaiSiswa(); }catch(e){} }
 function pilihPapanNilaiGuru(mode){ papanNilaiGuruAktif=mode; _fpNilaiGuru=""; try{ tampilkanNilaiGuru(); }catch(e){} }
 function setTombolNilaiSiswa(){ var a=el("btn-nilai-siswa-tes"), b=el("btn-nilai-siswa-latihan"); if(a) a.className=(papanNilaiSiswaAktif==="tes"?"on-tes":""); if(b) b.className=(papanNilaiSiswaAktif==="latihan"?"on-latihan":""); var j=el("judul-nilai-siswa"); if(j) j.textContent=(papanNilaiSiswaAktif==="latihan"?"📊 Nilai Latihan":"📊 Nilai Tes"); }
 function setTombolNilaiGuru(){ var a=el("btn-nilai-guru-tes"), b=el("btn-nilai-guru-latihan"); if(a) a.className=(papanNilaiGuruAktif==="tes"?"on-tes":""); if(b) b.className=(papanNilaiGuruAktif==="latihan"?"on-latihan":""); var j=el("judul-nilai-guru"); if(j) j.textContent=(papanNilaiGuruAktif==="latihan"?"📊 Semua Nilai Siswa — Nilai Latihan":"📊 Semua Nilai Siswa — Nilai Tes"); var kc=el("card-kode-ulang-guru"); if(kc) kc.style.display=(papanNilaiGuruAktif==="latihan"?"none":""); }
@@ -1327,7 +1326,7 @@ function loginSiswa(){
   simpanSesi();
   siswaNama=n; siswaKelas=k; kodeSiswaAktif=kode.toUpperCase(); simpanLoginTetap("siswa"); el("login-error").style.display="none";
   el("siswa-halo").textContent=avatarSiswa()+" Halo, "+n+"!"; el("siswa-info").textContent="Kelas "+k;
-  isiDropdownMateriSiswa(); tampilkanNilaiSiswa(); tampilkanAvatarPicker();
+  isiDropdownMateriSiswa(); tampilkanNilaiSiswa(); tampilkanAvatarPicker(); try{ tarikNilaiUlang(); }catch(e){}
   sembunyikanSemua(); show("page-siswa"); tampilSiswaTab("beranda"); tampilNavAplikasi(); setNavAktif("beranda"); show("btn-logout"); el("top-sub").textContent="Login sebagai Siswa • "+n+" • Kelas "+k;
   sinkronKartuDariSupabase(); /* V.54 - kartu ngikutin akun */
   sinkronBintangDariSupabase(); /* V.54b - bintang ngikutin akun */
@@ -1662,12 +1661,12 @@ function tampilNavAplikasi(){ show("nav-aplikasi"); document.body.classList.add(
 function setNavAktif(tab){ var btns=document.querySelectorAll("#nav-aplikasi button"); btns.forEach(function(b){ if(b.getAttribute("data-nav")===tab) b.classList.add("active"); else b.classList.remove("active"); }); }
 function navKe(tab){
   keluarModeTes(); sembunyikanSemua();
-  if(tab==="beranda"){ show("page-siswa"); tampilkanNilaiSiswa(); tampilSiswaTab("beranda"); tampilkanBintangSiswa(); }
+  if(tab==="beranda"){ show("page-siswa"); tampilkanNilaiSiswa(); try{ tarikNilaiUlang(); }catch(e){} tampilSiswaTab("beranda"); tampilkanBintangSiswa(); }
   else if(tab==="tes"){ show("page-siswa"); tampilSiswaTab("test"); }
   else if(tab==="latihan"){ show("page-siswa"); tampilSiswaTab("latihan"); }
   else if(tab==="materi"){ show("page-siswa"); tampilSiswaTab("materi"); }
   else if(tab==="bintang"){ show("page-bintang"); isiHalamanBintang(); tampilkanKoleksiKartu(); tampilkanTabBintang(); }
-  else if(tab==="profil"){ show("page-profil"); isiHalamanProfil(); }
+  else if(tab==="profil"){ show("page-profil"); isiHalamanProfil(); try{ tarikNilaiUlang(); }catch(e){} }
   tampilNavAplikasi(); setNavAktif(tab); window.scrollTo(0,0);
 }
 function isiHalamanBintang(){
@@ -4218,6 +4217,7 @@ function mulaiTantanganUlang(){
 }
 setInterval(perbaruiKartuTantangan,2000);
 
+function tarikNilaiUlang(){ var skrg=Date.now(); if(window.__tarikNilaiTerakhir && skrg-window.__tarikNilaiTerakhir<15000) return; window.__tarikNilaiTerakhir=skrg; if(window.__tarikNilai) window.__tarikNilai(); }
 // START
 try{
   var st=el("js-status"); if(st){ st.textContent="✅ JavaScript AKTIF - siap dipakai"; st.style.background="#f0fdf4"; st.style.color="#16a34a"; }
