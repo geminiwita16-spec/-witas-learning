@@ -1772,7 +1772,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V2.2";
+var VERSI_APLIKASI="V2.3";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
@@ -2290,7 +2290,13 @@ function tampilkanBintangSiswa(){ var b=el("siswa-bintang"); if(b) b.textContent
 var kbDaftarSoal=[], kbSoalIdx=0, seretDaftarSoal=[], seretSoalIdx=0, modeLatihanDipilih="biasa";
 function pilihModeLatihan(mode){
   modeLatihanDipilih=mode;
-  perbaruiTampilanModeLatihan();
+  /* V2.3: klik mode langsung bangun panelnya (dulu cuma sembunyiin panel lain,
+     panel terpilih baru muncul setelah pindah halaman lalu balik) */
+  try{ perbaruiPanelKartuBalik(); }catch(e){ perbaruiTampilanModeLatihan(); }
+  if(mode==="kb"||mode==="seret"){
+    var box=el(mode==="kb"?"box-kartu-balik":"box-seret-pasangan");
+    if(box && !box.classList.contains("hidden")) setTimeout(function(){ box.scrollIntoView({behavior:"smooth",block:"nearest"}); },60);
+  }
 }
 function perbaruiTampilanModeLatihan(){
   var chooser=el("pilih-mode-latihan"); if(!chooser) return;
