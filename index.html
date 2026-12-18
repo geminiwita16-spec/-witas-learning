@@ -233,7 +233,7 @@ body.punya-nav .wrap{ padding-bottom:96px; }
 #btn-simpan-soal{margin-bottom:12px}
 .v15-spacer-bawah{height:90px}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script></head><body>
-<div class="topbar"><div><h1>Wita's Learning <span style="font-size:11px;background:#16a34a;padding:2px 7px;border-radius:99px">ONLINE</span> <span id="label-versi" style="font-size:11px;background:#fff;color:#2563eb;padding:2px 7px;border-radius:99px;font-weight:900">V.1</span></h1><p id="top-sub">📷 Instagram: @krisnagita97</p></div><button id="btn-segarkan" style="display:none;" type="button" onclick="segarkanAplikasi()" title="Muat ulang: ambil versi + data terbaru" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-right:8px">🔄 Segarkan</button><button id="btn-kirim-materi" style="display:none;" type="button" onclick="kirimMateriKeCloud()" title="Sesekali aja: kirim materi + soal dari perangkat ke Supabase" style="width:auto;padding:9px 12px;font-size:13px;background:#f59e0b;color:#fff;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-right:8px">☁️ Kirim Materi ke Cloud</button><span id="jejak-perubahan-guru" style="display:none;font-size:12px;font-weight:800;color:#fff;margin-right:8px;align-self:center"></span><button type="button" onclick="logout()" id="btn-logout" class="hidden" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer">Keluar</button></div>
+<div class="topbar"><div><h1>Wita's Learning <span style="font-size:11px;background:#16a34a;padding:2px 7px;border-radius:99px">ONLINE</span> <span id="label-versi" style="font-size:11px;background:#fff;color:#2563eb;padding:2px 7px;border-radius:99px;font-weight:900">V.62 Mode Perangkat</span></h1><p id="top-sub">📷 Instagram: @krisnagita97</p></div><button id="btn-segarkan" style="display:none;" type="button" onclick="segarkanAplikasi()" title="Muat ulang: ambil versi + data terbaru" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-right:8px">🔄 Segarkan</button><button id="btn-kirim-materi" style="display:none;" type="button" onclick="kirimMateriKeCloud()" title="Sesekali aja: kirim materi + soal dari perangkat ke Supabase" style="width:auto;padding:9px 12px;font-size:13px;background:#f59e0b;color:#fff;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-right:8px">☁️ Kirim Materi ke Cloud</button><span id="jejak-perubahan-guru" style="display:none;font-size:12px;font-weight:800;color:#fff;margin-right:8px;align-self:center"></span><button type="button" onclick="logout()" id="btn-logout" class="hidden" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer">Keluar</button></div>
 <div class="wrap">
 <div id="js-status">Memuat...</div>
 <div id="online-status">⏳ Menghubungkan ke Supabase...</div>
@@ -1772,7 +1772,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V2.1";
+var VERSI_APLIKASI="V2.2";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
@@ -4218,6 +4218,50 @@ function mulaiTantanganUlang(){
 setInterval(perbaruiKartuTantangan,2000);
 
 function tarikNilaiUlang(){ var skrg=Date.now(); if(window.__tarikNilaiTerakhir && skrg-window.__tarikNilaiTerakhir<15000) return; window.__tarikNilaiTerakhir=skrg; if(window.__tarikNilai) window.__tarikNilai(); }
+
+/* V2.2 - Beranda ringkas: stats + Lanjutkan tetap tampil, sisanya laci */
+function bukaLaciBeranda(id,btn){
+  var laci=document.querySelectorAll('.laci-beranda');var target=el(id);var buka=target&&target.style.display!=='block';
+  laci.forEach(function(x){x.style.display='none'});
+  document.querySelectorAll('.btn-jelajahi').forEach(function(b){b.style.background='#eff6ff';b.style.color='#1d4ed8';b.style.borderColor='#bfdbfe'});
+  if(buka){target.style.display='block';if(btn){btn.style.background='#2563eb';btn.style.color='#fff';btn.style.borderColor='#2563eb'}target.scrollIntoView({behavior:'smooth',block:'nearest'});}
+}
+function susunBerandaV22(){
+  var wadah=el('siswa-tab-beranda');if(!wadah||wadah.__v22)return;wadah.__v22=true;
+  var anak=Array.prototype.slice.call(wadah.children);
+  function cari(kata){return anak.find(function(x){return x.textContent&&x.textContent.indexOf(kata)>=0})}
+  var halo=cari('Halo!'),soal=cari('Soal di HP Ini'),pwa=el('pwa-card'),ulang=el('kartu-tantangan');
+  var harian=cari('Tantangan Harian'),peta=cari('Peta Petualanganku'),koleksi=cari('Koleksi Kartuku'),lanjut=cari('Lanjutkan Belajar'),baru=cari('Materi Terbaru'),terakhir=cari('Tes Terakhirmu');
+  var stats=anak.find(function(x){return x.querySelector&&x.querySelector('#stat-tes')});
+  // Kartu Aksi Cepat
+  var aksi=document.createElement('div');aksi.className='card';
+  aksi.innerHTML='<h2 style="font-size:18px">⚡ Aksi Cepat</h2>';
+  var gridA=document.createElement('div');gridA.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px';
+  var btnUp=el('btn-tarik-manual'),btnPasang=el('pwa-btn');
+  if(btnUp){btnUp.textContent='⬆️ Upgrade Materi & Soal';gridA.appendChild(btnUp)}
+  if(btnPasang){btnPasang.textContent='📲 Pasang Aplikasi';gridA.appendChild(btnPasang)}
+  aksi.appendChild(gridA);
+  ['jumlah-soal-siswa','status-tarik-manual'].forEach(function(id){var e=el(id);if(e)aksi.appendChild(e)});
+  var petunjuk=el('pwa-petunjuk');if(petunjuk)aksi.appendChild(petunjuk);
+  // Kartu Jelajahi
+  var jel=document.createElement('div');jel.className='card';
+  jel.innerHTML='<h2 style="font-size:18px">🧭 Jelajahi</h2><p class="sub" style="text-align:left">Pencet tombolnya, isinya kebuka di bawah ini.</p>';
+  var grid=document.createElement('div');grid.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px';
+  jel.appendChild(grid);
+  var daftar=[['🎯 Tantangan Harian',harian,'laci-harian'],['🗺️ Peta Petualanganku',peta,'laci-peta'],['🃏 Koleksi Kartuku',koleksi,'laci-koleksi'],['🆕 Materi Terbaru',baru,'laci-baru'],['🕘 Tes Terakhirku',terakhir,'laci-terakhir']];
+  daftar.forEach(function(d){
+    if(!d[1])return;
+    var b=document.createElement('button');b.type='button';b.className='btn-jelajahi';b.textContent=d[0];
+    b.style.cssText='padding:12px 8px;border-radius:12px;border:2px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-weight:800;font-size:13px;cursor:pointer';
+    b.onclick=function(){bukaLaciBeranda(d[2],b)};grid.appendChild(b);
+    d[1].id=d[2];d[1].classList.add('laci-beranda');d[1].style.display='none';d[1].style.marginTop='10px';jel.appendChild(d[1]);
+  });
+  // Susun ulang urutan
+  [halo,stats,jel,aksi,lanjut,ulang].forEach(function(x){if(x)wadah.appendChild(x)});
+  if(soal)soal.remove();if(pwa)pwa.remove();
+}
+setTimeout(susunBerandaV22,300);
+
 // START
 try{
   var st=el("js-status"); if(st){ st.textContent="✅ JavaScript AKTIF - siap dipakai"; st.style.background="#f0fdf4"; st.style.color="#16a34a"; }
