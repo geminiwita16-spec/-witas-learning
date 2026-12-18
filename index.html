@@ -233,20 +233,20 @@ body.punya-nav .wrap{ padding-bottom:96px; }
 #btn-simpan-soal{margin-bottom:12px}
 .v15-spacer-bawah{height:90px}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script></head><body>
-<div class="topbar"><div><h1>Wita's Learning <span style="font-size:11px;background:#16a34a;padding:2px 7px;border-radius:99px">ONLINE</span> <span id="label-versi" style="font-size:11px;background:#fff;color:#2563eb;padding:2px 7px;border-radius:99px;font-weight:900">V.62 Mode Perangkat</span></h1><p id="top-sub">📷 Instagram: @krisnagita97</p></div><button id="btn-segarkan" style="display:none;" type="button" onclick="segarkanAplikasi()" title="Muat ulang: ambil versi + data terbaru" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-right:8px">🔄 Segarkan</button><button id="btn-kirim-materi" style="display:none;" type="button" onclick="kirimMateriKeCloud()" title="Sesekali aja: kirim materi + soal dari perangkat ke Supabase" style="width:auto;padding:9px 12px;font-size:13px;background:#f59e0b;color:#fff;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-right:8px">☁️ Kirim Materi ke Cloud</button><span id="jejak-perubahan-guru" style="display:none;font-size:12px;font-weight:800;color:#fff;margin-right:8px;align-self:center"></span><button type="button" onclick="logout()" id="btn-logout" class="hidden" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer">Keluar</button></div>
+<div class="topbar"><div><h1>Wita's Learning <span style="font-size:11px;background:#16a34a;padding:2px 7px;border-radius:99px">ONLINE</span> <span id="label-versi" style="font-size:11px;background:#fff;color:#2563eb;padding:2px 7px;border-radius:99px;font-weight:900">V.1</span></h1><p id="top-sub">📷 Instagram: @krisnagita97</p></div><button id="btn-segarkan" style="display:none;" type="button" onclick="segarkanAplikasi()" title="Muat ulang: ambil versi + data terbaru" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-right:8px">🔄 Segarkan</button><button id="btn-kirim-materi" style="display:none;" type="button" onclick="kirimMateriKeCloud()" title="Sesekali aja: kirim materi + soal dari perangkat ke Supabase" style="width:auto;padding:9px 12px;font-size:13px;background:#f59e0b;color:#fff;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-right:8px">☁️ Kirim Materi ke Cloud</button><span id="jejak-perubahan-guru" style="display:none;font-size:12px;font-weight:800;color:#fff;margin-right:8px;align-self:center"></span><button type="button" onclick="logout()" id="btn-logout" class="hidden" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer">Keluar</button></div>
 <div class="wrap">
 <div id="js-status">Memuat...</div>
 <div id="online-status">⏳ Menghubungkan ke Supabase...</div>
 
 <div id="page-login" class="card">
-<h2>Selamat Datang! 👋</h2><p class="sub">Pilih peran kamu untuk masuk.</p><p id="jumlah-soal-login" style="text-align:center;font-size:13px;font-weight:800;color:#2563eb;margin:2px 0 10px">Memuat soal di HP ini...</p>
+<h2>Selamat Datang! 👋</h2><p class="sub"></p><p id="jumlah-soal-login" style="text-align:center;font-size:13px;font-weight:800;color:#2563eb;margin:2px 0 10px">Memuat soal di HP ini...</p>
 <div class="tabs"><button type="button" id="tab-siswa" onclick="pilihPeran('siswa')" class="active">👦 Siswa</button><button type="button" id="tab-guru" onclick="pilihPeran('guru')">👩‍🏫 Guru</button></div>
 <div id="form-siswa">
-<label>Nama Siswa:</label><input id="login-nama" placeholder="Contoh: Budi Santoso">
-<label>Kelas:</label><input id="login-kelas" placeholder="Contoh: 4A / 4B / 4C - ketik bebas" autocomplete="off" autocapitalize="characters">
-<p class="hint" style="margin:6px 0 0;text-align:left">Ketik kelasnya, contoh: 4A, 4B, 4C, 4D, atau kelas lain.</p>
+<label>Nama Siswa:</label><input id="login-nama" placeholder="Contoh: Wita Gemini">
+<label>Kelas:</label><input id="login-kelas" placeholder="" autocomplete="off" autocapitalize="characters">
+<p class="hint" style="margin:6px 0 0;text-align:left"></p>
 <label>Kode Siswa:</label><input id="login-kode-siswa" placeholder="Masukkan kode dari guru, contoh: CHACA-7K2P" autocomplete="off" autocapitalize="characters">
-<p class="hint" style="margin:6px 0 0;text-align:left">🔒 Hanya siswa yang namanya sudah didaftarkan guru + punya kode yang bisa masuk. Minta kode ke guru.</p>
+<p class="hint" style="margin:6px 0 0;text-align:left">🔒 Daftar Untuk Akses Login </p>
 <button type="button" class="btn" onclick="loginSiswa()" style="margin-top:18px">Masuk Sebagai Siswa →</button>
 </div>
 <div id="form-guru" class="hidden">
@@ -256,20 +256,20 @@ body.punya-nav .wrap{ padding-bottom:96px; }
 <button type="button" class="btn btn-orange" onclick="loginGuru()" style="margin-top:14px">Masuk Sebagai Guru →</button>
 </div>
 <p id="login-error" class="error"></p>
-<p class="hint">Data tersimpan ONLINE di Supabase.<br>Guru & siswa pakai link yang sama.</p>
+<p class="hint"><br></p>
 </div>
 
 <div id="page-depan-nilai" class="card">
 <h2 style="font-size:18px">🏆 Papan Nilai - Yang Sudah Ikut Tes</h2>
 <p class="sub" id="depan-ringkas-nilai">Memuat nilai...</p>
 <div style="overflow-x:auto"><table><thead><tr><th>🏅</th><th>Nama</th><th>Kelas</th><th>Mata Pelajaran</th><th>Materi</th><th>Subbab</th><th>Benar</th><th>Salah</th><th>Nilai</th><th>Tanggal</th></tr></thead><tbody id="tbody-nilai-depan"></tbody></table></div>
-<p class="hint">Daftar ini update otomatis (live). Kalau kamu baru selesai tes, namamu langsung muncul di sini.<br>Untuk mengerjakan tes, login sebagai siswa di atas.</p>
+<p class="hint"><br>Untuk mengerjakan tes, login sebagai siswa di atas.</p>
 </div>
 
 <div id="page-siswa" class="hidden">
 <div id="siswa-tab-beranda">
 <div class="card" style="text-align:center"><h2 id="siswa-halo">Halo!</h2><p class="sub" id="siswa-info"></p><p class="sub" id="siswa-bintang" style="font-weight:800;color:#b45309"></p><p class="sub" id="siswa-api-permata" style="font-weight:800;color:#c2410c"></p><p class="sub" id="beranda-semangat" style="font-style:italic"></p></div><div class="card" style="text-align:center"><h2 style="font-size:18px">Soal di HP Ini</h2><p class="sub" id="jumlah-soal-siswa">Memuat...</p><button type="button" class="btn" id="btn-tarik-manual" onclick="tarikManualSiswa()">Upgrade Materi &amp; Soal</button><p class="hint" id="status-tarik-manual" style="margin-top:8px">Upgrade terakhir: belum pernah</p></div><div class="card" id="kartu-tantangan" style="text-align:center;display:none"><h2 style="font-size:18px">Tantangan Ulang</h2><p class="sub" id="teks-tantangan"></p><button type="button" class="btn btn-orange" onclick="mulaiTantanganUlang()">Tantang Lagi</button></div>
-<div class="card" id="pwa-card"><h2 style="font-size:18px">📲 Pasang Aplikasinya!</h2><p class="sub" style="text-align:left">Pasang Wita's Learning di HP-mu, biar ada ikonnya di layar utama dan bisa dibuka layar penuh kayak aplikasi beneran!</p><button type="button" class="btn btn-green" id="pwa-btn" onclick="pasangAplikasi()">📲 Pasang Aplikasi</button><div id="pwa-petunjuk" class="hidden" style="margin-top:10px;text-align:left;font-size:13px;color:#475569"><b>Cara pasang di HP-mu:</b><br>🍏 <b>iPhone:</b> ketuk tombol <b>Bagikan</b> (kotak + panah ke atas) → <b>Tambah ke Layar Utama</b> → <b>Tambah</b>.<br>🤖 <b>Android:</b> ketuk titik tiga <b>⋮</b> di pojok browser → <b>Tambahkan ke Layar Utama</b> / <b>Instal aplikasi</b>.<br><button type="button" class="btn btn-small" onclick="tutupPetunjukPWA()">OK, mengerti</button></div></div>
+<div class="card" id="pwa-card"><h2 style="font-size:18px">📲 Pasang Aplikasinya!</h2><p class="sub" style="text-align:left"></p><button type="button" class="btn btn-green" id="pwa-btn" onclick="pasangAplikasi()">📲 Pasang Aplikasi</button><div id="pwa-petunjuk" class="hidden" style="margin-top:10px;text-align:left;font-size:13px;color:#475569"><b>Cara pasang di HP-mu:</b><br>🍏 <b>iPhone:</b> ketuk tombol <b>Bagikan</b> (kotak + panah ke atas) → <b>Tambah ke Layar Utama</b> → <b>Tambah</b>.<br>🤖 <b>Android:</b> ketuk titik tiga <b>⋮</b> di pojok browser → <b>Tambahkan ke Layar Utama</b> / <b>Instal aplikasi</b>.<br><button type="button" class="btn btn-small" onclick="tutupPetunjukPWA()">OK, mengerti</button></div></div>
 <div class="card"><h2 style="font-size:18px">🎯 Tantangan Harian</h2><p class="sub" style="text-align:left">1 soal setiap hari. Jawab benar 7 hari berturut-turut, dapat lencana 🔥 Semangat 7 Hari!</p><div id="tantangan-harian-box"></div></div> <div class="card"><h2 style="font-size:18px">🗺️ Peta Petualanganku</h2><p class="sub" style="text-align:left">Tap nomor Pos-nya, lalu 1 kartu Pos kebuka di bawah. ⬜ Belum dicoba • 🟡 Udah latihan • 🟢 Tes lulus • 🔴 Tes belum lulus.</p><div id="peta-petualangan"></div><div id="peta-pos-aktif" style="margin-top:10px"></div></div> <div class="card"><h2 style="font-size:18px">🃏 Koleksi Kartuku</h2><p class="sub" id="kartu-beranda-teks" style="text-align:left">🃏 Koleksi Kartuku: 0 dari 0 kartu</p><button type="button" class="btn btn-green" onclick="bukaKoleksiKartu()">🃏 Lihat Koleksiku</button></div> <div class="card"><h2 style="font-size:18px">▶️ Lanjutkan Belajar</h2><div id="beranda-lanjut"></div></div>
 <div style="display:flex;gap:10px;margin-bottom:14px"><div class="card" style="flex:1;text-align:center;margin:0;padding:14px 6px"><div id="stat-tes" style="font-size:22px;font-weight:900"></div><div style="font-size:11px;color:#64748b;font-weight:700">📝 Total Tes</div></div><div class="card" style="flex:1;text-align:center;margin:0;padding:14px 6px"><div id="stat-rata" style="font-size:22px;font-weight:900"></div><div style="font-size:11px;color:#64748b;font-weight:700">📊 Rata-rata</div></div><div class="card" style="flex:1;text-align:center;margin:0;padding:14px 6px"><div id="stat-bintang" style="font-size:22px;font-weight:900"></div><div style="font-size:11px;color:#64748b;font-weight:700">⭐ Bintang</div></div></div>
 <div class="card"><h2 style="font-size:18px">🆕 Materi Terbaru</h2><div id="beranda-materi-baru"></div></div>
@@ -283,14 +283,14 @@ body.punya-nav .wrap{ padding-bottom:96px; }
 <button type="button" class="btn btn-orange" id="btn-mode-kb" onclick="pilihModeLatihan('kb')" style="padding:10px 6px;font-size:13px;opacity:.55">🎴<br>Kartu Balik</button>
 <button type="button" class="btn btn-green" id="btn-mode-seret" onclick="pilihModeLatihan('seret')" style="padding:10px 6px;font-size:13px;opacity:.55">🧲<br>Drag Match</button>
 </div>
-<p class="hint" style="margin:6px 0 0">Latihan Biasa = PG + Esai + Pasangkan. Kartu Balik & Drag Match = main dari soal Pasangkan.</p>
+<p class="hint" style="margin:6px 0 0"></p>
 </div>
 <label>1. Pilih Kelas:</label><select id="siswa-test-kelas" onchange="isiMapelTestSiswa()"></select>
 <label>2. Pilih Mata Pelajaran:</label><select id="siswa-test-mapel" onchange="isiMateriTestDropdown()" disabled></select>
 <label>3. Pilih Materi Tes:</label><select id="siswa-materi-test" onchange="isiSubbabTestSiswa()" disabled></select>
 <label>4. Pilih Subbab:</label><select id="siswa-subbab-test" onchange="tampilkanInfoMateriTest()" disabled></select>
 <div id="info-materi-test" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;margin-top:10px;font-size:13px;line-height:1.6"></div>
-<div id="area-latihan-biasa"><label>Jumlah Soal Pilihan Ganda:</label><input type="number" id="siswa-jumlah-pg" min="0" max="1000" value="10" placeholder="Contoh: 10"><label>Jumlah Soal Esai:</label><input type="number" id="siswa-jumlah-esai" min="0" max="1000" value="0" placeholder="Contoh: 5"><label>Jumlah Soal Pasangkan:</label><input type="number" id="siswa-jumlah-pasangkan" min="0" max="1000" value="0" placeholder="Contoh: 2"><p class="hint" id="hint-jumlah-tes">Pilih sendiri campurannya. Contoh: PG 10 + Esai 0 = Tes Pilihan Ganda saja. PG 0 + Esai 5 = Tes Esai saja. PG 10 + Esai 5 + Pasangkan 2 = Tes Kombinasi. Soal diambil acak dari bank soal materi ini — jadi bisa buat 100 soal, tiap tes keluar beda-beda.</p>
+<div id="area-latihan-biasa"><label>Jumlah Soal Pilihan Ganda:</label><input type="number" id="siswa-jumlah-pg" min="0" max="1000" value="10" placeholder="Contoh: 10"><label>Jumlah Soal Esai:</label><input type="number" id="siswa-jumlah-esai" min="0" max="1000" value="0" placeholder="Contoh: 5"><label>Jumlah Soal Pasangkan:</label><input type="number" id="siswa-jumlah-pasangkan" min="0" max="1000" value="0" placeholder="Contoh: 2"><p class="hint" id="hint-jumlah-tes"></p>
 <button type="button" class="btn" onclick="mulaiKuisDariTabTest()" style="margin-top:18px">▶ Mulai Mengerjakan Soal</button></div>
 <p id="siswa-error" class="error"></p><div id="box-kartu-balik" class="hidden" style="background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:12px;margin-top:14px">
 <h3 style="font-size:15px;margin:0 0 6px">🎴 Kartu Balik (Memory Match)</h3>
@@ -308,7 +308,7 @@ body.punya-nav .wrap{ padding-bottom:96px; }
 <button type="button" class="btn btn-green" id="seret-btn-main" onclick="mulaiSeretPasangan()" style="margin-top:10px">▶ Main Seret Pasangan</button>
 <p class="hint" style="margin:8px 0 0">Tekan kartu kiri, seret ke pasangannya di kanan. Kalau salah, kartunya mental balik. Latihan soal berurutan dari soal pertama. Pasangan dari tiap soal tetap persis, tidak dicampur soal lain. Tanpa timer. Masuk Nilai Latihan.</p>
 </div>
-<div id="siswa-tab-materi" class="hidden"><div class="card"><h2 style="font-size:18px">📚 Materi Pelajaran</h2><p class="sub" style="text-align:left">Download / baca materi saja, tidak perlu ikut tes.</p>
+<div id="siswa-tab-materi" class="hidden"><div class="card"><h2 style="font-size:18px">📚 Materi Pelajaran</h2><p class="sub" style="text-align:left"></p>
 <label>1. Pilih Kelas:</label><select id="siswa-kelas-pilih" onchange="isiMapelSiswa()"></select>
 <label>2. Pilih Mata Pelajaran:</label><select id="siswa-mapel-pilih" onchange="isiMateriSiswa()"></select>
 <label>3. Pilih Materi:</label><select id="siswa-materi" onchange="isiSubbabSiswa()"></select>
@@ -321,7 +321,7 @@ body.punya-nav .wrap{ padding-bottom:96px; }
 </div></div></div>
 <div class="card"><h2 style="font-size:18px" id="judul-nilai-siswa">📊 Nilai Tes</h2><div class="tab-nilai"><button type="button" id="btn-nilai-siswa-tes" onclick="pilihPapanNilaiSiswa('tes')">📝 Nilai Tes</button><button type="button" id="btn-nilai-siswa-latihan" onclick="pilihPapanNilaiSiswa('latihan')">🎮 Nilai Latihan</button></div><p class="sub" id="siswa-ringkas">Belum ada percobaan.</p>
 <label>Filter Mata Pelajaran:</label><select id="filter-nilai-mapel-siswa" onchange="tampilkanNilaiSiswa()"></select><div id="wadah-nilai-siswa" style="display:flex;flex-direction:column;gap:12px;margin-top:10px"></div>
-<div style="margin-top:14px"><button type="button" class="btn btn-green btn-small" onclick="downloadCSV()">⬇ Download Nilai (CSV)</button><p class="hint">Riwayat nilai tidak bisa dihapus oleh siswa.<br>Hanya guru yang bisa menghapusnya.</p></div></div>
+<div style="margin-top:14px"><button type="button" class="btn btn-green btn-small" onclick="downloadCSV()">⬇ Download Nilai (CSV)</button><p class="hint"><br></p></div></div>
 </div>
 
 <div id="modal-koreksi-esai" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:18px 12px;overflow-y:auto" onclick="if(event.target===this) tutupKoreksiEsai()"><div style="background:#fff;border-radius:18px;width:100%;max-width:560px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,0.3);margin-top:20px"><div style="display:flex;justify-content:space-between;gap:10px"><div><h2 style="font-size:19px;margin:0">✍️ Lihat / Ubah Nilai Esai</h2><p class="sub" style="text-align:left;margin:6px 0 0">Esai sudah dinilai OTOMATIS: Kata Kunci (BENAR kalau minimal 60% kata kunci muncul) atau Urutan Kata (BENAR kalau urutan katanya persis sama). Di sini guru hanya mengubah kalau perlu.</p><p id="koreksi-esai-nama" class="sub" style="text-align:left;margin:6px 0 0"></p></div><button type="button" class="btn btn-gray btn-small" onclick="tutupKoreksiEsai()">✖ Tutup</button></div><div id="koreksi-esai-list" style="margin-top:14px"></div><button type="button" class="btn btn-green" onclick="simpanKoreksiEsai()" style="width:100%;margin-top:12px">💾 Simpan Perubahan (Override) & Hitung Ulang Nilai</button></div></div>
@@ -438,7 +438,7 @@ body.punya-nav .wrap{ padding-bottom:96px; }
 <div id="guru-beranda-ringkas"></div><p class="hint">Kelola semuanya lewat menu di bawah ya, Bu! 👇</p></div></div>
 <div id="guru-tab-materi">
 <div class="card"><h2 style="font-size:18px">➕ Tambah Materi Baru</h2>
-<p class="sub" style="text-align:left"><b>Pengaturan 1 — Rumah Materi</b> — Isi dari atas ke bawah, lalu klik <b>SIMPAN</b>. Form ini hanya membuat rumah-nya: Materi + Sub Bab. File materi diupload nanti di dalam tiap Sub Bab. Kalau Materi-nya sudah pernah disimpan, Sub Bab baru akan ditambah ke Materi itu.</p>
+<p class="sub" style="text-align:left"></p>
 <label>1. Kelas:</label><input id="materi-kelas" placeholder="Contoh: 4A / 4B / 4C - ketik bebas" value="4A" autocapitalize="characters">
 <button type="button" class="btn btn-outline btn-small" onclick="simpanKelasGuru()" style="margin-top:8px">💾 Simpan Kelas Ini</button>
 <label>2. Mata Pelajaran:</label><input id="materi-mapel" placeholder="Contoh: Matematika / Bahasa Indonesia / IPAS" value="Matematika">
@@ -446,17 +446,17 @@ body.punya-nav .wrap{ padding-bottom:96px; }
 <label>3. Materi:</label><input id="materi-judul" placeholder="Contoh: Bilangan Cacah">
 <label>4. Sub Bab Materi:</label><input id="materi-subbab" placeholder="Contoh: Menentukan Nilai Tempat">
 <label>Deskripsi Singkat (Sub Bab ini):</label><textarea id="materi-desk" placeholder="Contoh: Nilai tempat ratusan, puluhan, satuan"></textarea>
-<p class="hint" style="text-align:left">🏠 Form ini hanya membuat <b>rumah</b>-nya saja: Materi + Sub Bab. <b>File materi TIDAK diupload di sini.</b><br>Setelah tersimpan, klik <b>Buka Subbab</b> di Daftar Materi di bawah → di dalam Sub Bab-nya ada tombol <b>📎 Tambah File</b> → upload file materi di sana (bisa 2 file atau lebih).</p>
+<p class="hint" style="text-align:left">🏠 Form ini hanya membuat <b>rumah materi</b></p>
 <button type="button" class="btn btn-green" onclick="tambahMateri()" style="margin-top:14px">💾 &nbsp; SIMPAN &nbsp;</button><p id="materi-error" class="error"></p>
 </div>
-<div class="card"><h2 style="font-size:18px">🔍 Filter Daftar Materi</h2><p class="sub">Untuk menyaring Daftar Materi Tersimpan di bawah. Pilih Kelas dan Mata Pelajaran, daftar langsung berubah.</p><div class="row"><select id="filter-guru-kelas" onchange="tampilkanMateriGuru()"><option value="">Semua Kelas</option></select><select id="filter-guru-mapel" onchange="tampilkanMateriGuru()"><option value="">Semua Mapel</option></select></div></div>
-<div class="card"><h2 style="font-size:18px">📚 Daftar Materi Tersimpan</h2><p class="sub">Setelah tersimpan, klik Buka Subbab untuk upload file di dalam Sub Bab-nya (tombol 📎 Tambah File). Soal diatur dari tab Soal.</p><div id="list-materi"></div></div>
+<div class="card"><h2 style="font-size:18px">🔍 Filter Daftar Materi</h2><p class="sub"></p><div class="row"><select id="filter-guru-kelas" onchange="tampilkanMateriGuru()"><option value="">Semua Kelas</option></select><select id="filter-guru-mapel" onchange="tampilkanMateriGuru()"><option value="">Semua Mapel</option></select></div></div>
+<div class="card"><h2 style="font-size:18px">📚 Daftar Materi Tersimpan</h2><p class="sub"></p><div id="list-materi"></div></div>
 </div>
 <div id="guru-tab-soal" class="hidden">
-<div class="card"><h2 style="font-size:18px">✍️ Soal</h2><p class="sub" style="text-align:left"><b>Pengaturan 2</b> — Pilih dari atas ke bawah. Setelah Sub Bab dipilih, muncul Sub Bab-nya + 3 tombol: <b>Buat Soal</b>, <b>download worksheet</b>, <b>hapus</b>.</p><label>1. Kelas:</label><select id="filter-soal-kelas" onchange="onFilterSoalKelas()"><option value="">-- Pilih Kelas dulu --</option></select><label>2. Mata Pelajaran:</label><select id="filter-soal-mapel" onchange="onFilterSoalMapel()" disabled><option value="">-- Pilih Kelas dulu, baru Mapel --</option></select><label>3. Materi:</label><select id="filter-soal-materi" onchange="onFilterSoalMateri()" disabled><option value="">-- Pilih Mata Pelajaran dulu --</option></select><label>4. Sub Bab Materi:</label><select id="filter-soal-subbab" onchange="onFilterSoalSubbab()" disabled><option value="">-- Pilih Materi dulu --</option></select><button type="button" class="btn btn-gray btn-small" onclick="resetFilterSoal()" style="margin-top:10px">🔄 Ulangi Pilih</button><div id="panel-subbab-soal" style="margin-top:14px"></div><div id="list-materi-soal" style="margin-top:14px"></div></div>
+<div class="card"><h2 style="font-size:18px">✍️ Soal</h2><p class="sub" style="text-align:left"></p><label>1. Kelas:</label><select id="filter-soal-kelas" onchange="onFilterSoalKelas()"><option value="">-- Pilih Kelas dulu --</option></select><label>2. Mata Pelajaran:</label><select id="filter-soal-mapel" onchange="onFilterSoalMapel()" disabled><option value="">-- Pilih Kelas dulu, baru Mapel --</option></select><label>3. Materi:</label><select id="filter-soal-materi" onchange="onFilterSoalMateri()" disabled><option value="">-- Pilih Mata Pelajaran dulu --</option></select><label>4. Sub Bab Materi:</label><select id="filter-soal-subbab" onchange="onFilterSoalSubbab()" disabled><option value="">-- Pilih Materi dulu --</option></select><button type="button" class="btn btn-gray btn-small" onclick="resetFilterSoal()" style="margin-top:10px">🔄 Ulangi Pilih</button><div id="panel-subbab-soal" style="margin-top:14px"></div><div id="list-materi-soal" style="margin-top:14px"></div></div>
 </div>
 <div id="guru-tab-akses" class="hidden">
-<div class="card"><h2 style="font-size:18px">🔑 Kelola Akses Siswa (Kode Login)</h2><p class="sub">Hanya siswa yang namanya + kodenya ada di sini yang bisa login. Contoh: daftarkan <b>Chaca</b>, kode dibuat otomatis.</p>
+<div class="card"><h2 style="font-size:18px">🔑 Kelola Akses Siswa (Kode Login)</h2><p class="sub"></p>
 <label>Nama Siswa yang Diizinkan:</label><input id="akses-nama" placeholder="Contoh: Chaca">
 <label>Kelas Siswa:</label><input id="akses-kelas" placeholder="Contoh: 4A" value="4A" autocapitalize="characters">
 <button type="button" class="btn btn-orange" onclick="tambahSiswaAkses()" style="margin-top:14px">🎲 Buat Kode & Daftarkan Siswa Ini</button>
@@ -465,7 +465,7 @@ body.punya-nav .wrap{ padding-bottom:96px; }
 <div id="list-siswa-akses" style="margin-top:14px"></div></div>
 </div>
 <div id="guru-tab-nilai" class="hidden">
-<div class="card"><h2 style="font-size:18px" id="judul-nilai-guru">📊 Semua Nilai Siswa — Nilai Tes</h2><div class="tab-nilai"><button type="button" id="btn-nilai-guru-tes" onclick="pilihPapanNilaiGuru('tes')">📝 Nilai Tes</button><button type="button" id="btn-nilai-guru-latihan" onclick="pilihPapanNilaiGuru('latihan')">🎮 Nilai Latihan</button></div><p class="sub" style="text-align:left">Nilai Tes = tes sekali sehari / pakai kode. Nilai Latihan = semua percobaan latihan, bebas ngulang, tanpa kode.</p>
+<div class="card"><h2 style="font-size:18px" id="judul-nilai-guru">📊 Semua Nilai Siswa — Nilai Tes</h2><div class="tab-nilai"><button type="button" id="btn-nilai-guru-tes" onclick="pilihPapanNilaiGuru('tes')">📝 Nilai Tes</button><button type="button" id="btn-nilai-guru-latihan" onclick="pilihPapanNilaiGuru('latihan')">🎮 Nilai Latihan</button></div><p class="sub" style="text-align:left"></p>
 <label>Filter Materi:</label><select id="filter-nilai-materi" onchange="tampilkanNilaiGuru()"></select>
 <p class="sub" id="guru-ringkas-nilai"></p><p class="sub" id="supabase-status" style="color:#b45309">☁️ Supabase: menunggu sinkron pertama...</p>
 <div id="wadah-nilai-guru" style="display:flex;flex-direction:column;gap:12px"></div>
@@ -1772,7 +1772,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V.62 Mode Perangkat";
+var VERSI_APLIKASI="V2.1";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
