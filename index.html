@@ -872,21 +872,21 @@ function sinkronBintangDariSupabase(){
 var materiCache = []; // dari Supabase
   /* V.61: pulihkan materi+soal dari memori perangkat (materi itu yg berat, jangan bolak-balik ke Supabase) */
   try{ var _m = JSON.parse(localStorage.getItem("wita_materi_cache")||"[]"); if(Array.isArray(_m) && _m.length) materiCache = _m; }catch(e){}
-  function simpanMateriPerangkat(){ try{ localStorage.setItem("wita_materi_cache", JSON.stringify(materiCache||[])); }catch(e){} }
+  function simpanMateriPerangkat(){ try{ localStorage.setItem("wita_materi_cache", JSON.stringify(materiCache||[])); }catch(e){} try{ if(typeof idbSimpan==="function") idbSimpan("materi", materiCache||[]); }catch(e){} }
   /* V.61: kirim materi+soal ke Cloud - HANYA kalau Guru pencet tombolnya (sesekali aja) */
   async function kirimMateriKeCloud(){
     if(typeof peran==="undefined" || peran!=="guru"){ alert("Hanya Guru yang boleh kirim materi ke Cloud."); return; }
     try{ var _pg2=document.getElementById('page-guru'); if(!_pg2 || _pg2.classList.contains('hidden')){ alert("Login dulu sebagai Guru, baru bisa kirim materi."); return; } }catch(e){ return; }
     if(!materiCache || !materiCache.length){ alert("Belum ada materi di perangkat ini."); return; }
-    if(!confirm("Kirim "+materiCache.length+" materi + semua soalnya ke Supabase sekarang? Ini yang berat, jadi cuma sesekali aja.")) return;
+    if(!confirm("Kirim editan materi yang berubah ke Supabase sekarang?")) return;
     window.__SYNC_MATERI_OK = true;
     try{ var pendH=JSON.parse(localStorage.getItem("wita_hapus_pending")||"[]"); for(var h=0;h<pendH.length;h++){ await fetch(SUPABASE_URL+"/rest/v1/materi?id=eq."+encodeURIComponent(pendH[h]),{method:"PATCH",headers:supaHeaders("return=minimal"),body:JSON.stringify({dihapus:true,diperbarui_pada:new Date().toISOString(),soal:[],files:[],subbabs:[],tests:[]})}); } localStorage.removeItem("wita_hapus_pending"); }catch(e){}
     try{
       var gagal = 0;
-      for(var i=0;i<materiCache.length;i++){ try{ if(materiCache[i].__lokal) materiCache[i].diperbaruiPada=new Date().toISOString(); await db.collection("materi").doc(materiCache[i].id).set(materiCache[i]); }catch(e){ gagal++; } }
+      var _kirim=materiCache.filter(function(x){return x&&x.__lokal}); if(!_kirim.length){ alert("Tidak ada editan baru yang perlu dikirim ke Cloud."); window.__SYNC_MATERI_OK=false; return; } for(var i=0;i<_kirim.length;i++){ try{ _kirim[i].diperbaruiPada=new Date().toISOString(); await db.collection("materi").doc(_kirim[i].id).set(_kirim[i]); }catch(e){ gagal++; } }
       for(var j=0;j<materiCache.length;j++){ try{ delete materiCache[j].__lokal; }catch(e){} }
       simpanMateriPerangkat();
-      alert("Beres! "+(materiCache.length-gagal)+" materi terkirim ke Cloud."+(gagal?(" "+gagal+" gagal, coba lagi nanti."):""));
+      alert("Beres! "+(_kirim.length-gagal)+" materi terkirim ke Cloud."+(gagal?(" "+gagal+" gagal, coba lagi nanti."):""));
     }catch(e){ alert("Gagal kirim materi: "+e.message); }
     window.__SYNC_MATERI_OK = false;
   }
@@ -1773,7 +1773,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V2.6";
+var VERSI_APLIKASI="V2.7";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
@@ -2013,25 +2013,10 @@ function cekTesSudahHariIni(materiJudul, subbabJudul, tesId){
 /* V.56i/V.56j - Tombol Segarkan di atas: muat ulang halaman (versi + data terbaru).
    Aman dipencet kapan aja: kalau lagi tes, jawaban udah auto-save & bisa dilanjutin. */
 function segarkanAplikasi(){
-  /* V.58: Segarkan HANYA Guru - variabel asli: peran */
   if(typeof peran==="undefined" || peran!=="guru"){ try{ alert("Tombol Segarkan hanya untuk Guru."); }catch(e){} return; }
   try{ var _pg=document.getElementById('page-guru'); if(!_pg || _pg.classList.contains('hidden')){ alert("Login dulu sebagai Guru, baru bisa Segarkan."); return; } }catch(e){ return; }
-  window.__SYNC_GURU_OK = true; try{ sessionStorage.setItem("wita_sync_sekali","1"); }catch(e){}
-  setTimeout(function(){ window.__SYNC_GURU_OK = false; }, 30000); location.reload(); }
-function tampilkanVersi(){ try{ var lv=el("label-versi"); if(lv) lv.textContent=VERSI_APLIKASI; document.title="Wita’s Learning — "+VERSI_APLIKASI; }catch(e){} }
-function tanggalHariIniISO(){ var n=new Date(); return n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2); }
-function hitungPermata(){ var d=ambilBintang(); return Math.max(0, Math.floor((d.total||0)/10)-(d.permata_pakai||0)); }
-function emojiApi(streak){ if(!streak) return "\uD83D\uDCA4"; if(streak>=14) return "\uD83D\uDD25\uD83D\uDD25\uD83D\uDD25\uD83D\uDD25"; if(streak>=7) return "\uD83D\uDD25\uD83D\uDD25\uD83D\uDD25"; if(streak>=3) return "\uD83D\uDD25\uD83D\uDD25"; return "\uD83D\uDD25"; }
-function catatApiMain(){
-  var d=ambilBintang(); var hariIni=tanggalHariIniISO(); var lama=d.terakhir_main||"";
-  if(lama===hariIni){ return {hari:d.streak||0, baru:false, milestone:false}; }
-  var kem=new Date(); kem.setDate(kem.getDate()-1);
-  var kemISO=kem.getFullYear()+"-"+("0"+(kem.getMonth()+1)).slice(-2)+"-"+("0"+kem.getDate()).slice(-2);
-  if(lama===kemISO&&(d.streak||0)>0){ d.streak=(d.streak||0)+1; } else { d.streak=1; }
-  d.terakhir_main=hariIni;
-  try{ localStorage.setItem(kunciBintang(), JSON.stringify(d)); }catch(e){}
-  sbKirimBintangObj(d);
-  return {hari:d.streak, baru:true, milestone:([3,7,14,30].indexOf(d.streak)>=0)};
+  window.__SYNC_GURU_OK = true;
+  tarikManualSiswa(true).then(function(){ window.__SYNC_GURU_OK=false; try{ tampilkanMateriGuru(); }catch(e){} alert("Segarkan beres. Materi dari Cloud sudah ditarik, editan lokal yang belum ke-upload tetap dipertahankan."); });
 }
 function sbKirimBintangObj(d){
   try{
@@ -4203,9 +4188,9 @@ function perbaruiJumlahSoal(){var n=hitungSoalHP();var a=el("jumlah-soal-login")
 function idbBuka(){return new Promise(function(res,rej){var r=indexedDB.open("witas-learning",1);r.onupgradeneeded=function(){r.result.createObjectStore("simpan")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
 async function idbSimpan(k,v){try{var d=await idbBuka();await new Promise(function(res,rej){var tx=d.transaction("simpan","readwrite");tx.objectStore("simpan").put(v,k);tx.oncomplete=res;tx.onerror=function(){rej(tx.error)}})}catch(e){}}
 async function idbAmbil(k){try{var d=await idbBuka();return await new Promise(function(res,rej){var q=d.transaction("simpan").objectStore("simpan").get(k);q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})}catch(e){return null}}
-async function muatSimpananHP(){var m=await idbAmbil("materi");if(Array.isArray(m)&&m.length)materiCache=m;var n=await idbAmbil("nilai");if(Array.isArray(n)&&n.length)nilaiCache=n;try{isiDropdownMateriSiswa();tampilkanMateriGuru();tampilkanNilaiSiswa();tampilkanNilaiGuru();tampilkanNilaiDepan();segarkanBeranda()}catch(e){}perbaruiJumlahSoal();var st=el("status-tarik-manual");var tr=await idbAmbil("terakhirTarik");if(st&&tr)st.textContent="Upgrade terakhir: "+tr}
-async function tarikManualSiswa(){var btn=el("btn-tarik-manual"),st=el("status-tarik-manual");if(btn){btn.disabled=true;btn.textContent="Meng-upgrade..."}try{var lokal=(materiCache||[]).filter(function(x){return x&&x.__lokal});var capTerakhir=await idbAmbil("terakhirTarikISO");var jumlahBaru=0;
-if(capTerakhir&&(materiCache||[]).length){var resD=await fetch(SUPABASE_URL+"/rest/v1/materi?select=*&diperbarui_pada=gt."+encodeURIComponent(capTerakhir),{headers:supaHeaders()});window.__jamServer=resD.headers.get("date");if(!resD.ok)throw new Error("Supabase materi menjawab "+resD.status+" - kolom diperbarui_pada mungkin belum dibuat, jalankan SQL-nya dulu ya");var barisBaru=await resD.json();jumlahBaru=barisBaru.length;barisBaru.forEach(function(r){if(r.dihapus){materiCache=materiCache.filter(function(x){return String(x.id)!==String(r.id)});return}var m=supaKeDokumen("materi",r);m.id=String(r.id);normalisasiMateriV7(m);var ix=materiCache.findIndex(function(x){return String(x.id)===String(m.id)});if(ix>=0)materiCache[ix]=m;else materiCache.push(m)});}
+async function muatSimpananHP(){var m=await idbAmbil("materi");if(Array.isArray(m)&&m.length){var _lok=(materiCache||[]).filter(function(x){return x&&x.__lokal});materiCache=m;_lok.forEach(function(lm){var ix=materiCache.findIndex(function(x){return String(x.id)===String(lm.id)});if(ix>=0)materiCache[ix]=lm;else materiCache.push(lm)});try{simpanMateriPerangkat()}catch(e){}}var n=await idbAmbil("nilai");if(Array.isArray(n)&&n.length)nilaiCache=n;try{isiDropdownMateriSiswa();tampilkanMateriGuru();tampilkanNilaiSiswa();tampilkanNilaiGuru();tampilkanNilaiDepan();segarkanBeranda()}catch(e){}perbaruiJumlahSoal();var st=el("status-tarik-manual");var tr=await idbAmbil("terakhirTarik");if(st&&tr)st.textContent="Upgrade terakhir: "+tr}
+async function tarikManualSiswa(paksaPenuh){var btn=el("btn-tarik-manual"),st=el("status-tarik-manual");if(btn){btn.disabled=true;btn.textContent="Meng-upgrade..."}try{var lokal=(materiCache||[]).filter(function(x){return x&&x.__lokal});var capTerakhir=await idbAmbil("terakhirTarikISO");var jumlahBaru=0;
+if(!paksaPenuh&&capTerakhir&&(materiCache||[]).length){var resD=await fetch(SUPABASE_URL+"/rest/v1/materi?select=*&diperbarui_pada=gt."+encodeURIComponent(capTerakhir),{headers:supaHeaders()});window.__jamServer=resD.headers.get("date");if(!resD.ok)throw new Error("Supabase materi menjawab "+resD.status+" - kolom diperbarui_pada mungkin belum dibuat, jalankan SQL-nya dulu ya");var barisBaru=await resD.json();jumlahBaru=barisBaru.length;barisBaru.forEach(function(r){if(r.dihapus){materiCache=materiCache.filter(function(x){return String(x.id)!==String(r.id)});return}var m=supaKeDokumen("materi",r);m.id=String(r.id);normalisasiMateriV7(m);var ix=materiCache.findIndex(function(x){return String(x.id)===String(m.id)});if(ix>=0)materiCache[ix]=m;else materiCache.push(m)});}
 else{var snap=await db.collection("materi").get();materiCache=[];snap.forEach(function(d){var m=d.data();if(m.dihapus)return;m.id=d.id;normalisasiMateriV7(m);materiCache.push(m)});jumlahBaru=materiCache.length;}
 lokal.forEach(function(lm){var ix=materiCache.findIndex(function(x){return String(x.id)===String(lm.id)});if(ix>=0)materiCache[ix]=lm;else materiCache.push(lm)});await idbSimpan("terakhirTarikISO",new Date().toISOString());try{simpanMateriPerangkat()}catch(e){}await idbSimpan("materi",materiCache);try{var ss=await db.collection("siswa").get();siswaAksesCache=[];ss.forEach(function(d){var s=d.data();s._id=d.id;siswaAksesCache.push(s)});tampilkanSiswaAkses()}catch(e){}try{var sn=await db.collection("nilai").orderBy("waktu","desc").limit(500).get();nilaiCache=[];kodeUlangSupabaseCache=[];sn.forEach(function(d){var n=d.data();n._id=d.id;if(adalahKodeUlang(n))kodeUlangSupabaseCache.push(n);else nilaiCache.push(n)});await idbSimpan("nilai",nilaiCache)}catch(e){}var kini=(window.__jamServer?new Date(window.__jamServer):new Date()).toLocaleString("id-ID");await idbSimpan("terakhirTarik",kini);try{isiDropdownMateriSiswa();tampilkanMateriGuru();tampilkanSoalMateri();tampilkanPanelSubbabSoal();tampilkanDownloadMateriSiswa();tampilkanNilaiSiswa();tampilkanNilaiGuru();tampilkanNilaiDepan();segarkanBeranda()}catch(e){}perbaruiJumlahSoal();if(st)st.textContent="Upgrade terakhir: "+kini;setOnline(true,"Soal tersimpan di HP ini")}catch(e){if(st)st.textContent="Gagal upgrade: "+e.message+" - cek internet lalu coba lagi ya."}if(btn){btn.disabled=false;btn.textContent="Upgrade Materi & Soal"}}
 
