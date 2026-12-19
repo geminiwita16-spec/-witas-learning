@@ -388,11 +388,11 @@ body.punya-nav .wrap{ padding-bottom:96px; }
 </div></div>
 <style>@keyframes seretGoyang{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}</style>
 <div id="page-hasil" class="hidden">
-<div class="card hasil-card"><h2>🎉 Hasil Tes</h2><div id="res-avatar" style="font-size:44px;line-height:1.2"></div>
-<div class="score-box"><div id="res-id" style="font-weight:800"></div><div class="score" id="res-skor">0</div><div id="res-ket"></div>
-<div class="stat-row"><div class="stat"><b id="stat-benar" style="color:#16a34a">0</b><span>BENAR</span></div><div class="stat"><b id="stat-salah" style="color:#dc2626">0</b><span>SALAH</span></div><div class="stat"><b id="stat-total">0</b><span>TOTAL</span></div></div>
-<div id="res-pesan" style="margin-top:12px;font-weight:700"></div><div id="res-emoji" style="font-size:34px;margin-top:6px"></div><div id="res-bintang" style="margin-top:10px;font-weight:800;color:#b45309"></div></div>
-<div style="margin:14px 0 4px;text-align:center;font-weight:800">🎉 Pamerkan Hasilmu!</div>
+<div class="card hasil-card"><h2>Hasil Tes</h2><div id="res-avatar" style="font-size:44px;line-height:1.2"></div>
+<div class="score-box"><div id="res-id" style="font-weight:800"></div><div class="score" id="res-skor">0</div><div id="res-pesan" style="font-weight:700"></div>
+<div class="stat-row"><div class="stat"><b id="stat-benar" style="color:#16a34a">0</b><span>BENAR</span></div><div class="stat"><b id="stat-salah" style="color:#dc2626">0</b><span>SALAH</span></div><div class="stat" style="display:none"><b id="stat-total">0</b><span>TOTAL</span></div></div>
+<div id="res-ket" style="margin-top:10px;opacity:.8"></div><div id="res-emoji" style="display:none"></div><div id="res-bintang" style="margin-top:10px;font-weight:800;color:#b45309"></div></div>
+<div style="margin:14px 0 4px;text-align:center;font-weight:800">Pamerkan Hasilmu</div>
 <div id="kartu-bagi" style="background:linear-gradient(135deg,#fde68a,#fda4af);border-radius:18px;padding:22px 16px;text-align:center;color:#1e293b">
 <div style="font-size:15px;font-weight:800">⭐ WITA'S LEARNING BY WITA GEMINI ⭐</div>
 <div id="kb-avatar" style="font-size:40px;line-height:1.2"></div><div id="kb-nama" style="font-size:20px;font-weight:900;margin-top:8px"></div>
@@ -404,7 +404,7 @@ body.punya-nav .wrap{ padding-bottom:96px; }
 <div style="font-size:11px;margin-top:12px">Belajar sambil bermain</div>
 </div>
 <div class="row" style="margin-top:10px"><button type="button" class="btn btn-green" onclick="bagikanWhatsApp()">📤 Bagikan Kartu ke WhatsApp</button><button type="button" class="btn btn-orange" onclick="unduhKartuBagi()">🖼️ Unduh Kartu (buat IG Story)</button></div>
-<p class="hint">Di HP: gambar kartu langsung terkirim ke WhatsApp. Di laptop: terbuka WhatsApp Web berisi teks.</p>
+
 <div class="hasil-tombol"><p id="label-simpan-nilai" style="text-align:center;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;padding:10px;border-radius:10px;font-weight:700;font-size:13px">✅ Nilai sudah tersimpan ONLINE di Supabase!</p>
 <button type="button" class="btn" onclick="window.print()">🖨 Cetak / Simpan PDF</button><div style="height:10px"></div>
 <button type="button" class="btn btn-gray" onclick="keDashboardSiswa()">Kembali ke Dashboard Siswa</button><div style="height:10px"></div><button type="button" class="btn btn-orange" id="btn-ulangi-latihan-hasil" onclick="ulangiLatihanDariHasil()" style="display:none">🔁 Ulangi Latihan</button><div style="height:10px"></div>
@@ -1773,7 +1773,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V2.5";
+var VERSI_APLIKASI="V2.6";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
@@ -2778,14 +2778,13 @@ async function selesai(dipaksaKarenaPelanggaran){
       alert("Gagal simpan online: "+e.message);
     }
   }
-  el("res-id").textContent="Nama: "+siswaNama+" • Kelas "+siswaKelas+" • "+materiKuis;
+  el("res-id").textContent=materiKuis; el("res-id").style.cssText="font-weight:600;font-size:13px;opacity:.75";
   el("res-skor").textContent=nilaiTotal;
-  var _segKet=[]; if(jmlPG>0) _segKet.push("Nilai Pilihan Ganda: "+nilaiPG+" (Benar "+benarPG+" dari "+jmlPG+" soal)"); if(jmlEsai>0) _segKet.push("Nilai Esai: "+nilaiEsai+" (Benar "+benarEsai+" dari "+jmlEsai+" soal, dinilai otomatis)"); if(jmlPasangan>0) _segKet.push("Nilai Pasangkan: "+nilaiPasangkan+" (Benar "+benarPasangan+" dari "+jmlPasangan+" pasangan)"); el("res-ket").textContent=_segKet.join(" • ")+(_skorJenis.length>1?" • Nilai Total = ("+_skorJenis.join(" + ")+") / "+_skorJenis.length+" = "+nilaiTotal:" • Ini nilai akhirmu.");
-  el("res-ket").textContent+=" • ⏱ Waktu: "+formatWaktuTes(waktuTesDetik); el("stat-benar").textContent=benar; el("stat-salah").textContent=totalUnit-benar; el("stat-total").textContent=totalUnit;
+  el("res-ket").textContent="⏱ "+formatWaktuTes(waktuTesDetik);
   var pesan="", emoji=""; if(nilaiTotal>=85){pesan="Luar biasa! Pertahankan!"; emoji="🏆";} else if(nilaiTotal>=70){pesan="Bagus! Sedikit lagi sempurna!"; emoji="🎉";} else if(nilaiTotal>=50){pesan="Cukup! Ayo belajar lagi ya!"; emoji="💪";} else {pesan="Jangan menyerah! Coba lagi!"; emoji="🌟";}
   el("res-pesan").textContent=pesan; el("res-emoji").textContent=emoji;
-  var lblSimpan=el("label-simpan-nilai"); if(lblSimpan){ lblSimpan.textContent = modeTesAktif==="tes" ? "✅ Nilai sudah tersimpan ONLINE di Supabase!" : "✅ Nilai latihan tersimpan di Papan Nilai Latihan! Bebas ngulang lagi."; lblSimpan.style.background = modeTesAktif==="tes" ? "#f0fdf4" : "#fff7ed"; lblSimpan.style.borderColor = modeTesAktif==="tes" ? "#bbf7d0" : "#fdba74"; }
-  var rb=el("res-bintang"); if(rb){ rb.textContent = modeTesAktif==="tes" ? (total<10 ? "⭐ Tes ini cuma "+totalUnit+" soal, jadi belum dapat bintang. Ikuti Tes minimal 10 soal dalam 1 kali Tes ya! Total bintangmu: "+totalBintang+" • "+levelBintang(totalBintang) : (bintangBaru>0 ? "⭐ Kamu dapat "+bintangBaru+" bintang! Total bintangmu: "+totalBintang+" • "+levelBintang(totalBintang) : "⭐ Belum dapat bintang kali ini. Total bintangmu: "+totalBintang+" • "+levelBintang(totalBintang))) : "🎮 Mode Latihan — tidak dapat bintang, tapi ilmumu bertambah! ⭐ Total bintangmu: "+totalBintang; }
+  var lblSimpan=el("label-simpan-nilai"); if(lblSimpan){ lblSimpan.textContent = "✅ Nilai tersimpan"; lblSimpan.style.background = modeTesAktif==="tes" ? "#f0fdf4" : "#fff7ed"; lblSimpan.style.borderColor = modeTesAktif==="tes" ? "#bbf7d0" : "#fdba74"; }
+  var rb=el("res-bintang"); if(rb){ rb.textContent = modeTesAktif==="tes" ? (bintangBaru>0 ? "⭐ +"+bintangBaru+"  •  Total ⭐ "+totalBintang : "⭐ Total "+totalBintang) : "🎮 Mode Latihan  •  ⭐ "+totalBintang; }
   var btnSalah=el("btn-ulangi-salah"); if(btnSalah){ btnSalah.style.display = daftarSalahTerakhir.length>0 ? "block" : "none"; btnSalah.textContent="Tantang Lagi "+daftarSalahTerakhir.length+" Soal yang Salah"; }
   var btnUL=el("btn-ulangi-latihan-hasil"); if(btnUL){ btnUL.style.display=(modeTesAktif==="latihan"?"block":"none"); }
   tampilkanBintangSiswa();
