@@ -1855,7 +1855,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V2.57";
+var VERSI_APLIKASI="V2.59";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
@@ -4992,8 +4992,8 @@ function balitaUcap(daftar,selesai){
  /* persis prototipe: kedua kata diantrikan sekaligus, tanpa jeda, tanpa cancel yang bikin celah */
  var antri=daftar.map(function(d){var teks=d[0];
   var u=new SpeechSynthesisUtterance(teks);u.lang=d[1]==="en"?"en-US":"id-ID";
-  var v=balitaVoice(d[1]);if(v)u.voice=v;u.rate=d[1]==="en"?0.85:0.95;u.pitch=1.15;return u;});
- try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();}catch(e){}
+  var v=balitaVoice(d[1]);if(v)u.voice=v;u.rate=d[2]||(d[1]==="en"?0.85:0.95);u.pitch=1.15;return u;});
+ try{speechSynthesis.resume();if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();}catch(e){}
  if(selesai&&antri.length){var terakhir=antri[antri.length-1],sudah=false;
   var jalan=function(){if(!sudah){sudah=true;selesai();}};
   terakhir.onend=jalan;terakhir.onerror=jalan;setTimeout(jalan,9000);}
@@ -5018,7 +5018,7 @@ var BALITA_TITIK=["#f28bb4","#6db3e8","#57c78f","#f2b84b","#9a7fe0"];
 function balitaJudulBesar(t,sub){return '<div style="text-align:center;font-family:'+BALITA_FONT+';color:#4a3f55">'+
  '<div style="font-size:34px;font-weight:800;line-height:1.15">'+t+'</div>'+
  (sub?'<div style="font-size:17px;font-weight:700;margin-top:4px">'+sub+'</div>':"")+'</div>';}
-function balitaMenu(){balitaAturHeader(false);
+function balitaMenu(){balitaAturHeader(false);balitaPanaskanSuara();
  var h='<div style="text-align:right"><button type="button" onclick="balitaLogin()" style="border:0;background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;color:#4a3f55;cursor:pointer;box-shadow:0 3px 0 rgba(74,63,85,.12)">✏️ Ganti Nama</button></div>'+
  '<div style="text-align:center;font-size:30px">🌈 ⭐ 🎈</div>'+
  balitaJudulBesar("Halo, "+balita.nama+"! 👋","Ayo belajar! Pilih yang "+balita.nama+" suka 👇")+
@@ -5033,7 +5033,7 @@ function balitaMenu(){balitaAturHeader(false);
 function balitaPilihKat(k){balita.kat=k;balitaModePage();}
 function balitaKembaliBtn(aksi){return '<button type="button" onclick="'+aksi+'" style="border:0;background:none;padding:4px 2px;font-weight:800;font-size:18px;color:#4a3f55;cursor:pointer;font-family:'+BALITA_FONT+'">← Kembali</button>';}
 function balitaAturHeader(sembunyi){var b=el("balita-btn-games");if(b)b.style.display=sembunyi?"none":"";}
-function balitaModePage(){balitaAturHeader(false);var c=BALITA_KAT[balita.kat];
+function balitaModePage(){balitaAturHeader(false);balitaPanaskanSuara();var c=BALITA_KAT[balita.kat];
  var h=balitaKembaliBtn("balitaMenu()")+'<div style="margin-top:14px">'+
  balitaJudulBesar(c.ikon+" "+c.judul,"Pilih modenya 👇")+'</div><div style="display:grid;gap:14px;margin-top:18px">'+
  balitaModeKartu("materi","📖","Mode Materi","👆 🔊 Belajar dulu","#fff0c9")+
@@ -5067,7 +5067,7 @@ function balitaMateri(){balitaAturHeader(true);var d=BALITA_DATA[balita.kat],c=B
  '<p style="text-align:center;font-family:'+BALITA_FONT+';font-weight:700;color:#4a3f55;margin:8px 0 0">Ketuk kartunya ya! 👆</p>'+
  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">';
  d.items.forEach(function(it,i){
-  h+='<button type="button" class="balita-kartu" style="animation-delay:'+(i*0.07)+'s" onclick="balitaKetukMateri('+i+',this)" style="background:'+BALITA_PASTEL[i%BALITA_PASTEL.length]+';border:0;border-radius:28px;padding:20px 6px;cursor:pointer;box-shadow:0 6px 0 rgba(74,63,85,.12);font-family:'+BALITA_FONT+'">';
+  h+='<button type="button" class="balita-kartu" style="animation-delay:'+(i*0.07)+'s" onpointerdown="balitaKetukMateri('+i+',this)" style="background:'+BALITA_PASTEL[i%BALITA_PASTEL.length]+';border:0;border-radius:28px;padding:20px 6px;cursor:pointer;box-shadow:0 6px 0 rgba(74,63,85,.12);font-family:'+BALITA_FONT+'">';
   if(balita.kat==="hewan")h+='<div class="balita-emoji" style="font-size:64px;line-height:1.15">'+it.e+'</div>'+
    '<div style="font-size:27px;font-weight:800;color:#4a3f55;letter-spacing:1px">'+it.en.toUpperCase()+'</div>'+
    '<div style="font-size:17px;font-weight:700;color:#4a3f55">'+it.id+'</div>';
@@ -5075,11 +5075,11 @@ function balitaMateri(){balitaAturHeader(true);var d=BALITA_DATA[balita.kat],c=B
   else h+='<div class="balita-emoji" style="font-size:80px;line-height:1.1;font-weight:800;color:#4a3f55">'+it.e+'</div>'+balitaTitik(parseInt(it.e),i);
   h+='</button>';});
  el("balita-isi").className="balita-layar";el("balita-isi").innerHTML=h+'</div>'+balitaBawah();}
-function balitaKetukMateri(i,btn){if(btn){btn.classList.remove('balita-dipencet');void btn.offsetWidth;btn.classList.add('balita-dipencet');}
- var it=BALITA_DATA[balita.kat].items[i];
- if(balita.kat==="hewan")balitaUcap([[it.en,"en"],[it.id,"id"]]);
+function balitaKetukMateri(i,btn){var it=BALITA_DATA[balita.kat].items[i];
+ if(balita.kat==="hewan")balitaUcap([[it.en,"en",1.0],[it.id,"id",1.05]]);
  else if(balita.kat==="huruf")balitaUcap([[it.e,"id"]]);
- else balitaUcap([[it.id,"id"],[it.en,"en"]]);}
+ else balitaUcap([[it.id,"id"],[it.en,"en"]]);
+ if(btn){btn.classList.remove('balita-dipencet');void btn.offsetWidth;btn.classList.add('balita-dipencet');}}
 function balitaAcak(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function balitaSoalTeks(it){return balita.kat==="hewan"?["Yang mana "+it.en+"?","en",it.en]:
  balita.kat==="huruf"?["Yang mana huruf "+balitaHurufTampil(it.e)+"?","id","huruf "+it.e]:["Yang mana angka "+it.id+"?","id","angka "+it.id];}
@@ -5093,7 +5093,7 @@ function balitaTesBaru(){balitaAturHeader(true);var d=BALITA_DATA[balita.kat],c=
  '<div style="text-align:center"><button type="button" onclick="balitaUlangSoal()" style="margin-top:10px;border:0;background:#8b7cf0;color:#fff;border-radius:999px;padding:11px 26px;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 rgba(74,63,85,.18);font-family:'+BALITA_FONT+'">🔊 Ulangi Suara</button></div>'+
  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">';
  balita.soal.opsi.forEach(function(it,i){
-  h+='<button type="button" class="balita-kartu" id="balita-opsi-'+i+'" style="animation-delay:'+(i*0.08)+'s" onclick="balitaJawab('+i+')" style="background:'+BALITA_PASTEL[i%BALITA_PASTEL.length]+';border:0;border-radius:28px;padding:24px 6px;cursor:pointer;box-shadow:0 6px 0 rgba(74,63,85,.12);font-family:'+BALITA_FONT+'">';
+  h+='<button type="button" class="balita-kartu" id="balita-opsi-'+i+'" style="animation-delay:'+(i*0.08)+'s" onpointerdown="balitaJawab('+i+')" style="background:'+BALITA_PASTEL[i%BALITA_PASTEL.length]+';border:0;border-radius:28px;padding:24px 6px;cursor:pointer;box-shadow:0 6px 0 rgba(74,63,85,.12);font-family:'+BALITA_FONT+'">';
   if(balita.kat==="hewan")h+='<div style="font-size:72px;line-height:1.15">'+it.e+'</div>';
   else if(balita.kat==="huruf")h+='<div style="font-size:84px;line-height:1.15;font-weight:800;color:#4a3f55">'+balitaHurufTampil(it.e)+'</div>';
   else h+='<div style="font-size:80px;line-height:1.1;font-weight:800;color:#4a3f55">'+it.e+'</div>'+balitaTitik(parseInt(it.e),parseInt(it.e)-1);
