@@ -1857,7 +1857,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V3.5";
+var VERSI_APLIKASI="V3.6";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
@@ -5061,7 +5061,7 @@ function aduelSelesai(){if(aduel.timer){clearInterval(aduel.timer);aduel.timer=n
  '<button type="button" onclick="arenaDuelAtur()" style="width:100%;margin-top:10px;border:2px solid #bfdbfe;border-radius:999px;padding:14px;font-size:16px;font-weight:900;color:#2563eb;background:#fff;cursor:pointer">Ganti Pengaturan</button></div>';
  window.scrollTo(0,0);}
 
-/* V3.5 ZONA BALITA - pisah bahasa Indonesia / English */
+/* V3.6 ZONA BALITA - pisah bahasa Indonesia / English */
 var balita={nama:"",lang:null,kat:"hewan",mode:"materi",soal:null,hurufBesar:true,kunci:false};
 var BALITA_DATA={
  hewan:{warna:"#a7dcb5",bg:"#dff3e4",ikon:"🐾",judul:{id:"Kenalan Hewan",en:"Meet the Animals"},items:[
@@ -5099,7 +5099,7 @@ function balitaUcap(teks,selesai){var lang=balita.lang||"id";
  var v=balitaVoice(lang);if(v)u.voice=v;
  /* tablet/HP suara bawaannya lebih ngebut: tempo diturunkan, PC tetap seperti V2.59 */
  var sentuh=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
- u.rate=sentuh?(lang==="en"?0.78:0.82):(lang==="en"?0.85:0.95);u.pitch=sentuh?1.1:1.15;
+ u.rate=sentuh?(lang==="en"?0.68:0.82):(lang==="en"?0.75:0.95);u.pitch=sentuh?1.1:1.15;
  try{speechSynthesis.resume();if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();}catch(e){}
  if(selesai){var sudah=false;var jalan=function(){if(!sudah){sudah=true;selesai();}};
   u.onend=jalan;u.onerror=jalan;setTimeout(jalan,9000);}
