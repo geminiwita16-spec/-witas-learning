@@ -1857,7 +1857,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V3.30";
+var VERSI_APLIKASI="V3.35";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
@@ -5399,21 +5399,41 @@ function bacaSuaraEPilihan(){try{var p=JSON.parse(localStorage.getItem("zona_bal
   if(hasil&&!hasil.localService&&!navigator.onLine)return null;
   return hasil;}catch(e){return null;}}
 function bacaEjaanBuat(teks,lang){var l=String(lang||"").toLowerCase().slice(0,2);
- if(l==="su")return teks.replace(/([bcdfghjklmnpqrstvwxyz])é/g,"$1ée").replace(/^é$/,"ée");
- if(l==="id"||l==="ms")return teks;
- var t=teks.replace(/é/g,"e");
- if(l==="it")t=t.replace(/ge/g,"ghe").replace(/c([aou])/g,"ci$1");
- if(l==="es")t=t.replace(/ge/g,"gue").replace(/c([aeiou])/g,"ch$1");
- if(l==="pt")t=t.replace(/ge/g,"gue").replace(/c([aeiou])/g,"tch$1");
- return t;}
+ /* EJAAN TIPUAN: tulisan di layar tetap coba/jaja/ke, yang dikirim ke suara
+    ejaan lain yang bunyinya pas di bahasa suara itu.
+    c dibaca s -> kirim ch (cha chi chu che cho bunyinya ca ci cu ce co)
+    j dibaca y -> kirim dj (dja dji dju dje djo bunyinya ja ji ju je jo)
+    ke dibaca ka -> kirim keh, e-nya dipaksa bunyi */
+ if(l==="id"||l==="ms"||l==="su")return teks.replace(/bé/g,"bhe"); /* cuma b+e jadi bhe, konsonan lain normal */
+
+ var t=teks;
+ if(l==="it"){ /* Italia: ca=ka jadi cia, ja=ya jadi gia, ke=ka jadi che */
+  t=t.replace(/ké/g,"che").replace(/gé/g,"ghe")
+     .replace(/j([aou])/g,"gi$1").replace(/jé/g,"gie").replace(/ji/g,"gii")
+     .replace(/c([aou])/g,"ci$1");
+  return t.replace(/é/g,"e");}
+ if(l==="es"||l==="pt"){ /* Spanyol/Portugis: ke jadi que, ge jadi gue */
+  t=t.replace(/ké/g,"que").replace(/gé/g,"gue").replace(/gi/g,"gui");}
+ else t=t.replace(/ké/g,"keh").replace(/gé/g,"geh");
+ if(l==="pt")t=t.replace(/c([aiou])/g,"tch$1").replace(/cé/g,"tche");
+ else t=t.replace(/c([aiou])/g,"ch$1").replace(/cé/g,"che");
+ if(l==="es")t=t.replace(/j([aiou])/g,"y$1").replace(/jé/g,"ye");
+ else if(l!=="pt")t=t.replace(/j([aiou])/g,"dj$1").replace(/jé/g,"dje");
+ return t.replace(/é/g,"e");}
 function bacaTesSuara(i){var v=bacaDaftarSuara[i];if(!v)return;
  try{speechSynthesis.resume();speechSynthesis.cancel();}catch(e){}
- var u=new SpeechSynthesisUtterance(bacaEjaanBuat("bé bé. gé dé. ké ké. mé mé!",v.lang));
+ var u=new SpeechSynthesisUtterance(bacaEjaanBuat("bé bé. ké ké. ca ci cu. ja ji ju!",v.lang));
  u.voice=v;u.lang=v.lang;u.rate=0.55;u.pitch=1.05;speechSynthesis.speak(u);}
 function bacaPakaiSuara(i){var v=bacaDaftarSuara[i];if(!v)return;
  try{localStorage.setItem("zona_balita_suara_e",JSON.stringify({name:v.name,lang:v.lang,uri:v.voiceURI}));}catch(e){}
  bacaCekSuara();bacaTesSuara(i);}
 var bacaDaftarSuara=[];
+function bacaTesEjaan(ejaan){try{speechSynthesis.resume();speechSynthesis.cancel();}catch(e){}
+ var pilih=bacaSuaraEPilihan();
+ var u=new SpeechSynthesisUtterance(ejaan+" "+ejaan+"!");
+ if(pilih){u.voice=pilih;u.lang=pilih.lang;}
+ else{u.lang="id-ID";var v=balitaVoice("id");if(v)u.voice=v;}
+ u.rate=0.6;u.pitch=1.12;speechSynthesis.speak(u);}
 function bacaCekSuara(){var vs=[];try{vs=speechSynthesis.getVoices()}catch(e){}
  var urut={su:0,es:1,it:2,pt:3,fil:4,tl:4,ms:5,id:6,en:7};
  bacaDaftarSuara=vs.slice().sort(function(a,b){
@@ -5422,7 +5442,10 @@ function bacaCekSuara(){var vs=[];try{vs=speechSynthesis.getVoices()}catch(e){}
  var pilih=bacaSuaraEPilihan();
  var h='<button type="button" onclick="bacaGambar()" style="border:0;background:none;padding:6px 2px;font-weight:800;font-size:17px;color:#6b5f4f;cursor:pointer;font-family:'+BALITA_FONT+'">← Kembali</button>'+
  '<div style="font-size:clamp(24px,6vw,34px);font-weight:800;margin:6px 0 4px">🔊 Cek Suara e</div>'+
- '<div style="font-size:16px;color:#7a6f61;margin-bottom:14px">Pencet ▶ Tes, dengarkan <b>bebe, gede, keke, meme</b>. Yang e-nya bunyi e Dewi semua, pencet <b>Pakai Ini</b>. Pilihan itu dipatenkan buat suku ber-e di Belajar Baca.</div>';
+ '<div style="font-size:16px;color:#7a6f61;margin-bottom:14px">Pencet ▶ Tes, dengarkan <b>bebe, gede, keke, meme</b>. Yang e-nya bunyi e Dewi semua, pencet <b>Pakai Ini</b>. Pilihan itu dipatenkan buat suku ber-e di Belajar Baca.</div>'+
+ '<div style="background:#fff;border-radius:20px;padding:14px;margin-bottom:14px;box-shadow:0 3px 0 rgba(61,52,40,.08)"><b style="font-size:16px">Tes ejaan e pakai suara yang dipakai sekarang:</b><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">'+
+ ["bhe","bé","bè","bae","bée","be","bey"].map(function(x){return '<button type="button" onclick="bacaTesEjaan(\''+x+'\')" style="border:0;background:#fff3d6;color:#8a6d1a;border-radius:999px;padding:10px 16px;font-weight:800;font-size:16px;cursor:pointer;font-family:'+BALITA_FONT+'">▶ '+x+'</button>'}).join("")+
+ '</div></div>';
  if(!bacaDaftarSuara.length)h+='<div style="background:#fff;border-radius:20px;padding:18px;font-size:16px">Suara belum kebaca. Tunggu sebentar lalu pencet tombol ini lagi.<br><button type="button" onclick="bacaCekSuara()" style="margin-top:10px;border:0;background:#f28bb4;color:#fff;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;font-family:'+BALITA_FONT+'">Muat Ulang Daftar</button></div>';
  bacaDaftarSuara.forEach(function(v,i){var on=pilih&&pilih.voiceURI===v.voiceURI;
   h+='<div style="display:flex;align-items:center;gap:10px;background:'+(on?"#dff3e4":"#fff")+';border:3px solid '+(on?"#57c78f":"transparent")+';border-radius:20px;padding:12px 14px;margin-bottom:10px;box-shadow:0 3px 0 rgba(61,52,40,.08)">'+
@@ -5444,7 +5467,7 @@ function bacaUcap(teks){ /* "bé" sendirian bunyinya benar, digabung jadi ngaco.
   u0.voice=pilih;u0.lang=pilih.lang;
   u0.rate=bagian.length>=2?0.72:0.65;u0.pitch=1.12;
   speechSynthesis.speak(u0);return;}
- if(bagian.length<2&&!pilih){balitaUcap(teks);return;}
+ if(bagian.length<2&&!pilih){balitaUcap(bacaEjaanBuat(teks,"id"));return;}
  try{speechSynthesis.resume();speechSynthesis.cancel();}catch(e){}
  var sentuh=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
  /* hasil 2 suara + ada suara e paten: SATU ucapan, suku dipisah spasi di dalamnya
