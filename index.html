@@ -1857,7 +1857,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V3.3";
+var VERSI_APLIKASI="V3.5";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
@@ -5061,12 +5061,17 @@ function aduelSelesai(){if(aduel.timer){clearInterval(aduel.timer);aduel.timer=n
  '<button type="button" onclick="arenaDuelAtur()" style="width:100%;margin-top:10px;border:2px solid #bfdbfe;border-radius:999px;padding:14px;font-size:16px;font-weight:900;color:#2563eb;background:#fff;cursor:pointer">Ganti Pengaturan</button></div>';
  window.scrollTo(0,0);}
 
-/* V3.3 ZONA BALITA - pisah bahasa Indonesia / English */
+/* V3.5 ZONA BALITA - pisah bahasa Indonesia / English */
 var balita={nama:"",lang:null,kat:"hewan",mode:"materi",soal:null,hurufBesar:true,kunci:false};
 var BALITA_DATA={
  hewan:{warna:"#a7dcb5",bg:"#dff3e4",ikon:"🐾",judul:{id:"Kenalan Hewan",en:"Meet the Animals"},items:[
   {e:"🐱",id:"Kucing",en:"Cat"},{e:"🐶",id:"Anjing",en:"Dog"},{e:"🐦",id:"Burung",en:"Bird"},
-  {e:"🦋",id:"Kupu-kupu",en:"Butterfly"},{e:"🐟",id:"Ikan",en:"Fish"}]},
+  {e:"🦋",id:"Kupu-kupu",en:"Butterfly"},{e:"🐟",id:"Ikan",en:"Fish"},
+  {e:"🐘",id:"Gajah",en:"Elephant"},{e:"🦒",id:"Jerapah",en:"Giraffe"},{e:"🦁",id:"Singa",en:"Lion"},
+  {e:"🐯",id:"Harimau",en:"Tiger"},{e:"🐵",id:"Monyet",en:"Monkey"},
+  {e:"🐰",id:"Kelinci",en:"Rabbit"},{e:"🐢",id:"Kura-kura",en:"Turtle"},
+  {e:"🦆",id:"Bebek",en:"Duck"},{e:"🐮",id:"Sapi",en:"Cow"},{e:"🐴",id:"Kuda",en:"Horse"},
+  {e:"🐔",id:"Ayam",en:"Chicken"},{e:"🐸",id:"Kodok",en:"Frog"},{e:"🐻",id:"Beruang",en:"Bear"}]},
  huruf:{warna:"#f3a8c6",bg:"#fde3ee",ikon:"Aa",judul:{id:"Huruf A I U E O",en:"Letters A I U E O"},items:["A","I","U","E","O"].map(function(h){return{e:h,id:h,en:h}})},
  angka:{warna:"#9cc8ee",bg:"#e0eefb",ikon:"123",judul:{id:"Angka 1 sampai 5",en:"Numbers 1 to 5"},items:[
   {e:"1",id:"satu",en:"one"},{e:"2",id:"dua",en:"two"},{e:"3",id:"tiga",en:"three"},{e:"4",id:"empat",en:"four"},{e:"5",id:"lima",en:"five"}]},
@@ -5185,7 +5190,7 @@ function balitaNamaItem(it){ /* teks yang diucapkan untuk satu item */
 function balitaMateri(){balitaPanaskanSuara();var d=BALITA_DATA[balita.kat];
  var h=balitaKepala()+'<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:16px">';
  d.items.forEach(function(it,i){
-  h+='<button type="button" class="balita-kartu" onpointerdown="balitaKetukMateri('+i+',this)" style="grid-column:span '+(i<3?2:3)+';background:#fffdf7;border:3px solid '+d.warna+';border-radius:26px;padding:22px 6px;min-height:168px;cursor:pointer;font-family:'+BALITA_FONT+';color:#3d3428;display:flex;flex-direction:column;align-items:center;justify-content:center">'+balitaIsiKartu(it,true)+'</button>';});
+  h+='<button type="button" class="balita-kartu" onpointerdown="balitaKetukMateri('+i+',this)" style="grid-column:span '+(d.items.length>5?2:(i<3?2:3))+';background:#fffdf7;border:3px solid '+d.warna+';border-radius:26px;padding:22px 6px;min-height:168px;cursor:pointer;font-family:'+BALITA_FONT+';color:#3d3428;display:flex;flex-direction:column;align-items:center;justify-content:center">'+balitaIsiKartu(it,true)+'</button>';});
  balitaLayar(h+'</div>');}
 function balitaKetukMateri(i,btn){var it=BALITA_DATA[balita.kat].items[i];
  balitaUcap(balitaNamaItem(it)+"!");
