@@ -1857,7 +1857,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V3.35";
+var VERSI_APLIKASI="V3.36";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
@@ -5404,7 +5404,8 @@ function bacaEjaanBuat(teks,lang){var l=String(lang||"").toLowerCase().slice(0,2
     c dibaca s -> kirim ch (cha chi chu che cho bunyinya ca ci cu ce co)
     j dibaca y -> kirim dj (dja dji dju dje djo bunyinya ja ji ju je jo)
     ke dibaca ka -> kirim keh, e-nya dipaksa bunyi */
- if(l==="id"||l==="ms"||l==="su")return teks.replace(/bé/g,"bhe"); /* cuma b+e jadi bhe, konsonan lain normal */
+ if(l==="id"||l==="ms"||l==="su")return teks.replace(/bé/g,"bhe") /* cuma b+e jadi bhe */
+   .replace(/ca/g,"cha").replace(/co/g,"cho"); /* ca dibaca ka, co dibaca ko di tablet; ci cu ce normal */
 
  var t=teks;
  if(l==="it"){ /* Italia: ca=ka jadi cia, ja=ya jadi gia, ke=ka jadi che */
