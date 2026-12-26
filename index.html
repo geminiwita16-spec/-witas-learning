@@ -310,6 +310,17 @@ html.kunci-balita,body.kunci-balita{overscroll-behavior:none}
 body.kunci-balita{touch-action:pan-y}
 body.kunci-balita .topbar,body.kunci-balita #nav-aplikasi,body.kunci-balita #nav-guru,body.kunci-balita #bottom-nav,body.kunci-balita #online-status,body.kunci-balita #js-status{display:none!important}
 body.kunci-balita .wrap{padding:10px 10px 78px!important}
+/* V4.13 LAYAR PENUH TABLET: Zona Balita melebar dan meninggi sepenuh layar,
+   isinya direnggangkan ke bawah, tidak ngumpul di separuh atas lagi */
+body.kunci-balita .wrap{max-width:none;padding:8px!important}
+body.kunci-balita #siswa-tab-balita .card{min-height:calc(100dvh - 16px);box-sizing:border-box;
+ display:flex;flex-direction:column;margin:0;padding:8px!important}
+body.kunci-balita #balita-isi{flex:1;display:flex;flex-direction:column;min-height:0}
+body.kunci-balita .balita-layar{flex:1;display:flex;flex-direction:column;
+ justify-content:space-between;min-height:0}
+body.kunci-balita .balita-layar>div{flex:none}
+body.kunci-balita .balita-layar>div:only-of-type{flex:1;display:flex;flex-direction:column}
+body.kunci-balita .baca-isi-dalam>*{flex:none}
 #siswa-tab-balita{touch-action:pan-y;-webkit-touch-callout:none}
 body.kunci-balita #siswa-tab-balita{-webkit-user-select:none;user-select:none}
 body.kunci-balita #siswa-tab-balita input,body.kunci-balita #siswa-tab-balita textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
@@ -1871,7 +1882,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V4.11";
+var VERSI_APLIKASI="V4.13";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
@@ -5365,7 +5376,7 @@ function balitaMateri(){balitaPanaskanSuara();var d=BALITA_DATA[balita.kat];
   h+='<button type="button" class="balita-kartu" onpointerdown="balitaKetukMateri('+i+',this)" style="grid-column:span '+(aktif.length>5?2:(i<3?2:3))+';background:#fffdf7;border:3px solid '+d.warna+';border-radius:26px;padding:22px 6px;min-height:168px;cursor:pointer;font-family:'+BALITA_FONT+';color:#3d3428;display:flex;flex-direction:column;align-items:center;justify-content:center">'+balitaIsiKartu(it,true)+'</button>';});
  balitaLayar(h+'</div>'+balitaToggleBawah());}
 function balitaKetukMateri(i,btn){var it=BALITA_DATA[balita.kat].items[i];
- balitaUcap(balitaNamaItem(it)+"!");
+ balitaUcapCampurE(balitaNamaItem(it)+"!");
  if(btn){btn.classList.remove('balita-dipencet');void btn.offsetWidth;btn.classList.add('balita-dipencet');}}
 function balitaAcak(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function balitaLabelItem(it){ /* label lengkap untuk tes: huruf o, warna merah, angka satu */
@@ -5390,7 +5401,7 @@ function balitaTesBaru(){var d=BALITA_DATA[balita.kat],en=balitaT();balita.tesTo
   h+='<button type="button" class="balita-kartu" id="balita-opsi-'+i+'" onpointerdown="balitaJawab('+i+')" style="background:#fffdf7;border:3px solid '+d.warna+';border-radius:26px;padding:20px 6px;min-height:158px;cursor:pointer;font-family:'+BALITA_FONT+';color:#3d3428;display:flex;flex-direction:column;align-items:center;justify-content:center">'+balitaIsiKartu(it,false)+'</button>';});
  h+='</div><p id="balita-feedback" style="text-align:center;font-weight:800;font-size:20px;min-height:28px;margin:16px 0 0">'+(en?("Go, "+balitaEsc(balita.nama)+"! 🌟"):("Ayo, "+balitaEsc(balita.nama)+"! 🌟"))+'</p>';
  balitaLayar(h+balitaToggleBawah());balitaUlangSoal();}
-function balitaUlangSoal(){if(balita.soal)balitaUcap(balitaSoalTeks(balita.soal.benar));}
+function balitaUlangSoal(){if(balita.soal)balitaUcapCampurE(balitaSoalTeks(balita.soal.benar));}
 function balitaHujanBintang(anchor){var card=el("siswa-tab-balita").querySelector(".card");if(!card||!anchor)return;
  var r=anchor.getBoundingClientRect(),c=card.getBoundingClientRect();
  ["⭐","✨","🌟","💖","🎈"].forEach(function(e,k){var sp=document.createElement("span");sp.className="balita-bintang";sp.textContent=e;
@@ -5435,7 +5446,7 @@ function balitaJawab(i){if(balita.kunci)return;var token=balita.tesToken;
   b.style.outline="4px solid #fca5a5";
   b.classList.remove("balita-salah-anim");void b.offsetWidth;b.classList.add("balita-salah-anim");
   mainkanSuaraSalah();
-  setTimeout(function(){if(token===balita.tesToken)balitaUcap(teks.replace(balita.nama,balitaNamaUcap()));},400);}}
+  setTimeout(function(){if(token===balita.tesToken)balitaUcapCampurE(teks.replace(balita.nama,balitaNamaUcap()));},400);}}
 
 
 /* V3.30 BELAJAR BACA - ganti huruf apa pun, hasil langsung dibaca - 1 Suara / 2 Suara, atur jumlah konsonan urutan abjad */
@@ -5506,6 +5517,9 @@ function bacaEjaan(t){return String(t).replace(/e/g,"é");} /* "be" dibaca suara
 function bacaEjaanHasil(){var a=bacaSuku(0);if(baca.suara===1)return bacaEjaan(a);
  var b=bacaSuku(2);return (a&&b)?(bacaEjaan(a)+" "+bacaEjaan(b)):"";}
 var bacaSuaraEPilihanCache=null;
+function bacaSuaraEAsing(v){if(!v)return false;
+ var l=String(v.lang||"").toLowerCase().slice(0,2);
+ return l!=="su"&&l!=="id"&&l!=="ms";}
 function bacaSuaraEPilihan(){if(bacaSuaraEPilihanCache){
   if(!bacaSuaraEPilihanCache.localService&&!navigator.onLine)return null;
   return bacaSuaraEPilihanCache;}
@@ -5522,9 +5536,23 @@ function bacaSuaraEPilihan(){if(bacaSuaraEPilihanCache){
   var hasil=kandidat.filter(function(v){return v.localService&&/tuti|female|woman/i.test(v.name)})[0]||
    kandidat.filter(function(v){return v.localService})[0]||
    kandidat.filter(function(v){return /tuti|female|woman/i.test(v.name)})[0]||kandidat[0]||null;
-  /* suara online pas lagi offline: jangan dipakai, biar jatuh ke suara Indonesia di perangkat */
-  if(hasil&&!hasil.localService&&!navigator.onLine)return null;
-  return hasil?(bacaSuaraEPilihanCache=hasil):null;}catch(e){return null;}}
+  if(hasil){if(!hasil.localService&&!navigator.onLine)return null;
+   return bacaSuaraEPilihanCache=hasil;}
+  /* V4.12 iPhone tidak punya suara Sunda: pakai suara Spanyol/Italia/Portugis,
+     e di bahasa itu bunyinya e taling jelas. Suara ini cuma dipakai buat
+     suku kata, kalimat Indonesianya tetap suara Indonesia. */
+  var vs2=speechSynthesis.getVoices(),urutAsing=["es","it","pt"];
+  var wanitaAsing=/female|woman|monica|mónica|paulina|marisol|angelica|alice|federica|luciana|joana|isabela/i;
+  var priaAsing=/\bmale\b|jorge|diego|carlos|luca|felipe|thomas/i;
+  for(var a=0;a<urutAsing.length;a++){
+   var cand=vs2.filter(function(v){return String(v.lang||"").toLowerCase().indexOf(urutAsing[a])===0;});
+   if(!cand.length)continue;
+   var lok=function(arr){return arr.filter(function(v){return v.localService;});};
+   var wan=cand.filter(function(v){return wanitaAsing.test(v.name)&&!priaAsing.test(v.name);});
+   var net=cand.filter(function(v){return !priaAsing.test(v.name);});
+   var pick=lok(wan)[0]||wan[0]||lok(net)[0]||net[0]||cand[0];
+   if(pick&&!(!pick.localService&&!navigator.onLine))return bacaSuaraEPilihanCache=pick;}
+  return null;}catch(e){return null;}}
 
 
 /* Atur Suara Bunyi (bagian guru saja): rekam/upload per bunyi, tersimpan di Supabase Storage.
@@ -5781,7 +5809,9 @@ function bacaUcapSoal(){
  if(!baca.tesTarget){bacaUcapSoalAsli();return;}
  var bunyi=bunyiNormal(baca.tesTarget);
  cariSuaraBunyi(bunyi).then(function(file){
-  if(file)bacaUcapPilihAsli("Susun",1.1,function(){mainkanFileBunyi(file);});
+  if(file){var sesudahSusun=function(){mainkanFileBunyi(file);};
+   if(bacaSuaraEAsing(bacaSuaraEPilihan()))balitaUcap("Susun",sesudahSusun);
+   else bacaUcapPilihAsli("Susun",1.1,sesudahSusun);}
   else bacaUcapSoalAsli();
  }).catch(function(){bacaUcapSoalAsli();});
 }
@@ -5794,16 +5824,16 @@ function bacaUcapPilih(teks,pitch,selesai,rate){
  if(!/^[bcdfghjklmnpqrstvwxyz][aiueo]$/.test(bunyi)){bacaUcapPilihAsli(teks,pitch,selesai,null,rate);return;}
  /* V4.11 langsung bunyi, jangan nunggu jaringan: kalau belum ketahuan ada
     rekamannya, suara otomatis jalan sekarang, ceknya di belakang */
- if(!Object.prototype.hasOwnProperty.call(suaraBunyiCache,bunyi)){
-  try{cariSuaraBunyi(bunyi).catch(function(){});}catch(e){}
+ var file=Object.prototype.hasOwnProperty.call(suaraBunyiCache,bunyi)?suaraBunyiCache[bunyi]:undefined;
+ if(file===undefined){try{cariSuaraBunyi(bunyi).catch(function(){});}catch(e){}}
+ if(!file&&!bacaSuaraEAsing(bacaSuaraEPilihan())){
   bacaUcapPilihAsli(teks,pitch,selesai,null,rate);return;}
- var file=suaraBunyiCache[bunyi];
- if(!file){bacaUcapPilihAsli(teks,pitch,selesai,null,rate);return;}
  bacaUcapPilihAsli(awalan,pitch,function(){
-  mainkanFileBunyi(file,function(){
+  var lanjut=function(){
    if(akhiran)bacaUcapPilihAsli(akhiran,pitch,selesai);
-   else if(selesai)selesai();
-  });
+   else if(selesai)selesai();};
+  if(file)mainkanFileBunyi(file,lanjut);
+  else bacaUcapPilihAsli(bacaEjaan(bunyi)+"!",pitch,lanjut);
  });
 }
 function bacaEjaanBuat(teks,lang){var l=String(lang||"").toLowerCase().slice(0,2);
@@ -6015,12 +6045,12 @@ function bacaGaya(){return '<style>'+
  '</style>';}
 function bacaLatar(isi){return bacaGaya()+'<div style="position:relative;overflow:hidden;border-radius:30px;'+
  'background:linear-gradient(180deg,#d9eefb 0%,#fde3ee 55%,#fff3d6 100%);'+
- 'padding:10px clamp(8px,2.5vw,20px) 14px;box-sizing:border-box">'+
+ 'padding:10px clamp(8px,2.5vw,20px) 14px;box-sizing:border-box;display:flex;flex-direction:column">'+
  '<span class="baca-awan" style="top:16px;right:12%;width:110px;height:38px;animation:bacaAwanKanan 9s ease-in-out infinite"></span>'+
  '<span class="baca-awan" style="bottom:26px;left:7%;width:96px;height:34px;animation:bacaAwanKiri 11s ease-in-out infinite"></span>'+
  '<span style="position:absolute;top:64px;right:5%;font-size:30px;pointer-events:none">🌈</span>'+
  '<span style="position:absolute;bottom:70px;right:4%;font-size:26px;pointer-events:none">💛</span>'+
- '<div style="position:relative;z-index:2">'+isi+'</div></div>';}
+ '<div class="baca-isi-dalam" style="position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:space-evenly">'+isi+'</div></div>';}
 function bacaPanah(aksi){return '<button type="button" aria-label="Kembali" onclick="'+aksi+'" style="border:0;background:none;'+
  'font-size:34px;font-weight:800;color:#3d3428;cursor:pointer;padding:2px 10px;font-family:'+BALITA_FONT+'">←</button>';}
 function bacaPill(label,aktif,aksi,bg){return '<button type="button" onclick="'+aksi+'" style="border:0;border-radius:999px;'+
@@ -6248,7 +6278,8 @@ function bacaTesGambar(){baca.mode="tes";
   '<div style="margin-top:clamp(8px,2vh,16px)">'+bacaBarisKonsonan()+'</div>';
  balitaLayar(bacaLatar(h));}
 function bacaUcapPilihAsli(teks,pitch,selesai,mulai,rate){var pilih=bacaSuaraEPilihan();
- if(!pilih){balitaUcap(teks,selesai,null,mulai,rate);return;}
+ if(!pilih||(bacaSuaraEAsing(pilih)&&String(teks).indexOf(" ")>=0)){
+  balitaUcap(teks,selesai,null,mulai,rate);return;}
  try{speechSynthesis.resume();
   if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();}catch(e){}
  var u=new SpeechSynthesisUtterance(bacaEjaanBuat(teks,pilih.lang));
@@ -6260,13 +6291,26 @@ function bacaUcapPilihAsli(teks,pitch,selesai,mulai,rate){var pilih=bacaSuaraEPi
 function bacaUcapSoalAsli(){if(!baca.tesTarget)return;
  var pilih=bacaSuaraEPilihan(),suku=bacaEjaan(baca.tesTarget);
  try{speechSynthesis.resume();speechSynthesis.cancel();}catch(e){}
- var buat=function(teks,pitch){var u=new SpeechSynthesisUtterance(teks);
-  if(pilih){u.voice=pilih;u.lang=pilih.lang;u.rate=0.72;}
+ var buat=function(teks,pitch,bolehAsing){var u=new SpeechSynthesisUtterance(teks);
+  if(pilih&&(!bacaSuaraEAsing(pilih)||bolehAsing)){u.voice=pilih;u.lang=pilih.lang;u.rate=0.72;}
   else{u.lang="id-ID";var v=balitaVoice("id");if(v)u.voice=v;
    u.rate=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)?0.82:0.95;}
   u.pitch=pitch;return u;};
- speechSynthesis.speak(buat("Susun",1.1));
- speechSynthesis.speak(buat(bacaEjaanBuat(suku,pilih?pilih.lang:"id")+"!",1.35));}
+ speechSynthesis.speak(buat("Susun",1.1,false));
+ speechSynthesis.speak(buat(bacaEjaanBuat(suku,pilih?pilih.lang:"id")+"!",1.35,true));}
+function balitaUcapCampurE(teks,selesai){
+ var pilih=null;try{pilih=bacaSuaraEPilihan();}catch(e){}
+ if(!pilih||!bacaSuaraEAsing(pilih)||String(teks).indexOf("é")<0){
+  balitaUcap(teks,selesai);return;}
+ var bagian=String(teks).split("é"),i=0;
+ var lanjut=function(){
+  if(i>=bagian.length){if(selesai)selesai();return;}
+  var seg=bagian[i++],terakhir=i>=bagian.length;
+  var sesudah=function(){
+   if(terakhir){if(selesai)selesai();}
+   else bacaUcapPilihAsli("é",1.12,lanjut);};
+  if(seg.replace(/[!?.,\s]/g,""))balitaUcap(seg,sesudah);else sesudah();};
+ lanjut();}
 function bacaTesTaruh(jenis,huruf){if(baca.tesSibuk)return;
  var idx=jenis==="konsonan"?0:1,target=baca.tesTarget[idx];
  if(huruf!==target){ /* salah: sebut hurufnya, atau gabungannya kalau sebelah sudah terisi */
