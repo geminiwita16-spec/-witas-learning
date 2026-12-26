@@ -468,7 +468,7 @@ body.punya-nav .wrap{ padding-bottom:96px; }
 <div class="card"><button type="button" class="btn btn-red" onclick="logout()">🚪 Keluar</button></div>
 </div>
 <div id="page-guru" class="hidden"> <div id="guru-tab-beranda"><div class="card"><h2 id="guru-halo">Halo, Guru!</h2><p class="sub">Kelola materi, soal, dan lihat nilai siswa (online).</p>
-<div id="guru-beranda-ringkas"></div></div><div class="card" style="background:linear-gradient(135deg,#eff6ff,#fdf2f8);border:2px solid #bfdbfe"><h2 style="font-size:18px">🎮 Games Tantangan</h2><p class="sub" style="text-align:left">Tes Duel Berdua dari sini, tidak perlu masuk sebagai siswa. Soal diambil dari bank soal Pilihan Ganda.</p><label>Pilih Materi Duel:</label><select id="duel-pilih-materi-guru" style="width:100%;padding:11px;border:2px solid #cbd5e1;border-radius:12px;margin:6px 0 10px;background:#fff"><option value="">🎲 Acak Semua Materi</option></select><button type="button" class="btn" style="width:100%;font-size:17px;padding:14px" onclick="bukaDuelBerdua('guru')">⚔️ Tes Duel Berdua</button></div><div class="card"><h3 style="margin:0;font-size:16px;color:#1e3a5f;text-align:center">🕐 Aktivitas Terbaru</h3><div id="guru-beranda-aktivitas"></div></div></div>
+<div id="guru-beranda-ringkas"></div></div><div class="card" style="background:linear-gradient(135deg,#eff6ff,#fdf2f8);border:2px solid #bfdbfe"><h2 style="font-size:18px">🎮 Games Tantangan</h2><p class="sub" style="text-align:left">Tes Duel Berdua dari sini, tidak perlu masuk sebagai siswa. Soal diambil dari bank soal Pilihan Ganda.</p><label>Pilih Materi Duel:</label><select id="duel-pilih-materi-guru" style="width:100%;padding:11px;border:2px solid #cbd5e1;border-radius:12px;margin:6px 0 10px;background:#fff"><option value="">🎲 Acak Semua Materi</option></select><button type="button" class="btn" style="width:100%;font-size:17px;padding:14px" onclick="bukaDuelBerdua('guru')">⚔️ Tes Duel Berdua</button></div><div class="card"><h3 style="margin:0;font-size:16px;color:#1e3a5f;text-align:center">🕐 Aktivitas Terbaru</h3><div id="guru-beranda-aktivitas"></div></div><div class="card" style="background:linear-gradient(135deg,#fdf2f8,#eff6ff);border:2px solid #fbcfe8"><h3 style="margin:0 0 6px;font-size:16px;color:#1e3a5f;text-align:center">🎙️ Atur Suara Bunyi</h3><p class="sub" style="text-align:center">Pilih bunyi yang mau diganti suaranya, lalu rekam atau upload file. Langsung tersimpan sendiri, tidak perlu unduh.</p><div style="display:flex;gap:10px;justify-content:center;align-items:end;flex-wrap:wrap;margin-top:10px"><label style="text-align:center;font-size:13px;font-weight:700;color:#64748b">Huruf<br><select id="suara-bunyi-huruf" onchange="suaraBunyiPilih()" style="font-size:22px;font-weight:800;padding:8px 14px;border-radius:14px;border:2px solid #fbcfe8;background:#fff;font-family:inherit"><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="j">j</option><option value="k">k</option><option value="l">l</option><option value="m" selected>m</option><option value="n">n</option><option value="p">p</option><option value="q">q</option><option value="r">r</option><option value="s">s</option><option value="t">t</option><option value="v">v</option><option value="w">w</option><option value="x">x</option><option value="y">y</option><option value="z">z</option></select></label><label style="text-align:center;font-size:13px;font-weight:700;color:#64748b">Bunyi<br><select id="suara-bunyi-vokal" onchange="suaraBunyiPilih()" style="font-size:22px;font-weight:800;padding:8px 14px;border-radius:14px;border:2px solid #bfdbfe;background:#fff;font-family:inherit"><option value="a" selected>a</option><option value="i">i</option><option value="u">u</option><option value="e">e</option><option value="o">o</option></select></label><div style="font-size:34px;font-weight:900;color:#1e3a5f;padding-bottom:4px" id="suara-bunyi-judul">ma</div></div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button type="button" id="btn-rekam-bunyi" class="btn" onclick="rekamBunyiToggle()" style="font-size:15px;padding:11px 20px">🎙️ Rekam</button><button type="button" class="btn btn-outline" onclick="document.getElementById('file-upload-bunyi').click()" style="font-size:15px;padding:11px 20px">📁 Upload File</button><button type="button" class="btn btn-outline" onclick="suaraBunyiDengar()" style="font-size:15px;padding:11px 20px">▶️ Dengar</button><button type="button" class="btn btn-outline" onclick="suaraBunyiPotong()" style="font-size:15px;padding:11px 20px">✂️ Potong jadi 1</button><button type="button" onclick="suaraBunyiHapus()" style="background:#fff;border:1px solid #fda4af;color:#be123c;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer">🗑️ Hapus</button></div><input type="file" id="file-upload-bunyi" accept="audio/*,.mp3,.m4a,.wav,.webm,.ogg" class="hidden" onchange="suaraBunyiUpload(this)"><div style="text-align:center;margin-top:10px"><audio id="audio-suara-bunyi" controls class="hidden" style="max-width:100%"></audio></div><p id="status-suara-bunyi" class="sub" style="text-align:center;margin-top:8px"></p><div id="daftar-suara-bunyi" style="text-align:center;margin-top:12px"></div></div></div>
 <div id="guru-tab-materi">
 <div class="card"><h2 style="font-size:18px">➕ Tambah Materi Baru</h2>
 <p class="sub" style="text-align:left"></p>
@@ -1390,7 +1390,7 @@ var guruTabAktif="beranda";
 function tampilNavGuru(){ show("nav-guru"); document.body.classList.add("punya-nav"); }
 function setNavGuruAktif(tab){ var btns=document.querySelectorAll("#nav-guru button"); btns.forEach(function(b){ if(b.getAttribute("data-nav-guru")===tab) b.classList.add("active"); else b.classList.remove("active"); }); }
 function navGuruKe(tab){ sembunyikanSemua(); show("page-guru"); tampilGuruTab(tab); tampilNavGuru(); setNavGuruAktif(tab); window.scrollTo(0,0); }
-function isiBerandaGuru(){
+function isiBerandaGuru(){ try{suaraBunyiPilih();muatDaftarSuaraBunyi();}catch(e){}
   var wadah=el("guru-beranda-ringkas"); if(!wadah) return;
   try{ var h=el("guru-halo"); if(h && /Gita/.test(h.textContent)) h.textContent=h.textContent.replace("Gita","Wita"); }catch(e){}
   var totalSoal=0; materiCache.forEach(function(m){ totalSoal+=(m.soal||[]).length; });
@@ -1857,7 +1857,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V3.45";
+var VERSI_APLIKASI="V4";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
@@ -5398,6 +5398,244 @@ function bacaSuaraEPilihan(){try{var p=JSON.parse(localStorage.getItem("zona_bal
   /* suara online pas lagi offline: jangan dipakai, biar jatuh ke suara Indonesia di perangkat */
   if(hasil&&!hasil.localService&&!navigator.onLine)return null;
   return hasil;}catch(e){return null;}}
+
+
+/* Atur Suara Bunyi (bagian guru saja): rekam/upload per bunyi, tersimpan di Supabase Storage.
+   Di belajar baca, bunyi yang sudah ada rekamannya memakai suara itu, yang belum tetap suara otomatis. */
+var suaraBunyiCache={};
+var rekamBunyi={mr:null,potongan:[],blob:null,bunyi:""};
+function suaraBunyiTerpilih(){var h=document.getElementById("suara-bunyi-huruf"),v=document.getElementById("suara-bunyi-vokal");return ((h?h.value:"m")+(v?v.value:"a")).toLowerCase();}
+function suaraBunyiStatus(t){var e=document.getElementById("status-suara-bunyi");if(e)e.textContent=t;}
+function suaraBunyiUrl(file){return SUPABASE_URL+"/storage/v1/object/public/materi/"+encodeURIComponent("suara/"+file);}
+async function cariSuaraBunyi(bunyi,segarkan){
+ if(!segarkan&&Object.prototype.hasOwnProperty.call(suaraBunyiCache,bunyi))return suaraBunyiCache[bunyi];
+ var exts=["mp3","m4a","wav","webm","ogg"];
+ var hasil=await Promise.all(exts.map(async function(ext){
+  try{var r=await fetch(suaraBunyiUrl(bunyi+"."+ext),{method:"HEAD"});return r.ok?bunyi+"."+ext:null;}catch(e){return null;}
+ }));
+ var file=null;for(var i=0;i<hasil.length;i++){if(hasil[i]){file=hasil[i];break;}}
+ suaraBunyiCache[bunyi]=file;return file;
+}
+async function suaraBunyiPilih(){
+ var bunyi=suaraBunyiTerpilih();
+ var j=document.getElementById("suara-bunyi-judul");if(j)j.textContent=bunyi;
+ var au=document.getElementById("audio-suara-bunyi");
+ suaraBunyiStatus("Mengecek bunyi "+bunyi+"…");
+ var file=await cariSuaraBunyi(bunyi,true);
+ if(suaraBunyiTerpilih()!==bunyi)return;
+ if(file){if(au){au.src=suaraBunyiUrl(file)+"?v="+Date.now();au.classList.remove("hidden");}
+  suaraBunyiStatus("✅ Bunyi "+bunyi+" sudah ada rekamannya.");}
+ else{if(au){au.pause();au.removeAttribute("src");au.load();au.classList.add("hidden");}
+  suaraBunyiStatus("Bunyi "+bunyi+" belum ada rekamannya, masih pakai suara otomatis.");}
+}
+
+var daftarSuaraBunyi=[];
+function gambarDaftarSuaraBunyi(){
+ var el=document.getElementById("daftar-suara-bunyi");if(!el)return;
+ if(!daftarSuaraBunyi.length){el.innerHTML='<span class="sub">Belum ada bunyi yang tersimpan.</span>';return;}
+ var terpilih=suaraBunyiTerpilih();
+ var chips=daftarSuaraBunyi.map(function(b){
+  var aktif=b===terpilih;
+  return '<button type="button" onclick="suaraBunyiPilihDariDaftar(\''+b+'\')" style="border:2px solid '+(aktif?"#ec4899":"#bfdbfe")+';background:'+(aktif?"#fdf2f8":"#fff")+';color:#1e3a5f;border-radius:999px;padding:7px 16px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;margin:3px">'+b+'</button>';
+ }).join("");
+ el.innerHTML='<div class="sub" style="font-weight:700;margin-bottom:6px">Sudah tersimpan ('+daftarSuaraBunyi.length+'):</div>'+chips;
+}
+async function muatDaftarSuaraBunyi(){
+ var el=document.getElementById("daftar-suara-bunyi");if(!el)return;
+ try{
+  var res=await fetch(SUPABASE_URL+"/storage/v1/object/list/materi",{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({prefix:"suara",limit:1000,offset:0,sortBy:{column:"name",order:"asc"}})});
+  if(!res.ok)throw new Error(res.status);
+  var data=await res.json();
+  var peta={};
+  (Array.isArray(data)?data:[]).forEach(function(item){
+   var nama=String((item&&item.name)||"").split("/").pop();
+   var m=nama.match(/^([bcdfghjklmnpqrstvwxyz][aiueo])\.(mp3|m4a|wav|webm|ogg)$/);
+   if(m)peta[m[1]]=nama;
+  });
+  Object.keys(peta).forEach(function(b){suaraBunyiCache[b]=peta[b];});
+  var urutHuruf="bcdfghjklmnpqrstvwxyz",urutVokal="aiueo";
+  daftarSuaraBunyi=Object.keys(peta).sort(function(a,b){
+   var d=urutHuruf.indexOf(a[0])-urutHuruf.indexOf(b[0]);
+   return d!==0?d:urutVokal.indexOf(a[1])-urutVokal.indexOf(b[1]);
+  });
+  gambarDaftarSuaraBunyi();
+ }catch(e){el.innerHTML='<span class="sub">Daftar bunyi tersimpan belum bisa dimuat.</span>';}
+}
+function suaraBunyiPilihDariDaftar(bunyi){
+ var h=document.getElementById("suara-bunyi-huruf"),v=document.getElementById("suara-bunyi-vokal");
+ if(h)h.value=bunyi[0];if(v)v.value=bunyi[1];
+ gambarDaftarSuaraBunyi();
+ suaraBunyiPilih();
+}
+async function simpanSuaraBunyi(bunyi,blob,ext){
+ suaraBunyiStatus("Menyimpan bunyi "+bunyi+"…");
+ var file=bunyi+"."+ext;
+ var res=await fetch(SUPABASE_URL+"/storage/v1/object/materi/"+encodeURIComponent("suara/"+file),{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":blob.type||"application/octet-stream","x-upsert":"true"},body:blob});
+ if(!res.ok)throw new Error(res.status);
+ var lain=["mp3","m4a","wav","webm","ogg"].filter(function(e){return e!==ext;}).map(function(e){return "suara/"+bunyi+"."+e;});
+ try{await fetch(SUPABASE_URL+"/storage/v1/object/materi",{method:"DELETE",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({prefixes:lain})});}catch(e){}
+ suaraBunyiCache[bunyi]=file;
+ var au=document.getElementById("audio-suara-bunyi");
+ if(au&&suaraBunyiTerpilih()===bunyi){au.src=URL.createObjectURL(blob);au.classList.remove("hidden");}
+ suaraBunyiStatus("✅ Sudah tersimpan untuk bunyi "+bunyi+"."); try{muatDaftarSuaraBunyi();}catch(e){}
+}
+async function rekamBunyiToggle(){
+ var btn=document.getElementById("btn-rekam-bunyi");
+ if(rekamBunyi.mr&&rekamBunyi.mr.state==="recording"){rekamBunyi.mr.stop();return;}
+ var bunyi=suaraBunyiTerpilih();
+ try{
+  var stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  rekamBunyi.potongan=[];rekamBunyi.bunyi=bunyi;
+  rekamBunyi.mr=new MediaRecorder(stream);
+  rekamBunyi.mr.ondataavailable=function(e){if(e.data&&e.data.size)rekamBunyi.potongan.push(e.data);};
+  rekamBunyi.mr.onstop=async function(){
+   stream.getTracks().forEach(function(t){t.stop();});
+   if(btn)btn.textContent="🎙️ Rekam";
+   var mime=rekamBunyi.mr.mimeType||"audio/webm";
+   rekamBunyi.blob=new Blob(rekamBunyi.potongan,{type:mime});
+   var ext=mime.indexOf("mp4")>=0?"m4a":(mime.indexOf("ogg")>=0?"ogg":"webm");
+   try{await simpanSuaraBunyi(rekamBunyi.bunyi,rekamBunyi.blob,ext);}
+   catch(e){suaraBunyiStatus("⚠️ Rekaman bunyi "+rekamBunyi.bunyi+" belum tersimpan ("+e.message+"). Coba lagi ya.");}
+  };
+  rekamBunyi.mr.start();
+  if(btn)btn.textContent="⏹️ Berhenti";
+  suaraBunyiStatus("Merekam bunyi "+bunyi+"… ucapkan "+bunyi+"… "+bunyi+"… "+bunyi+"…");
+ }catch(e){suaraBunyiStatus("⚠️ Mikrofon belum diizinkan. Izinkan mikrofon di browser dulu ya.");}
+}
+async function suaraBunyiUpload(input){
+ var file=input&&input.files&&input.files[0];if(!file)return;
+ var bunyi=suaraBunyiTerpilih();
+ var ext=(file.name.split(".").pop()||"").toLowerCase();
+ if(["mp3","m4a","wav","webm","ogg"].indexOf(ext)<0){suaraBunyiStatus("⚠️ File itu belum bisa dipakai. Pakai file suara MP3 atau M4A ya.");input.value="";return;}
+ if(file.size>5*1024*1024){suaraBunyiStatus("⚠️ Filenya kegedean. Bunyi pendek aja, di bawah 5 MB ya.");input.value="";return;}
+ try{await simpanSuaraBunyi(bunyi,file,ext);}
+ catch(e){suaraBunyiStatus("⚠️ Upload bunyi "+bunyi+" belum tersimpan ("+e.message+"). Coba lagi ya.");}
+ input.value="";
+}
+async function suaraBunyiDengar(){
+ var bunyi=suaraBunyiTerpilih();
+ var au=document.getElementById("audio-suara-bunyi");
+ if(au&&au.getAttribute("src")){try{au.currentTime=0;}catch(e){}au.play();return;}
+ var file=await cariSuaraBunyi(bunyi,true);
+ if(!file){suaraBunyiStatus("Bunyi "+bunyi+" belum ada rekamannya.");return;}
+ if(au){au.src=suaraBunyiUrl(file)+"?v="+Date.now();au.classList.remove("hidden");au.play();}
+}
+async function suaraBunyiHapus(){
+ var bunyi=suaraBunyiTerpilih();
+ if(rekamBunyi.mr&&rekamBunyi.mr.state==="recording"){suaraBunyiStatus("Berhenti dulu rekamnya ya, baru bisa dihapus.");return;}
+ if(!confirm("Hapus rekaman bunyi "+bunyi+" yang tersimpan?"))return;
+ suaraBunyiStatus("Menghapus bunyi "+bunyi+"…");
+ try{
+  var prefixes=["mp3","m4a","wav","webm","ogg"].map(function(e){return "suara/"+bunyi+"."+e;});
+  var res=await fetch(SUPABASE_URL+"/storage/v1/object/materi",{method:"DELETE",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({prefixes:prefixes})});
+  if(!res.ok)throw new Error(res.status);
+  suaraBunyiCache[bunyi]=null;
+  var au=document.getElementById("audio-suara-bunyi");
+  if(au){au.pause();au.removeAttribute("src");au.load();au.classList.add("hidden");}
+  suaraBunyiStatus("🗑️ Rekaman bunyi "+bunyi+" sudah dihapus, balik pakai suara otomatis."); try{muatDaftarSuaraBunyi();}catch(e){}
+ }catch(e){suaraBunyiStatus("⚠️ Rekaman bunyi "+bunyi+" belum bisa dihapus ("+e.message+"). Coba lagi ya.");}
+}
+
+function encodeWavBunyi(buffer){
+ var sr=buffer.sampleRate,data=buffer.getChannelData(0),len=data.length;
+ var ab=new ArrayBuffer(44+len*2),v=new DataView(ab);
+ function tulisStr(off,str){for(var i=0;i<str.length;i++)v.setUint8(off+i,str.charCodeAt(i));}
+ tulisStr(0,"RIFF");v.setUint32(4,36+len*2,true);tulisStr(8,"WAVEfmt ");
+ v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+ v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);
+ tulisStr(36,"data");v.setUint32(40,len*2,true);
+ for(var i=0;i<len;i++){var x=Math.max(-1,Math.min(1,data[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7FFF,true);}
+ return new Blob([ab],{type:"audio/wav"});
+}
+async function suaraBunyiPotong(){
+ var bunyi=suaraBunyiTerpilih();
+ if(rekamBunyi.mr&&rekamBunyi.mr.state==="recording"){suaraBunyiStatus("Berhenti dulu rekamnya ya, baru bisa dipotong.");return;}
+ suaraBunyiStatus("Memotong bunyi "+bunyi+", mengambil yang pertama…");
+ try{
+  var file=await cariSuaraBunyi(bunyi,true);
+  if(!file){suaraBunyiStatus("Bunyi "+bunyi+" belum ada rekamannya, jadi belum ada yang dipotong.");return;}
+  var res=await fetch(suaraBunyiUrl(file)+"?v="+Date.now());
+  if(!res.ok)throw new Error(res.status);
+  var ab=await res.arrayBuffer();
+  var AC=window.AudioContext||window.webkitAudioContext;
+  var ctx=new AC();
+  var buffer=await ctx.decodeAudioData(ab.slice(0));
+  var sr=buffer.sampleRate,durasi=buffer.duration;
+  var mono=new Float32Array(buffer.length);
+  for(var c=0;c<buffer.numberOfChannels;c++){var ch=buffer.getChannelData(c);for(var i=0;i<buffer.length;i++)mono[i]+=ch[i]/buffer.numberOfChannels;}
+  var frame=Math.max(1,Math.floor(sr*0.01)),jumlahFrame=Math.floor(buffer.length/frame),rms=[];
+  var puncak=0;
+  for(var f=0;f<jumlahFrame;f++){var jml=0;for(var j=0;j<frame;j++){var x=mono[f*frame+j];jml+=x*x;}var r=Math.sqrt(jml/frame);rms.push(r);if(r>puncak)puncak=r;}
+  var ambang=Math.max(0.015,puncak*0.12);
+  var awal=-1;
+  for(var f2=0;f2<jumlahFrame;f2++){if(rms[f2]>ambang){awal=f2;break;}}
+  if(awal<0)throw new Error("suaranya tidak terdengar");
+  var terakhirBunyi=awal,diam=0;
+  for(var f3=awal;f3<jumlahFrame&&f3-awal<150;f3++){
+   if(rms[f3]>ambang){terakhirBunyi=f3;diam=0;}
+   else{diam++;if(diam>=25)break;}
+  }
+  var mulai=Math.max(0,awal*0.01-0.05);
+  var selesai=Math.min(durasi,(terakhirBunyi+1)*0.01+0.12);
+  if(selesai-mulai<0.15)selesai=Math.min(durasi,mulai+0.15);
+  var panjang=Math.max(1,Math.floor((selesai-mulai)*sr));
+  var potong=ctx.createBuffer(1,panjang,sr);
+  potong.getChannelData(0).set(mono.subarray(Math.floor(mulai*sr),Math.floor(mulai*sr)+panjang));
+  try{ctx.close();}catch(e){}
+  await simpanSuaraBunyi(bunyi,encodeWavBunyi(potong),"wav");
+  suaraBunyiStatus("✅ Sudah dipotong jadi 1 "+bunyi+". Pencet Dengar buat cek ya.");
+ }catch(e){suaraBunyiStatus("⚠️ Bunyi "+bunyi+" belum bisa dipotong ("+e.message+"). Coba lagi, atau rekam ulang sekali aja ya.");}
+}
+function bunyiNormal(t){return String(t||"").toLowerCase().replace(/é/g,"e").replace(/[^a-z]/g,"");}
+function mainkanFileBunyi(file,selesai){
+ var sudah=false;var jalan=function(){if(!sudah){sudah=true;if(selesai)selesai();}};
+ try{speechSynthesis.cancel();}catch(e){}
+ var au=new Audio(suaraBunyiUrl(file));
+ au.onended=jalan;au.onerror=jalan;
+ var p=au.play();if(p&&p.catch)p.catch(jalan);
+ setTimeout(jalan,8000);
+}
+function bacaUcap(teks){
+ var bagian=String(teks||"").replace(/!$/,"").split(" ").map(bunyiNormal).filter(Boolean);
+ var semuaSuku=bagian.length>=1&&bagian.length<=10&&bagian.every(function(b){return /^[bcdfghjklmnpqrstvwxyz][aiueo]$/.test(b);});
+ if(!semuaSuku){bacaUcapAsli(teks);return;}
+ Promise.all(bagian.map(function(b){return cariSuaraBunyi(b);})).then(function(files){
+  if(!files.some(Boolean)){bacaUcapAsli(teks);return;}
+  var i=0;
+  var lanjut=function(){
+   if(i>=bagian.length)return;
+   var b=bagian[i],file=files[i];i++;
+   if(file)mainkanFileBunyi(file,lanjut);
+   else bacaUcapPilihAsli(bacaEjaan(b)+"!",1.12,lanjut);
+  };
+  lanjut();
+ }).catch(function(){bacaUcapAsli(teks);});
+}
+function bacaUcapSoal(){
+ if(!baca.tesTarget){bacaUcapSoalAsli();return;}
+ var bunyi=bunyiNormal(baca.tesTarget);
+ cariSuaraBunyi(bunyi).then(function(file){
+  if(file)bacaUcapPilihAsli("Susun",1.1,function(){mainkanFileBunyi(file);});
+  else bacaUcapSoalAsli();
+ }).catch(function(){bacaUcapSoalAsli();});
+}
+function bacaUcapPilih(teks,pitch,selesai){
+ var m=String(teks||"").match(/^Ups, itu ([a-zé]{2}), bukan yang itu!$/);
+ var awalan="Ups, itu",akhiran="bukan yang itu!";
+ if(!m){m=String(teks||"").match(/^(Wah benar, .* keren! Itu) ([a-zé]{2})!$/);awalan=m?m[1]:null;akhiran=null;}
+ if(!m){bacaUcapPilihAsli(teks,pitch,selesai);return;}
+ var bunyi=bunyiNormal(m[2]&&awalan&&awalan.indexOf("Wah")===0?m[2]:m[1]);
+ if(!/^[bcdfghjklmnpqrstvwxyz][aiueo]$/.test(bunyi)){bacaUcapPilihAsli(teks,pitch,selesai);return;}
+ cariSuaraBunyi(bunyi).then(function(file){
+  if(!file){bacaUcapPilihAsli(teks,pitch,selesai);return;}
+  bacaUcapPilihAsli(awalan,pitch,function(){
+   mainkanFileBunyi(file,function(){
+    if(akhiran)bacaUcapPilihAsli(akhiran,pitch,selesai);
+    else if(selesai)selesai();
+   });
+  });
+ }).catch(function(){bacaUcapPilihAsli(teks,pitch,selesai);});
+}
 function bacaEjaanBuat(teks,lang){var l=String(lang||"").toLowerCase().slice(0,2);
  /* EJAAN TIPUAN: tulisan di layar tetap coba/jaja/ke, yang dikirim ke suara
     ejaan lain yang bunyinya pas di bahasa suara itu.
@@ -5405,7 +5643,7 @@ function bacaEjaanBuat(teks,lang){var l=String(lang||"").toLowerCase().slice(0,2
     j dibaca y -> kirim dj (dja dji dju dje djo bunyinya ja ji ju je jo)
     ke dibaca ka -> kirim keh, e-nya dipaksa bunyi */
  if(l==="id"||l==="ms"||l==="su")return teks.replace(/bé/g,"bhe") /* cuma b+e jadi bhe */
-   .replace(/ca/g,"cha").replace(/co/g,"cho"); /* ca dibaca ka, co dibaca ko di tablet; ci cu ce normal */
+   .replace(/ca/g,"cha").replace(/co/g,"cho").replace(/fa/g,"fha").replace(/fo/g,"fho").replace(/bi/g,"bhi").replace(/do/g,"dho").replace(/hi/g,"hhi").replace(/hé/g,"hhé").replace(/ri/g,"rhi").replace(/xi/g,"xhi").replace(/vi/g,"vhi").replace(/ja/g,"jah").replace(/ka/g,"kah").replace(/ma/g,"má").replace(/mu/g,"muh").replace(/nu/g,"nuh").replace(/né/g,"néh").replace(/pu/g,"puh").replace(/pé/g,"péh").replace(/ta/g,"tah").replace(/to/g,"toh").replace(/va/g,"vah").replace(/yi/g,"yih"); /* ca dibaca ka, co dibaca ko di tablet; ci cu ce normal */
 
  var t=teks;
  if(l==="it"){ /* Italia: ca=ka jadi cia, ja=ya jadi gia, ke=ka jadi che */
@@ -5454,7 +5692,7 @@ function bacaCekSuara(){var vs=[];try{vs=speechSynthesis.getVoices()}catch(e){}
   '<button type="button" onclick="bacaTesSuara('+i+')" style="border:0;background:#e8f3fd;color:#2f6fb2;border-radius:999px;padding:10px 16px;font-weight:800;font-size:15px;cursor:pointer;font-family:'+BALITA_FONT+'">▶ Tes</button>'+
   '<button type="button" onclick="bacaPakaiSuara('+i+')" style="border:0;background:'+(on?"#57c78f":"#f28bb4")+';color:#fff;border-radius:999px;padding:10px 16px;font-weight:800;font-size:15px;cursor:pointer;font-family:'+BALITA_FONT+'">'+(on?"✓ Dipakai":"Pakai Ini")+'</button></div>';});
  balitaLayar(h);}
-function bacaUcap(teks){ /* "bé" sendirian bunyinya benar, digabung jadi ngaco.
+function bacaUcapAsli(teks){ /* "bé" sendirian bunyinya benar, digabung jadi ngaco.
   Jadi suku kata ber-e dikirim sebagai ucapan terpisah yang antri: bé. bé! */
  var bagian=teks.replace(/!$/,"").split(" ");
  var pilih=bacaSuaraEPilihan();
@@ -5693,7 +5931,7 @@ function bacaTesGambar(){baca.mode="tes";
   balitaEsc(baca.tesPesan)+'</div>'+
   '<div style="margin-top:clamp(8px,2vh,18px)">'+bacaBarisHuruf()+'</div>';
  balitaLayar(bacaLatar(h));}
-function bacaUcapPilih(teks,pitch,selesai){var pilih=bacaSuaraEPilihan();
+function bacaUcapPilihAsli(teks,pitch,selesai){var pilih=bacaSuaraEPilihan();
  if(!pilih){balitaUcap(teks,selesai);return;}
  try{speechSynthesis.resume();speechSynthesis.cancel();}catch(e){}
  var u=new SpeechSynthesisUtterance(bacaEjaanBuat(teks,pilih.lang));
@@ -5701,7 +5939,7 @@ function bacaUcapPilih(teks,pitch,selesai){var pilih=bacaSuaraEPilihan();
  if(selesai){var sudah=false;var jalan=function(){if(!sudah){sudah=true;selesai();}};
   u.onend=jalan;u.onerror=jalan;setTimeout(jalan,9000);}
  speechSynthesis.speak(u);}
-function bacaUcapSoal(){if(!baca.tesTarget)return;
+function bacaUcapSoalAsli(){if(!baca.tesTarget)return;
  var pilih=bacaSuaraEPilihan(),suku=bacaEjaan(baca.tesTarget);
  try{speechSynthesis.resume();speechSynthesis.cancel();}catch(e){}
  var buat=function(teks,pitch){var u=new SpeechSynthesisUtterance(teks);
@@ -5709,11 +5947,8 @@ function bacaUcapSoal(){if(!baca.tesTarget)return;
   else{u.lang="id-ID";var v=balitaVoice("id");if(v)u.voice=v;
    u.rate=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)?0.82:0.95;}
   u.pitch=pitch;return u;};
- speechSynthesis.speak(buat("Susun",1.0));
- var bunyi=bacaEjaanBuat(suku,pilih?pilih.lang:"id");
- bunyi=bunyi.replace(/([aiueo])$/i,"$1$1$1?");
- var u2=buat(bunyi,1.45);u2.rate=Math.max(0.55,u2.rate*0.82);
- speechSynthesis.speak(u2);}
+ speechSynthesis.speak(buat("Susun",1.1));
+ speechSynthesis.speak(buat(bacaEjaanBuat(suku,pilih?pilih.lang:"id")+"!",1.35));}
 function bacaTesTaruh(jenis,huruf){if(baca.tesSibuk)return;
  var idx=jenis==="konsonan"?0:1,target=baca.tesTarget[idx];
  if(huruf!==target){ /* salah: sebut hurufnya, atau gabungannya kalau sebelah sudah terisi */
@@ -5725,7 +5960,7 @@ function bacaTesTaruh(jenis,huruf){if(baca.tesSibuk)return;
  baca.tesSlot[idx]=huruf;
  if(!(baca.tesSlot[0]&&baca.tesSlot[1])){ /* huruf benar pertama */
   baca.tesPesan="Yaa! 🎉";balita.tetapScroll=true;bacaTesGambar();
-  balitaUcap("yaa!",null,"id");return;}
+  bacaUcapPilih("Yaa!",1.35);return;}
  /* lengkap benar */
  baca.tesSibuk=true;baca.tesBintang++;
  var nama=balita.nama||"Dema",tampilT=baca.besar?baca.tesTarget.toUpperCase():baca.tesTarget;
