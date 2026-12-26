@@ -1857,7 +1857,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V3.42";
+var VERSI_APLIKASI="V3.45";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
@@ -5709,8 +5709,11 @@ function bacaUcapSoal(){if(!baca.tesTarget)return;
   else{u.lang="id-ID";var v=balitaVoice("id");if(v)u.voice=v;
    u.rate=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)?0.82:0.95;}
   u.pitch=pitch;return u;};
- speechSynthesis.speak(buat("Susun",1.1));
- speechSynthesis.speak(buat(bacaEjaanBuat(suku,pilih?pilih.lang:"id")+"!",1.35));}
+ speechSynthesis.speak(buat("Susun",1.0));
+ var bunyi=bacaEjaanBuat(suku,pilih?pilih.lang:"id");
+ bunyi=bunyi.replace(/([aiueo])$/i,"$1$1$1?");
+ var u2=buat(bunyi,1.45);u2.rate=Math.max(0.55,u2.rate*0.82);
+ speechSynthesis.speak(u2);}
 function bacaTesTaruh(jenis,huruf){if(baca.tesSibuk)return;
  var idx=jenis==="konsonan"?0:1,target=baca.tesTarget[idx];
  if(huruf!==target){ /* salah: sebut hurufnya, atau gabungannya kalau sebelah sudah terisi */
@@ -5722,7 +5725,7 @@ function bacaTesTaruh(jenis,huruf){if(baca.tesSibuk)return;
  baca.tesSlot[idx]=huruf;
  if(!(baca.tesSlot[0]&&baca.tesSlot[1])){ /* huruf benar pertama */
   baca.tesPesan="Yaa! 🎉";balita.tetapScroll=true;bacaTesGambar();
-  bacaUcapPilih("Yaa!",1.35);return;}
+  balitaUcap("yaa!",null,"id");return;}
  /* lengkap benar */
  baca.tesSibuk=true;baca.tesBintang++;
  var nama=balita.nama||"Dema",tampilT=baca.besar?baca.tesTarget.toUpperCase():baca.tesTarget;
