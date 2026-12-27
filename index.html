@@ -298,7 +298,126 @@ body.punya-nav .wrap{ padding-bottom:96px; }
 /* V4.27 - Kotak pembahasan rata tengah dan full selebar area opsi */
 .box-pembahasan,.box-pembahasan div,.box-pembahasan p{text-align:center!important}
 #box-opsi .box-pembahasan{grid-column:1/-1;margin-top:0}
-</style></head><body>
+</style>
+<style>
+/* V4.28 - Bintangku ala prototipe: hero langit bintang, jalan level, toko kartu, kupon tiket, tab pil */
+#page-bintang{font-family:'Fredoka','Baloo 2','Segoe UI',sans-serif}
+.bk-hero{position:relative;overflow:hidden;background:radial-gradient(420px 240px at 85% -10%,rgba(96,165,250,.45),transparent 60%),radial-gradient(360px 220px at 8% 110%,rgba(45,212,191,.28),transparent 60%),linear-gradient(165deg,#143d82,#0b2560 55%,#081a45);border-radius:28px;padding:26px 20px 24px;text-align:center;color:#fff;margin-bottom:14px;box-shadow:0 16px 36px rgba(11,37,96,.35)}
+.bk-kilau{position:absolute;color:#ffe9a8;pointer-events:none;animation:bkKelip 2.6s ease-in-out infinite alternate}
+@keyframes bkKelip{from{opacity:.25;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}
+.bk-hero-kecil{font-size:14px;font-weight:500;color:#bcd6ff;letter-spacing:.4px}
+.bk-hero-judul{font-size:34px;font-weight:700;line-height:1.15}
+.bk-hero-bintang{font-size:64px;line-height:1.15;display:inline-block;filter:drop-shadow(0 8px 18px rgba(255,190,40,.55));animation:bkMantul 2.4s ease-in-out infinite}
+@keyframes bkMantul{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.bk-total{font-family:'Baloo 2','Fredoka',sans-serif;font-size:62px;font-weight:800;line-height:1.05}
+.bk-total-kata{font-size:29px;color:#ffe08a;font-weight:700}
+.bk-chip-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.bk-chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.20);color:#eaf2ff;border-radius:99px;padding:8px 15px;font-size:15px;font-weight:600}
+.bk-chip-level{background:linear-gradient(145deg,#ffd34d,#ffb020);border-color:transparent;color:#5b3a00}
+.bk-hero-progress{margin-top:18px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:16px 18px 14px}
+#bintang-progress-judul{font-size:19px;font-weight:700}
+#bintang-progress-teks{font-size:15.5px;color:#d7e6ff;margin:4px 0 12px}
+.bk-bar{height:12px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+.bk-bar>div{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#67e8f9,#6ee7b7);transition:width .5s ease}
+#bintang-progress-angka{font-size:14px;color:#bcd6ff;margin-top:8px;font-weight:600}
+.bk-tabbar{position:sticky;top:66px;z-index:6;display:flex;gap:6px;background:#fff;border-radius:99px;padding:6px;box-shadow:0 10px 26px rgba(30,64,175,.14);margin-bottom:14px}
+.bk-tab{flex:1;border:none;background:transparent;border-radius:99px;padding:13px 8px;font-family:inherit;font-size:16.5px;font-weight:600;color:#7c93b2;cursor:pointer;transition:all .25s}
+.bk-tab.aktif{background:#3b82f6;color:#fff;box-shadow:0 8px 20px rgba(59,130,246,.40)}
+.bk-card{border-radius:26px;padding:22px 18px;text-align:center}
+.bk-card h2{font-size:22px;color:#16305e;margin:0 0 6px}
+.bk-sub{color:#64748b;font-size:15px;margin:0}
+.bk-jalan{display:flex;margin-top:34px}
+.bk-langkah{flex:1;position:relative;min-width:0}
+.bk-langkah::before{content:"";position:absolute;top:26px;left:-50%;width:100%;height:6px;border-radius:99px;background:#dbe7f3;z-index:0}
+.bk-langkah:first-child::before{display:none}
+.bk-langkah.selesai::before{background:#5ec8b8}
+.bk-langkah.sekarang::before{background:linear-gradient(90deg,#8fd14f,#f5b921)}
+.bk-langkah-ikon{position:relative;z-index:1;width:54px;height:54px;margin:0 auto;border-radius:50%;background:#eef6ff;display:flex;align-items:center;justify-content:center;font-size:27px}
+.bk-langkah.sekarang .bk-langkah-ikon{width:62px;height:62px;margin-top:-4px;background:#fff3cf;font-size:32px;box-shadow:0 0 0 5px rgba(245,185,33,.25),0 10px 24px rgba(245,185,33,.45)}
+.bk-centang{position:absolute;top:-5px;right:-5px;width:21px;height:21px;border-radius:50%;background:#22c55e;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.bk-disini{position:absolute;top:-27px;left:50%;transform:translateX(-50%);background:#ffb020;color:#5b3a00;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;z-index:2}
+.bk-langkah-nama{font-size:13px;font-weight:600;color:#33507e;margin-top:9px;line-height:1.25}
+.bk-langkah.sekarang .bk-langkah-nama{color:#16305e;font-weight:700}
+.bk-langkah-min{font-size:12.5px;color:#7c93b2;margin-top:2px}
+.bk-chip-cara{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 6px}
+.bk-chip-cara span{background:#fff7dd;border:1px solid #ffe3a3;color:#7a5410;border-radius:99px;padding:9px 15px;font-size:15px;font-weight:600}
+.bk-catatan{color:#64748b;font-size:15px;line-height:1.75;margin:10px 0 0}
+.bk-permata-ikon{font-size:54px;line-height:1.2;filter:drop-shadow(0 8px 16px rgba(56,189,248,.45))}
+.bk-permata-total{font-family:'Baloo 2','Fredoka',sans-serif;font-size:52px;font-weight:800;color:#2aa7c9;line-height:1.1}
+.bk-permata-total span:last-child{font-size:26px;color:#5b7a99;font-weight:700}
+#permata-teks{color:#64748b;font-size:15.5px;margin:4px 0 0}
+.bk-kecil{color:#94a3b8;font-size:13px;margin:4px 0 0}
+.bk-bar-terang{background:#e6f0f7;margin:18px 4px 0}
+#permata-progress-teks{color:#5b7a99;font-size:14.5px;margin:10px 0 0}
+.bk-hadiah{text-align:left;border-radius:22px;padding:16px;margin-top:12px;border:1px solid transparent}
+.bk-hadiah-eskrim{background:#fdf0f6;border-color:#f9d7e8}
+.bk-hadiah-pulsa{background:#eef5fe;border-color:#d3e6fb}
+.bk-hadiah-uang{background:#eff8ee;border-color:#d5ecd2}
+.bk-hadiah-atas{display:flex;align-items:center;gap:14px}
+.bk-hadiah-ikon{width:64px;height:64px;flex:none;background:#fff;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 6px 16px rgba(22,48,94,.10)}
+.bk-hadiah-nama{font-size:19px;font-weight:700;color:#16305e}
+.bk-hadiah-desc{font-size:14.5px;color:#64748b;margin-top:1px}
+.bk-hadiah-harga{font-size:15px;font-weight:700;color:#1593b8;margin-top:3px}
+.bk-hadiah-bawah{display:flex;align-items:center;gap:12px;margin-top:14px}
+.bk-stepper{display:flex;align-items:center;gap:2px;background:#fff;border-radius:99px;padding:4px;box-shadow:0 4px 14px rgba(22,48,94,.10)}
+.bk-stepper button{width:36px;height:36px;border:none;border-radius:50%;background:#eef4ff;color:#2563eb;font-size:21px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.bk-stepper button.redup{background:#f4f8fc;color:#c3d2e4}
+.bk-stepper input{width:34px;border:none;background:transparent;text-align:center;font-size:17px;font-weight:800;color:#16305e;font-family:inherit;-moz-appearance:textfield;appearance:textfield}
+.bk-stepper input::-webkit-outer-spin-button,.bk-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.bk-hadiah-total{font-size:15px;color:#5b7a99;white-space:nowrap}
+.bk-hadiah-total b{color:#1593b8}
+.bk-tukar{margin-left:auto;border:none;background:#3b82f6;color:#fff;border-radius:99px;padding:13px 27px;font-family:inherit;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 8px 18px rgba(59,130,246,.35)}
+.bk-tukar.redup{opacity:.45;box-shadow:none}
+.bk-kurang{text-align:right;color:#e11d48;font-size:13.5px;font-weight:700;margin-top:8px}
+.bk-kupon-kosong-ikon{font-size:44px;margin-top:14px}
+.bk-kupon-kosong-judul{font-size:18px;font-weight:700;color:#16305e;margin-top:6px}
+.bk-tiket{position:relative;text-align:left;border-radius:20px;padding:16px;margin-top:12px;border:1.5px dashed #cbd5e1;background:#f8fafc}
+.bk-tiket::before,.bk-tiket::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:#fff;transform:translateY(-50%)}
+.bk-tiket::before{left:-13px}
+.bk-tiket::after{right:-13px}
+.bk-tiket-eskrim{background:#fdf0f6;border-color:#f2b8d4}
+.bk-tiket-pulsa{background:#eef5fe;border-color:#a9cdf5}
+.bk-tiket-uang{background:#eff8ee;border-color:#a9d8a4}
+.bk-tiket-atas{display:flex;align-items:center;gap:12px}
+.bk-tiket-ikon{font-size:34px}
+.bk-tiket-nama{font-size:17.5px;font-weight:700;color:#16305e}
+.bk-tiket-jumlah{background:#2563eb;color:#fff;border-radius:99px;padding:1px 9px;font-size:12.5px;font-weight:800;margin-left:4px}
+.bk-tiket-aktif{font-size:12px;color:#b45309;font-weight:700}
+.bk-tiket-tombol{display:flex;gap:10px;margin-top:13px;padding-top:13px;border-top:1.5px dashed rgba(100,116,139,.35)}
+.bk-tiket-tombol button{flex:1;border:none;border-radius:14px;padding:12px 6px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+.bk-klaim{background:#22c55e;color:#fff;box-shadow:0 6px 14px rgba(34,197,94,.35)}
+.bk-batal{background:#fff;color:#64748b;border:1.5px solid #dbe7f3!important}
+.bk-riwayat-judul{font-size:15px;color:#16305e;margin:18px 0 6px}
+.bk-riwayat{color:#64748b;font-size:14.5px;text-align:left;margin:4px 0}
+#koleksi-tab-wrap .card{border-radius:26px}
+@media (max-width:380px){
+  .bk-total{font-size:52px}.bk-hero-judul{font-size:30px}
+  .bk-hadiah-bawah{gap:8px}.bk-tukar{padding:12px 18px}
+  .bk-stepper button{width:32px;height:32px}.bk-stepper input{width:28px}
+  .bk-langkah-nama{font-size:11.5px}
+}
+/* V4.28 - Navigasi bawah siswa: pil melayang, ikon garis, yang terpilih naik + berpendar */
+body.punya-nav .wrap{padding-bottom:122px}
+#nav-aplikasi{left:50%;right:auto;transform:translateX(-50%);width:min(620px,calc(100% - 20px));bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border:1px solid #e6edf7;border-radius:28px;box-shadow:0 14px 34px rgba(30,64,175,.20);padding:9px 6px;gap:0;font-family:'Fredoka','Baloo 2','Segoe UI',sans-serif}
+#nav-aplikasi button{flex:1;min-width:0;padding:0;gap:3px;color:#8aa0b8;font-family:inherit;font-weight:600}
+#nav-aplikasi .nav-ikon{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .25s ease,background .25s ease,color .25s ease}
+#nav-aplikasi .nav-ikon svg{width:24px;height:24px}
+#nav-aplikasi .nav-label{font-size:clamp(9px,2.6vw,11px);line-height:1.1;white-space:nowrap}
+#nav-aplikasi button[data-nav="beranda"]{--nav-warna:#3b82f6;--nav-pendar:rgba(59,130,246,.35)}
+#nav-aplikasi button[data-nav="tes"]{--nav-warna:#8b5cf6;--nav-pendar:rgba(139,92,246,.35)}
+#nav-aplikasi button[data-nav="latihan"]{--nav-warna:#f59e0b;--nav-pendar:rgba(245,158,11,.38)}
+#nav-aplikasi button[data-nav="games"]{--nav-warna:#ec4899;--nav-pendar:rgba(236,72,153,.35)}
+#nav-aplikasi button[data-nav="materi"]{--nav-warna:#14b8a6;--nav-pendar:rgba(20,184,166,.35)}
+#nav-aplikasi button[data-nav="bintang"]{--nav-warna:#f2a007;--nav-pendar:rgba(245,185,33,.42)}
+#nav-aplikasi button[data-nav="profil"]{--nav-warna:#06b6d4;--nav-pendar:rgba(6,182,212,.35)}
+#nav-aplikasi button.active{color:var(--nav-warna)}
+#nav-aplikasi button.active .nav-label{font-weight:700}
+#nav-aplikasi button.active .nav-ikon{background:var(--nav-warna);color:#fff;transform:translateY(-15px) scale(1.10);animation:navPendar 2.2s ease-in-out infinite}
+#nav-aplikasi button[data-nav="bintang"].active .nav-ikon{background:linear-gradient(145deg,#ffd34d,#ffb020)}
+#nav-aplikasi button[data-nav="bintang"].active .nav-ikon svg path{fill:#fff}
+@keyframes navPendar{0%,100%{box-shadow:0 0 0 5px var(--nav-pendar),0 10px 22px var(--nav-pendar),0 0 14px var(--nav-warna)}50%{box-shadow:0 0 0 8px var(--nav-pendar),0 12px 26px var(--nav-pendar),0 0 27px var(--nav-warna)}}
+</style>
+</head><body>
 <div class="topbar"><div><h1>Wita's Learning <span style="font-size:11px;background:#16a34a;padding:2px 7px;border-radius:99px">ONLINE</span> <span id="label-versi" style="font-size:11px;background:#fff;color:#2563eb;padding:2px 7px;border-radius:99px;font-weight:900">V2.42</span></h1><p id="top-sub">📷 Instagram: @krisnagita97</p></div><img id="foto-profil-topbar" class="hidden" alt="Foto profil" title="Profilku" onclick="try{if(el('page-login')&&!el('page-login').classList.contains('hidden'))return;navKe('profil')}catch(e){}" style="width:44px;height:44px;object-fit:cover;border-radius:50%;border:2px solid #fff;cursor:pointer;flex:none;margin-left:auto"><button id="btn-segarkan" style="display:none;" type="button" onclick="segarkanAplikasi()" title="Muat ulang: ambil versi + data terbaru" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-right:8px">🔄 Segarkan</button><button id="btn-kirim-materi" style="display:none;" type="button" onclick="kirimMateriKeCloud()" title="Sesekali aja: kirim materi + soal dari perangkat ke Supabase" style="width:auto;padding:9px 12px;font-size:13px;background:#f59e0b;color:#fff;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-right:8px">☁️ Kirim Materi ke Cloud</button><span id="jejak-perubahan-guru" style="display:none;font-size:12px;font-weight:800;color:#fff;margin-right:8px;align-self:center"></span><button type="button" onclick="logout()" id="btn-logout" class="hidden" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer">Keluar</button></div>
 <div class="wrap">
 <div id="js-status">Memuat...</div>
@@ -540,18 +659,25 @@ body.kunci-balita #balita-gembok{display:flex}
 <button type="button" class="btn btn-outline" id="btn-ulangi-kuis" onclick="ulangiKuis()">🔁 Ulangi Tes Ini</button><div style="height:10px"></div><button type="button" class="btn btn-orange" id="btn-ulangi-salah" onclick="mulaiTantanganUlang()" style="display:none">🔁 Tantang Lagi Soal yang Salah</button></div></div>
 <h3 class="hasil-koreksi-judul" style="margin:16px 4px 10px">Koreksi Jawaban:</h3><div id="box-review"></div></div>
 
-<div id="page-bintang" class="hidden"><div class="card"><h2 style="font-size:18px">⭐ Bintangku • 🃏 Koleksi Kartu</h2><div class="row"><button type="button" class="btn btn-green" id="tab-btn-bintang" onclick="tampilkanTabBintang()">⭐ Bintangku</button><button type="button" class="btn" id="tab-btn-koleksi" onclick="tampilkanTabKoleksi()">🃏 Koleksi Kartu</button></div></div><div id="bintang-tab-wrap">
-<div class="card" style="text-align:center"><h2>⭐ Bintangku</h2>
-<div id="bintang-besar" style="font-size:52px;font-weight:900"></div>
-<div id="bintang-level" style="font-weight:800"></div>
-<div style="margin:14px 0 6px;text-align:left;font-size:13px;font-weight:700" id="bintang-progress-teks"></div>
-<div class="progress"><div class="progress-fill" id="bintang-progress-bar"></div></div>
-<p class="hint" style="margin-top:10px">Nilai 100 = ⭐⭐⭐ • 80–99 = ⭐⭐ • 60–79 = ⭐ • Tes minimal 10 soal baru dapat bintang • Tes Latihan tidak dapat bintang.</p>
+<div id="page-bintang" class="hidden">
+<div class="bk-hero">
+<span class="bk-kilau" style="left:7%;top:16%;font-size:15px">✦</span><span class="bk-kilau" style="left:16%;top:42%;font-size:10px;animation-delay:.7s">✦</span><span class="bk-kilau" style="right:9%;top:22%;font-size:13px;animation-delay:1.2s">✦</span><span class="bk-kilau" style="right:15%;top:52%;font-size:10px;animation-delay:.4s">✦</span><span class="bk-kilau" style="left:10%;bottom:14%;font-size:11px;animation-delay:1.6s">✦</span><span class="bk-kilau" style="right:7%;bottom:20%;font-size:14px;animation-delay:.9s">✦</span>
+<div class="bk-hero-kecil">Wita's Learning</div>
+<div class="bk-hero-judul">Bintangku</div>
+<div class="bk-hero-bintang">⭐</div>
+<div class="bk-total"><span id="bintang-besar">0</span> <span class="bk-total-kata">bintang</span></div>
+<div class="bk-chip-row"><span class="bk-chip bk-chip-level" id="bintang-level"></span><span class="bk-chip" id="bintang-api"></span><span class="bk-chip" id="bintang-permata-chip"></span></div>
+<div class="bk-hero-progress"><div id="bintang-progress-judul"></div><div id="bintang-progress-teks"></div><div class="bk-bar"><div id="bintang-progress-bar"></div></div><div id="bintang-progress-angka"></div></div>
 </div>
-<div class="card" style="text-align:center"><h2 style="font-size:18px">💎 Permataku</h2><div id="permata-besar" style="font-size:44px;font-weight:900"></div><p class="sub" id="permata-teks"></p><p class="hint" style="margin-top:8px">Tiap 10 ⭐ = 1 💎. Tuker permatamu jadi kupon hadiah di bawah ya!</p></div>
-<div class="card" id="toko-hadiah-wrap"></div>
-<div class="card" id="kuponku-wrap"></div>
-<div class="card"><h2 style="font-size:18px">🏆 Level Bintang</h2><div id="bintang-level-list"></div></div></div><div id="koleksi-tab-wrap" style="display:none"><div class="card"><h2 style="font-size:18px">🃏 Koleksi Kartuku</h2><p class="sub" id="koleksi-ringkas" style="text-align:left"></p><div style="background:#fef9c3;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#713f12;margin:8px 0 12px">⭐ <b>Mau kartu ini?</b> Ikuti Tes <b>minimal 10 soal</b> dalam 1 kali Tes ya! Tes di bawah 10 soal tetap masuk Papan Nilai. <b>Semangat!</b> 💪</div><div id="koleksi-grid" class="kartu-grid"></div><p class="hint" style="margin-top:10px">Nilai 80+ = 🥉 Perunggu • 90+ = 🥈 Perak • 100 = 🥇 Emas. Kartu bisa naik tingkat kalau nilaimu naik! 👆 Ketuk kartumu untuk membaliknya — di belakang kartu ada tombol ⬇️ Unduh & 📤 Bagikan!</p></div></div>
+<div class="bk-tabbar"><button type="button" class="bk-tab aktif" id="tab-btn-bintang" onclick="tampilkanTabBintang()">⭐ Bintangku</button><button type="button" class="bk-tab" id="tab-btn-koleksi" onclick="tampilkanTabKoleksi()">🃏 Koleksi Kartu</button></div>
+<div id="bintang-tab-wrap">
+<div class="card bk-card"><h2>🗺️ Jalan Level Bintang</h2><div id="bintang-level-list" class="bk-jalan"></div></div>
+<div class="card bk-card"><h2>🎯 Cara Dapat Bintang</h2><div class="bk-chip-cara"><span>Nilai 100 = ⭐⭐⭐</span><span>Nilai 80–99 = ⭐⭐</span><span>Nilai 60–79 = ⭐</span></div><p class="bk-catatan">Tes minimal <b>10 soal</b> baru dapat bintang.<br>Tes Latihan tidak dapat bintang ya, itu buat berlatih 💪</p></div>
+<div class="card bk-card"><h2>Permataku</h2><div class="bk-permata-ikon">💎</div><div class="bk-permata-total"><span id="permata-besar">0</span> <span>permata</span></div><p id="permata-teks"></p><p class="bk-kecil" id="permata-pakai-teks"></p><div class="bk-bar bk-bar-terang"><div id="permata-progress-bar"></div></div><p id="permata-progress-teks"></p></div>
+<div class="card bk-card" id="toko-hadiah-wrap"></div>
+<div class="card bk-card" id="kuponku-wrap"></div>
+</div>
+<div id="koleksi-tab-wrap" style="display:none"><div class="card"><h2 style="font-size:18px">🃏 Koleksi Kartuku</h2><p class="sub" id="koleksi-ringkas" style="text-align:left"></p><div style="background:#fef9c3;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#713f12;margin:8px 0 12px">⭐ <b>Mau kartu ini?</b> Ikuti Tes <b>minimal 10 soal</b> dalam 1 kali Tes ya! Tes di bawah 10 soal tetap masuk Papan Nilai. <b>Semangat!</b> 💪</div><div id="koleksi-grid" class="kartu-grid"></div><p class="hint" style="margin-top:10px">Nilai 80+ = 🥉 Perunggu • 90+ = 🥈 Perak • 100 = 🥇 Emas. Kartu bisa naik tingkat kalau nilaimu naik! 👆 Ketuk kartumu untuk membaliknya — di belakang kartu ada tombol ⬇️ Unduh & 📤 Bagikan!</p></div></div>
 </div>
 <div id="page-profil" class="hidden">
 <div class="card"><h2>👤 Profilku</h2><div style="text-align:center;margin:6px 0 12px"><img id="foto-profil-img" class="hidden" alt="Foto profil" style="width:130px;height:130px;object-fit:cover;border-radius:50%;border:4px solid #bfdbfe;box-shadow:0 8px 20px rgba(37,99,235,.25)"><div id="foto-profil-kosong" style="width:130px;height:130px;margin:0 auto;border-radius:50%;border:4px dashed #bfdbfe;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:56px">📷</div><div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><label style="cursor:pointer;padding:4px 6px;font-size:13px;font-weight:700;color:#2563eb;background:none;border:none">📷 Pasang Foto<input type="file" id="input-foto-profil" accept="image/*" class="hidden" onchange="pasangFotoProfil(this)"></label><button type="button" id="btn-hapus-foto" class="hidden" style="padding:4px 6px;font-size:13px;font-weight:700;color:#dc2626;background:none;border:none;cursor:pointer;font-family:inherit" onclick="hapusFotoProfil()">🗑️ Hapus Foto</button></div><p class="hint">Foto tersimpan di perangkat ini saja.</p></div>
@@ -681,7 +807,7 @@ UMPAN BALIK: Kucing = Cat, Anjing = Dog, Burung = Bird, Ikan = Fish.</span>
 
 <div class="v15-spacer-bawah"></div></div>
 <div id="bottom-nav" class="bottom-nav hidden"><button type="button" class="btn btn-gray" onclick="geser(-1)" id="b-prev">Sebelumnya</button><button type="button" class="btn" onclick="geser(1)" id="b-next">Selanjutnya</button></div>
-<div id="nav-aplikasi" class="nav-aplikasi hidden"><button type="button" data-nav="beranda" onclick="navKe('beranda')">🏠<span>Beranda</span></button><button type="button" data-nav="tes" onclick="navKe('tes')">📝<span>Tes</span></button><button type="button" data-nav="latihan" onclick="navKe('latihan')">✏️<span>Latihan</span></button><button type="button" data-nav="games" onclick="bukaHalamanGames()">🎮<span>Games</span></button><button type="button" data-nav="materi" onclick="navKe('materi')">📚<span>Materi</span></button><button type="button" data-nav="bintang" onclick="navKe('bintang')">⭐<span>Bintangku</span></button><button type="button" data-nav="profil" onclick="navKe('profil')">👤<span>Profil</span></button></div> <div id="nav-guru" class="nav-aplikasi nav-guru hidden"><button type="button" data-nav-guru="beranda" onclick="navGuruKe('beranda')">🏠<span>Beranda</span></button><button type="button" data-nav-guru="materi" onclick="navGuruKe('materi')">📚<span>Materi</span></button><button type="button" data-nav-guru="soal" onclick="navGuruKe('soal')">✍️<span>Soal</span></button><button type="button" data-nav-guru="nilai" onclick="navGuruKe('nilai')">📊<span>Nilai</span><span class="badge-dot hidden" id="badge-nilai-guru"></span></button><button type="button" data-nav-guru="akses" onclick="navGuruKe('akses')">👥<span>Siswa</span></button></div>
+<div id="nav-aplikasi" class="nav-aplikasi hidden"><button type="button" data-nav="beranda" onclick="navKe('beranda')"><span class="nav-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/><path d="M9.5 20v-5.5h5V20"/></svg></span><span class="nav-label">Beranda</span></button><button type="button" data-nav="tes" onclick="navKe('tes')"><span class="nav-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.5" width="12" height="16.5" rx="2"/><rect x="9" y="2.5" width="6" height="4" rx="1.2"/><path d="M9.5 12h5M9.5 15.5h3.5"/></svg></span><span class="nav-label">Tes</span></button><button type="button" data-nav="latihan" onclick="navKe('latihan')"><span class="nav-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.12 2.12 0 0 1 3 3L8 19l-4 1z"/><path d="M14.5 6.5l3 3"/></svg></span><span class="nav-label">Latihan</span></button><button type="button" data-nav="games" onclick="bukaHalamanGames()"><span class="nav-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 7.5h9a5 5 0 0 1 5 5v1.2a3.4 3.4 0 0 1-6 2.1L14.3 14.5H9.7l-1.2 1.3a3.4 3.4 0 0 1-6-2.1V12.5a5 5 0 0 1 5-5z"/><path d="M7.5 10.8v3.4M5.8 12.5h3.4"/><circle cx="16" cy="11" r="0.7" fill="currentColor" stroke="none"/><circle cx="18.2" cy="13.4" r="0.7" fill="currentColor" stroke="none"/></svg></span><span class="nav-label">Games</span></button><button type="button" data-nav="materi" onclick="navKe('materi')"><span class="nav-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10 4.7 7.5 4.2 4 4.2v13.6c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4.2c-3.5 0-6 .5-8 2z"/><path d="M12 6.2v13.6"/></svg></span><span class="nav-label">Materi</span></button><button type="button" data-nav="bintang" onclick="navKe('bintang')"><span class="nav-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l2.65 5.55 6.1.8-4.45 4.25 1.1 6.05L12 16.95l-5.4 2.9 1.1-6.05L3.25 9.55l6.1-.8z"/></svg></span><span class="nav-label">Bintangku</span></button><button type="button" data-nav="profil" onclick="navKe('profil')"><span class="nav-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.8 20.5c1.2-3.5 3.9-5.3 7.2-5.3s6 1.8 7.2 5.3"/></svg></span><span class="nav-label">Profil</span></button></div> <div id="nav-guru" class="nav-aplikasi nav-guru hidden"><button type="button" data-nav-guru="beranda" onclick="navGuruKe('beranda')">🏠<span>Beranda</span></button><button type="button" data-nav-guru="materi" onclick="navGuruKe('materi')">📚<span>Materi</span></button><button type="button" data-nav-guru="soal" onclick="navGuruKe('soal')">✍️<span>Soal</span></button><button type="button" data-nav-guru="nilai" onclick="navGuruKe('nilai')">📊<span>Nilai</span><span class="badge-dot hidden" id="badge-nilai-guru"></span></button><button type="button" data-nav-guru="akses" onclick="navGuruKe('akses')">👥<span>Siswa</span></button></div>
 <script>
 // V.24 - Terapkan tema warna tersimpan
 try{
@@ -933,7 +1059,7 @@ function segarkanTampilanBintang(){
   try{
     var t=ambilBintang().total;
     var sb2=el("stat-bintang"); if(sb2) sb2.textContent=t;
-    var b1=el("bintang-besar"); if(b1) b1.textContent="⭐ "+t;
+    var b1=el("bintang-besar"); if(b1) b1.textContent=t;
     var b2=el("bintang-level"); if(b2) b2.textContent=levelBintang(t);
     var n4=el("profil-bintang"); if(n4) n4.textContent="⭐ Total Bintang: "+t+" • "+levelBintang(t);
     var kbL=el("kb-level"); if(kbL) kbL.textContent="Total ⭐ "+t+" • "+levelBintang(t);
@@ -1360,8 +1486,8 @@ function beriKartu(nilai){ if(modeTesAktif!=="tes") return {status:"tidak"}; var
 function tampilkanPopupKartu(hasil){ var pop=el("popup-kartu"); if(!pop) return; var judul=el("popup-kartu-judul"), isi=el("popup-kartu-isi"); if(!judul||!isi) return; if(hasil.status==="kurang_soal"){ judul.textContent="📋 Masuk Papan Nilai!"; isi.innerHTML="<p style='line-height:1.7'>Tes ini cuma <b>"+hasil.jumlahSoal+" soal</b>. Nilaimu tetap masuk <b>Papan Nilai</b> kok! ⭐<br><br>Mau <b>kartu & bintang</b>? Ikuti Tes <b>minimal 10 soal</b> dalam 1 kali Tes ya! <b>Semangat!</b> 💪</p>"; } else if(hasil.status==="tidak"){ judul.textContent="💪 Tetap Semangat!"; isi.innerHTML="<p style='line-height:1.7'>Tidak apa-apa, kamu sudah berusaha hebat! 💪 Coba baca materinya sekali lagi, lalu tes lagi ya — Kartu Perunggumu sudah menunggu!</p>"; } else if(hasil.status==="tetap"){ var infoT=infoTier(hasil.tier); judul.textContent="🃏 Koleksi Kartu"; isi.innerHTML="<div class='kartu "+hasil.tier+"'><div style='font-size:44px'>"+infoT.emoji+"</div><div style='font-weight:800'>"+infoT.nama+"</div><div style='font-size:12px'>"+escapeHtml((materiKuis||"").split(" • ")[0])+"</div></div><p style='line-height:1.7'>Kartu ini sudah kamu miliki! Nilai terbaikmu: <b>"+hasil.nilai+"</b>. Terus berlatih biar naik tingkat! 💪</p>"; } else { var info=infoTier(hasil.tier); judul.textContent=(hasil.status==="naik"?"✨ Kartumu NAIK TINGKAT!":"🎉 Kartu Baru!"); var naikHtml=(hasil.status==="naik")?"<p style='line-height:1.7'>WOW! Kartumu naik dari "+infoTier(hasil.tierLama).nama+" menjadi "+info.nama+"! Hebat! 🎉</p>":""; isi.innerHTML="<div class='kartu "+hasil.tier+"'><div style='font-size:44px'>"+info.emoji+"</div><div style='font-weight:800'>"+info.nama+"</div><div style='font-size:12px'>"+escapeHtml((materiKuis||"").split(" • ")[0])+"</div></div>"+naikHtml+"<p style='line-height:1.7'>"+info.pesan+"</p>"; } pop.style.display="flex"; }
 function tutupPopupKartu(){ var pop=el("popup-kartu"); if(pop) pop.style.display="none"; }
 function tampilkanKoleksiKartu(){ var grid=el("koleksi-grid"); if(!grid) return; var arr=muatKartu(); var byJudul={}; arr.forEach(function(k){ byJudul[k.judul]=k; }); var dimiliki=0, emas=0; while(grid.firstChild) grid.removeChild(grid.firstChild); if(materiCache.length===0){ var p=document.createElement("p"); p.className="sub"; p.textContent="Belum ada materi. Minta guru buat materi dulu ya!"; grid.appendChild(p); } materiCache.forEach(function(m){ var k=byJudul[m.judul]; if(k){ dimiliki++; if(k.tier==="emas") emas++; var info=infoTier(k.tier); var kurangHtml=(k.tier!=="emas")?"<div style='font-size:11px;margin-top:4px'>Kurang "+((k.tier==="perunggu"?90:100)-k.nilai)+" poin lagi menuju "+(k.tier==="perunggu"?"🥈 Perak":"🥇 Emas")+"!</div>":"<div style='font-size:11px;margin-top:4px'>✨ Koleksi sempurna!</div>"; var w=document.createElement("div"); w.className="kartu-flip"; w._kartuData={judul:m.judul, tier:k.tier, nilai:k.nilai}; w.onclick=function(){ balikKartu(this); }; var avFlip="🦄"; try{ avFlip=avatarSiswa()||"🦄"; }catch(e){} w.innerHTML="<div class='kartu-inner'><div class='kartu-face kartu-depan'><div class='kartu-desain "+k.tier+"'><div class='kd-plak'>🎓 MATERI</div><div class='kd-avatar-wrap'><div class='kd-avatar'>"+avFlip+"</div></div><div class='kd-nama' style='font-size:13px'>"+escapeHtml(m.judul)+"</div><div class='kd-pembatas'>─ ◆ ─</div><div class='kd-label'>NILAI TERBAIKKU</div><div class='kd-nilai' style='font-size:30px'>"+k.nilai+"</div><div><span class='kd-tier'>❧ "+info.emoji+" "+info.nama.toUpperCase()+" ❧</span></div>"+kurangHtml+"<div style='font-size:10px;opacity:.75;margin-top:6px'>👆 Ketuk untuk membalik!</div></div></div><div class='kartu-face kartu-belakang'><div class='kartu-desain "+k.tier+"'><div class='kd-plak'>WITA'S LEARNING BY WITA GEMINI</div><div class='kd-avatar-wrap'><div class='kd-avatar'>"+avFlip+"</div></div><div class='kd-nama'>"+escapeHtml(siswaNama||"Siswa")+" • Kelas "+escapeHtml(siswaKelas||"")+"</div><div class='kd-materi'>"+escapeHtml(m.judul)+"</div><div class='kd-pembatas'>─ ◆ ─</div><div class='kd-label'>NILAIKU</div><div class='kd-nilai'>"+k.nilai+"</div><div><span class='kd-tier'>❧ "+info.emoji+" "+info.nama.toUpperCase()+" ❧</span></div><div><span class='pita'>✦ Belajar sambil bermain ✦</span></div><div class='tombol-kartu'><button type='button' style='background:#2563eb;color:#fff' onclick='unduhKartuKoleksi(this,event)'>⬇️ Unduh</button><button type='button' style='background:#16a34a;color:#fff' onclick='bagikanKartuKoleksi(this,event)'>📤 Bagikan</button></div></div></div></div>"; grid.appendChild(w); } else { var d=document.createElement("div"); d.className="kartu-flip"; d.innerHTML="<div class='kartu-inner'><div class='kartu-face kartu-depan'><div class='kartu-desain kartu-terkunci'><div style='font-size:30px'>🔒</div><div class='kd-nama' style='font-size:13px'>"+escapeHtml(m.judul)+"</div><div class='kd-materi'>Nilai 80+ untuk membuka kartu ini!</div></div></div></div>"; grid.appendChild(d); } }); var ring=el("koleksi-ringkas"); if(ring) ring.textContent="Kamu punya "+dimiliki+" dari "+materiCache.length+" kartu • "+emas+" Kartu Emas 🥇"; var rb=el("kartu-beranda-teks"); if(rb) rb.textContent="🃏 Koleksi Kartuku: "+dimiliki+" dari "+materiCache.length+" kartu • "+emas+" Emas 🥇"; }
-function tampilkanTabBintang(){ var a=el("bintang-tab-wrap"), b=el("koleksi-tab-wrap"); if(a) a.style.display=""; if(b) b.style.display="none"; var bb=el("tab-btn-bintang"), kb=el("tab-btn-koleksi"); if(bb) bb.classList.add("btn-green"); if(kb) kb.classList.remove("btn-green"); try{ segarkanTampilanBintang(); }catch(e){} }
-function tampilkanTabKoleksi(){ var a=el("bintang-tab-wrap"), b=el("koleksi-tab-wrap"); if(a) a.style.display="none"; if(b) b.style.display=""; var bb=el("tab-btn-bintang"), kb=el("tab-btn-koleksi"); if(bb) bb.classList.remove("btn-green"); if(kb) kb.classList.add("btn-green"); tampilkanKoleksiKartu(); }
+function tampilkanTabBintang(){ var a=el("bintang-tab-wrap"), b=el("koleksi-tab-wrap"); if(a) a.style.display=""; if(b) b.style.display="none"; var bb=el("tab-btn-bintang"), kb=el("tab-btn-koleksi"); if(bb) bb.classList.add("aktif"); if(kb) kb.classList.remove("aktif"); try{ segarkanTampilanBintang(); }catch(e){} }
+function tampilkanTabKoleksi(){ var a=el("bintang-tab-wrap"), b=el("koleksi-tab-wrap"); if(a) a.style.display="none"; if(b) b.style.display=""; var bb=el("tab-btn-bintang"), kb=el("tab-btn-koleksi"); if(bb) bb.classList.remove("aktif"); if(kb) kb.classList.add("aktif"); tampilkanKoleksiKartu(); }
 function bukaKoleksiKartu(){ navKe("bintang"); tampilkanTabKoleksi(); }
 
 
@@ -1847,14 +1973,42 @@ function navKe(tab){
   tampilNavAplikasi(); setNavAktif(tab); try{tampilkanFotoProfil();}catch(e){} window.scrollTo(0,0);
 }
 function isiHalamanBintang(){
-  var total=ambilBintang().total;
-  var b1=el("bintang-besar"); if(b1) b1.textContent="⭐ "+total;
+  /* V4.28 - Isi hero + jalan level + permata ala prototipe, data tetap dari ambilBintang() */
+  var d=ambilBintang(); var total=d.total||0; var permata=hitungPermata();
+  var b1=el("bintang-besar"); if(b1) b1.textContent=total;
   var b2=el("bintang-level"); if(b2) b2.textContent=levelBintang(total);
-  var ambang=[5,15,30]; var next=null; for(var i=0;i<ambang.length;i++){ if(total<ambang[i]){ next=ambang[i]; break; } }
-  var pt=el("bintang-progress-teks"); var pb=el("bintang-progress-bar");
-  if(next){ if(pt) pt.textContent="Kurang "+(next-total)+" bintang lagi ke level berikutnya!"; if(pb) pb.style.width=Math.round((total/next)*100)+"%"; }
-  else { if(pt) pt.textContent="Level tertinggi! Kamu Bintang Get Up! 🎉"; if(pb) pb.style.width="100%"; }
-  var lst=el("bintang-level-list"); if(lst){ while(lst.firstChild) lst.removeChild(lst.firstChild); ["🌱 Bintang Baru — 0 bintang","✨ Bintang Bersinar — 5 bintang","🌟 Bintang Hebat — 15 bintang","⭐ Bintang Get Up! — 30 bintang"].forEach(function(t){ var p=document.createElement("p"); p.className="sub"; p.style.fontWeight="700"; p.textContent=t; lst.appendChild(p); }); var pm=el("permata-besar"); if(pm) pm.textContent="💎 "+hitungPermata(); var pt2=el("permata-teks"); if(pt2) pt2.textContent="Tiap 10 ⭐ = 1 💎 • Sudah ditukar: "+(ambilBintang().permata_pakai||0)+" 💎"; }
+  var api=el("bintang-api"); if(api) api.textContent=emojiApi(d.streak||0)+" "+(d.streak?d.streak+" hari berturut-turut":"Api belum nyala, main hari ini yuk!");
+  var pc=el("bintang-permata-chip"); if(pc) pc.textContent="💎 "+permata+" permata";
+  var level=[{emoji:"🌱",nama:"Bintang Baru",min:0},{emoji:"✨",nama:"Bintang Bersinar",min:5},{emoji:"🌟",nama:"Bintang Hebat",min:15},{emoji:"⭐",nama:"Bintang Get Up!",min:30}];
+  var kini=0; for(var i=0;i<level.length;i++){ if(total>=level[i].min) kini=i; }
+  var judul=el("bintang-progress-judul"), teks=el("bintang-progress-teks"), bar=el("bintang-progress-bar"), angka=el("bintang-progress-angka");
+  var sisaPermata=10-(total%10);
+  if(kini<level.length-1){
+    var berikut=level[kini+1];
+    if(judul) judul.textContent="Menuju "+berikut.emoji+" "+berikut.nama;
+    if(teks) teks.innerHTML="Kurang <b>"+(berikut.min-total)+" ⭐</b> lagi ke level berikutnya!";
+    if(bar) bar.style.width=Math.round(((total-level[kini].min)/(berikut.min-level[kini].min))*100)+"%";
+    if(angka) angka.textContent=total+"/"+berikut.min+" ⭐";
+  } else {
+    if(judul) judul.textContent="Level tertinggi! 🎉";
+    if(teks) teks.innerHTML="Kurang <b>"+sisaPermata+" ⭐</b> lagi menuju permata berikutnya 💎";
+    if(bar) bar.style.width=((total%10)*10)+"%";
+    if(angka) angka.textContent=(total%10)+"/10 ⭐";
+  }
+  var lst=el("bintang-level-list");
+  if(lst){
+    var html="";
+    level.forEach(function(lv,idx){
+      var kelas=idx<kini?" selesai":(idx===kini?" sekarang":"");
+      html+='<div class="bk-langkah'+kelas+'">'+(idx===kini?'<div class="bk-disini">Kamu di sini!</div>':"")+'<div class="bk-langkah-ikon">'+lv.emoji+(idx<kini?'<span class="bk-centang">✓</span>':"")+'</div><div class="bk-langkah-nama">'+lv.nama+'</div><div class="bk-langkah-min">'+lv.min+' ⭐</div></div>';
+    });
+    lst.innerHTML=html;
+  }
+  var pm=el("permata-besar"); if(pm) pm.textContent=permata;
+  var pt2=el("permata-teks"); if(pt2) pt2.innerHTML="Tiap 10 ⭐ = 1 💎";
+  var pp=el("permata-pakai-teks"); if(pp) pp.textContent=(d.permata_pakai>0)?"Sudah ditukar: "+d.permata_pakai+" 💎":"";
+  var pbar=el("permata-progress-bar"); if(pbar) pbar.style.width=((total%10)*10)+"%";
+  var pteks=el("permata-progress-teks"); if(pteks) pteks.innerHTML=(total%10)+"/10 ⭐ — kurang <b>"+sisaPermata+" ⭐</b> lagi dapat 1 💎";
   tampilkanTokoHadiah(); tampilkanKuponku();
 }
 
@@ -1955,7 +2109,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V4.27";
+var VERSI_APLIKASI="V4.28";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
@@ -2374,23 +2528,24 @@ function ketikJumlah(jenis, nilai){
   tampilkanTokoHadiah();
 }
 function tampilkanTokoHadiah(){
+  /* V4.28 - Toko Hadiah bentuk kartu kupon ala prototipe (dulu tabel) */
   var wrap=el("toko-hadiah-wrap"); if(!wrap) return;
   var g=hitungPermata();
-  var html='<h2 style="font-size:18px;text-align:center">🎁 Toko Hadiah</h2><p class="sub" style="text-align:center">Permatamu: <b>'+g+' 💎</b> • Semua kupon harga '+HARGA_KUPON+' 💎</p>';
-  /* V.56a - PERBAIKAN TOMBOL: tabel pakai lebar kolom TETAP + tombol ukuran TETAP.
-     Penyebab bug: class .btn default-nya width:100%, jadi di dalam sel tabel yang sempit
-     tiap tombol melar & saling tiban. Di sini semua tombol dikasih ukuran tetap. */
-  html+='<table style="width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed"><colgroup><col style="width:36%"><col style="width:40%"><col style="width:24%"></colgroup><tr style="color:#64748b;font-size:12px"><th style="text-align:left;padding:6px 4px">Jenis Kupon</th><th style="padding:6px 4px">Jumlah Tukar</th><th style="padding:6px 4px">Proses</th></tr>';
+  var deskripsi={eskrim:"Satu es krim kesukaanmu!", pulsa:"Pulsa sepuluh ribu rupiah.", uang:"Uang saku sepuluh ribu."};
+  var html='<h2>🎁 Toko Hadiah</h2><p class="bk-sub">Sebelum tukar, tanya Ibu dulu ya! 💙</p>';
   DAFTAR_HADIAH.forEach(function(h){
     var j=jumlahTukar[h.jenis]||1;
     var biaya=j*HARGA_KUPON;
     var mentok=(j+1)*HARGA_KUPON>g;
     var kurang=biaya>g;
-    html+='<tr style="border-top:1px solid #e2e8f0"><td style="padding:8px 4px"><b>'+h.emoji+' '+h.nama+'</b></td>';
-    html+='<td style="padding:8px 4px;text-align:center"><div style="display:flex;align-items:center;justify-content:center;gap:4px"><button type="button" class="btn btn-small" onclick="ubahJumlah(\''+h.jenis+'\',-1)" style="width:30px;height:30px;min-width:30px;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:14px">➖</button><input type="number" min="1" value="'+j+'" onchange="ketikJumlah(\''+h.jenis+'\',this.value)" style="width:38px;flex:none;text-align:center;padding:6px 2px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;font-weight:800"><button type="button" class="btn btn-small" onclick="ubahJumlah(\''+h.jenis+'\',1)" style="width:30px;height:30px;min-width:30px;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:14px;'+(mentok?'opacity:.45':'')+'">➕</button></div><div style="font-size:11px;color:#64748b;margin-top:4px">= '+biaya+' 💎</div></td>';
-    html+='<td style="padding:8px 4px;text-align:center"><button type="button" class="btn btn-green btn-small" onclick="tukarKupon(\''+h.jenis+'\')" style="width:auto;min-width:58px;padding:10px 10px;white-space:nowrap;'+(kurang?'opacity:.45':'')+'">Tukar</button></td></tr>';
+    html+='<div class="bk-hadiah bk-hadiah-'+h.jenis+'">';
+    html+='<div class="bk-hadiah-atas"><div class="bk-hadiah-ikon">'+h.emoji+'</div><div><div class="bk-hadiah-nama">'+h.nama+'</div><div class="bk-hadiah-desc">'+(deskripsi[h.jenis]||h.nilai)+'</div><div class="bk-hadiah-harga">Harga '+HARGA_KUPON+' 💎</div></div></div>';
+    html+='<div class="bk-hadiah-bawah"><div class="bk-stepper"><button type="button" class="'+(j<=1?"redup":"")+'" onclick="ubahJumlah(\''+h.jenis+'\',-1)" aria-label="Kurangi jumlah">−</button><input type="number" min="1" value="'+j+'" onchange="ketikJumlah(\''+h.jenis+'\',this.value)" aria-label="Jumlah tukar"><button type="button" class="'+(mentok?"redup":"")+'" onclick="ubahJumlah(\''+h.jenis+'\',1)" aria-label="Tambah jumlah">+</button></div>';
+    html+='<div class="bk-hadiah-total">Total: <b>'+biaya+' 💎</b></div>';
+    html+='<button type="button" class="bk-tukar'+(kurang?" redup":"")+'" onclick="tukarKupon(\''+h.jenis+'\')">Tukar</button></div>';
+    if(kurang) html+='<div class="bk-kurang">Kurang '+(biaya-g)+' 💎 lagi</div>';
+    html+='</div>';
   });
-  html+='</table><p class="hint" style="margin-top:8px">Tanya Ibu dulu ya sebelum pencet Tukar! Kalau Ibu bilang iya, baru tukar bareng-bareng! 🍦</p>';
   wrap.innerHTML=html;
 }
 function tukarKupon(jenis){
@@ -2412,27 +2567,28 @@ function tukarKupon(jenis){
   }catch(e){}
 }
 function tampilkanKuponku(){
+  /* V4.28 - Kuponku bentuk tiket ala prototipe */
   var wrap=el("kuponku-wrap"); if(!wrap) return;
   var d=ambilBintang();
   var aktif=(d.kupon||[]).filter(function(k){ return k.status==="aktif"; });
   var riw=(d.kupon||[]).filter(function(k){ return k.status==="terklaim"; }).sort(function(a,b){ return (b.waktu||0)-(a.waktu||0); });
-  var html='<h2 style="font-size:18px;text-align:center">🎟️ Kuponku</h2>';
-  html+='<p class="sub" style="text-align:center">Kupon Aktif: <b>'+aktif.length+'</b> • Sudah Terklaim: <b>'+riw.length+'</b></p>';
+  var html='<h2>🎟️ Kuponku</h2>';
   if(aktif.length===0){
-    html+='<p class="sub" style="text-align:center">Belum ada kupon. Tuker permatamu di Toko Hadiah ya! 🎁</p>';
+    html+='<div class="bk-kupon-kosong-ikon">🎟️ 💤</div><div class="bk-kupon-kosong-judul">Belum ada kupon</div><p class="bk-sub" style="margin-top:4px">Tukar permata di Toko Hadiah yuk!</p>';
   } else {
+    html+='<p class="bk-sub">Kupon Aktif: <b>'+aktif.length+'</b> • Sudah Terklaim: <b>'+riw.length+'</b></p>';
     DAFTAR_HADIAH.forEach(function(h){
       var n=aktif.filter(function(k){ return k.jenis===h.jenis; }).length; if(n<=0) return;
-      /* V.56a - PERBAIKAN TOMBOL: Klaim & Batalkan flex:1 = 2 tombol sejajar, sama lebar, nggak melar */
-      html+='<div style="border:1px solid #e2e8f0;border-radius:12px;padding:11px;margin:8px 0;background:#f8fafc"><div><b>'+h.emoji+' '+h.nama+'</b> <span style="background:#2563eb;color:#fff;border-radius:99px;padding:1px 8px;font-size:12px;font-weight:900">× '+n+'</span> <span style="font-size:12px;color:#b45309;font-weight:700">⏳ AKTIF</span></div><div class="row" style="margin-top:8px"><button type="button" class="btn btn-green btn-small" onclick="klaimKupon(\''+h.jenis+'\')" style="flex:1;padding:10px 6px;white-space:nowrap">✅ Klaim 1</button><button type="button" class="btn btn-small" onclick="batalkanKupon(\''+h.jenis+'\')" style="flex:1;padding:10px 6px;white-space:nowrap">↩ Batalkan 1</button></div></div>';
+      html+='<div class="bk-tiket bk-tiket-'+h.jenis+'"><div class="bk-tiket-atas"><div class="bk-tiket-ikon">'+h.emoji+'</div><div><div class="bk-tiket-nama">'+h.nama+'<span class="bk-tiket-jumlah">× '+n+'</span></div><div class="bk-tiket-aktif">⏳ AKTIF</div></div></div>';
+      html+='<div class="bk-tiket-tombol"><button type="button" class="bk-klaim" onclick="klaimKupon(\''+h.jenis+'\')">✅ Klaim 1</button><button type="button" class="bk-batal" onclick="batalkanKupon(\''+h.jenis+'\')">↩ Batalkan 1</button></div></div>';
     });
   }
   if(riw.length>0){
-    html+='<h3 style="font-size:14px;margin:14px 0 6px;text-align:center">✅ Riwayat Terklaim</h3>';
+    html+='<h3 class="bk-riwayat-judul">✅ Riwayat Terklaim</h3>';
     riw.slice(0,5).forEach(function(r){
       var h=cariHadiah(r.jenis);
       var tgl=""; try{ tgl=new Date(r.waktu||r.dibuat).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}); }catch(e){}
-      html+='<p class="sub" style="text-align:left;margin:3px 0">✅ '+(h?h.emoji+" "+h.nama:"Kupon")+' — '+tgl+'</p>';
+      html+='<p class="bk-riwayat">✅ '+(h?h.emoji+" "+h.nama:"Kupon")+' — '+tgl+'</p>';
     });
   }
   wrap.innerHTML=html;
