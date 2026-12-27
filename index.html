@@ -534,7 +534,7 @@ body{background:linear-gradient(180deg,#d9efff 0,#eaf5ff 340px,#f4faff 100%)}
 </style>
 
 <style>
-/* V4.32 - Tampilan awal ala prototipe: hero langit di kartu login + Papan Nilai bentuk daftar.
+/* V4.33 - Tampilan awal ala prototipe: hero langit di kartu login + Papan Nilai bentuk daftar.
    Ukuran menyesuaikan layar: HP tetap, tab portrait membesar, tab landscape lebih lebar lagi.
    Lebar khusus hanya saat halaman login tampil, halaman lain tidak berubah. */
 #page-login,#page-depan-nilai{font-family:'Fredoka','Baloo 2','Segoe UI',sans-serif}
@@ -635,7 +635,7 @@ body:has(#page-login:not(.hidden)) .topbar{background:linear-gradient(100deg,#43
 </head><body>
 <div class="topbar">
 <div class="tb-logo" aria-hidden="true"><span class="tb-buku">📖</span><span class="tb-bintang">⭐</span></div>
-<div class="tb-teks"><h1>Wita's Learning <span class="tb-online">ONLINE</span> <span id="label-versi" class="tb-versi">V4.32</span></h1><p id="top-sub">📷 Instagram: @krisnagita97</p><span id="jejak-perubahan-guru" style="display:none"></span></div>
+<div class="tb-teks"><h1>Wita's Learning <span class="tb-online">ONLINE</span> <span id="label-versi" class="tb-versi">V4.33</span></h1><p id="top-sub">📷 Instagram: @krisnagita97</p><span id="jejak-perubahan-guru" style="display:none"></span></div>
 <img id="foto-profil-topbar" class="hidden" alt="Foto profil" title="Profilku" onclick="try{if(el('page-login')&&!el('page-login').classList.contains('hidden'))return;navKe('profil')}catch(e){}">
 <button id="btn-segarkan" style="display:none" type="button" class="tb-btn" onclick="segarkanAplikasi()" title="Muat ulang: ambil versi + data terbaru">🔄 Segarkan</button>
 <button id="btn-kirim-materi" style="display:none" type="button" class="tb-btn" onclick="kirimMateriKeCloud()" title="Sesekali aja: kirim materi + soal dari perangkat ke Supabase">☁️ Kirim Materi ke Cloud</button>
@@ -1537,7 +1537,7 @@ function mulaiListener(){
 }
 function mapelDariNilai(r){ if(r.mapel) return r.mapel; var m=materiCache.find(function(x){return x.judul===r.materi && String(x.kelas||"").toUpperCase()===String(r.kelas||"").toUpperCase();}) || materiCache.find(function(x){return x.judul===r.materi;}); return m?(m.mapel||"-"):"-"; }
 function tampilkanNilaiDepan(){
-  /* V4.32 - Papan Nilai depan bentuk daftar ala prototipe (dulu tabel).
+  /* V4.33 - Papan Nilai depan bentuk daftar ala prototipe (dulu tabel).
      Data, saringan tes, dan urutan nilai tertinggi tetap sama persis. */
   var wadah=el("tbody-nilai-depan"); if(!wadah) return;
   var arr=(nilaiCache||[]).filter(function(r){ return modeNilai(r)==="tes"; }).slice().sort(function(a,b){ return b.nilai - a.nilai; });
@@ -1870,7 +1870,7 @@ function loginSiswa(){
   siswaNama=n; siswaKelas=k; kodeSiswaAktif=kode.toUpperCase(); simpanLoginTetap("siswa"); el("login-error").style.display="none";
   el("siswa-halo").textContent="Halo, "+n+"!"; el("siswa-info").textContent="Kelas "+k;
   isiDropdownMateriSiswa(); tampilkanNilaiSiswa(); tampilkanAvatarPicker(); try{ tarikNilaiUlang(); }catch(e){}
-  sembunyikanSemua(); show("page-siswa"); tampilSiswaTab("beranda"); tampilNavAplikasi(); setNavAktif("beranda"); show("btn-logout"); el("top-sub").textContent="Login sebagai Siswa • "+n+" • Kelas "+k;
+  sembunyikanSemua(); show("page-siswa"); tampilSiswaTab("beranda"); tampilNavAplikasi(); setNavAktif("beranda"); tampilkanMaskotSiswa(); /* V4.33 - maskot langsung tampil habis login */ show("btn-logout"); el("top-sub").textContent="Login sebagai Siswa • "+n+" • Kelas "+k;
   sinkronKartuDariSupabase(); /* V.54 - kartu ngikutin akun */
   sinkronBintangDariSupabase(); /* V.54b - bintang ngikutin akun */
   // BARU: cek tes belum selesai HANYA setelah login berhasil ini. Kalau ada, popup muncul di sini, bukan di halaman awal.
@@ -1891,9 +1891,9 @@ function loginGuru(){
 function simpanLoginTetap(peran){ try{ var d={peran:peran, nama:(peran==="guru"?guruNama:siswaNama), kelas:siswaKelas, kode:kodeSiswaAktif||""}; localStorage.setItem("sistemajar_login", JSON.stringify(d)); }catch(err){} }
 function hapusLoginTetap(){ try{ localStorage.removeItem("sistemajar_login"); }catch(err){} }
 function pulihkanLogin(){ try{ var mentah=null; try{ mentah=localStorage.getItem("sistemajar_login"); }catch(err){} if(!mentah) return false; var d=JSON.parse(mentah); if(!d || !d.peran || !d.nama) return false; if(d.peran==="guru"){ guruNama=d.nama; el("guru-halo").textContent="Halo, "+d.nama+"! 👩‍🏫"; el("top-sub").textContent="Login sebagai Guru • "+d.nama; show("btn-logout"); keDashboardGuru(); } else { siswaNama=d.nama; siswaKelas=d.kelas||""; kodeSiswaAktif=d.kode||""; if(el("login-nama")) el("login-nama").value=d.nama; if(el("login-kelas")) el("login-kelas").value=d.kelas||""; if(el("login-kode-siswa")) el("login-kode-siswa").value=d.kode||""; el("siswa-halo").textContent="Halo, "+d.nama+"!"; el("siswa-info").textContent="Kelas "+(d.kelas||""); el("top-sub").textContent="Login sebagai Siswa • "+d.nama+" • Kelas "+(d.kelas||""); show("btn-logout"); isiDropdownMateriSiswa(); tampilkanAvatarPicker(); keDashboardSiswa(); sinkronKartuDariSupabase(); /* V.54 */ sinkronBintangDariSupabase(); /* V.54b */ } return true; }catch(err){ return false; } }
-function logout(){ hapusLoginTetap(); var kw0=el("kelinci-wrap"); if(kw0) kw0.style.display="none"; var kb0=el("kelinci-bubble"); if(kb0) kb0.style.display="none"; var fp=el("foto-profil-topbar"); if(fp){fp.classList.add("hidden"); fp.removeAttribute("src");} keluarModeTes(); sembunyikanSemua(); show("page-login"); show("page-depan-nilai"); hide("btn-logout"); el("top-sub").textContent="📷 Instagram: @krisnagita97"; window.scrollTo(0,0); }
-function keDashboardSiswa(){ try{ sinkronKartuDariSupabase(); sinkronBintangDariSupabase(); }catch(e){} keluarModeTes(); sembunyikanSemua(); show("page-siswa"); tampilkanNilaiSiswa(); tampilSiswaTab("beranda"); tampilNavAplikasi(); setNavAktif("beranda"); var kw=el("kelinci-wrap"); if(kw) kw.style.display="flex"; segarkanKarakterPojok(); window.scrollTo(0,0); }
-function keDashboardGuru(){ sembunyikanSemua(); show("page-guru"); tampilkanMateriGuru(); tampilkanNilaiGuru(); tampilGuruTab('beranda'); tampilNavGuru(); setNavGuruAktif('beranda'); var kw2=el("kelinci-wrap"); if(kw2) kw2.style.display="none"; window.scrollTo(0,0); }
+function logout(){ try{tutupPanelMaskot();}catch(e){} hapusLoginTetap(); var kw0=el("kelinci-wrap"); if(kw0) kw0.style.display="none"; var kb0=el("kelinci-bubble"); if(kb0) kb0.style.display="none"; var fp=el("foto-profil-topbar"); if(fp){fp.classList.add("hidden"); fp.removeAttribute("src");} keluarModeTes(); sembunyikanSemua(); show("page-login"); show("page-depan-nilai"); hide("btn-logout"); el("top-sub").textContent="📷 Instagram: @krisnagita97"; window.scrollTo(0,0); }
+function keDashboardSiswa(){ try{ sinkronKartuDariSupabase(); sinkronBintangDariSupabase(); }catch(e){} keluarModeTes(); sembunyikanSemua(); show("page-siswa"); tampilkanNilaiSiswa(); tampilSiswaTab("beranda"); tampilNavAplikasi(); setNavAktif("beranda"); tampilkanMaskotSiswa(); window.scrollTo(0,0); }
+function keDashboardGuru(){ sembunyikanSemua(); show("page-guru"); tampilkanMateriGuru(); tampilkanNilaiGuru(); tampilGuruTab('beranda'); tampilNavGuru(); setNavGuruAktif('beranda'); try{tutupPanelMaskot();}catch(e){} var kw2=el("kelinci-wrap"); if(kw2) kw2.style.display="none"; window.scrollTo(0,0); }
 /* V.1 - Bottom Navigation Guru (5 tombol) + Beranda ringkasan + Badge titik merah di Nilai */
 var guruTabAktif="beranda";
 function tampilNavGuru(){ show("nav-guru"); document.body.classList.add("punya-nav"); }
@@ -2258,7 +2258,7 @@ function navKe(tab){
   else if(tab==="materi"){ show("page-siswa"); tampilSiswaTab("materi"); }
   else if(tab==="bintang"){ show("page-bintang"); isiHalamanBintang(); tampilkanKoleksiKartu(); tampilkanTabBintang(); }
   else if(tab==="profil"){ show("page-profil"); isiHalamanProfil(); try{ tarikNilaiUlang(); }catch(e){} }
-  tampilNavAplikasi(); setNavAktif(tab); try{tampilkanFotoProfil();}catch(e){} window.scrollTo(0,0);
+  tampilNavAplikasi(); setNavAktif(tab); try{tampilkanFotoProfil();}catch(e){} try{tutupPanelMaskot(); tampilkanMaskotSiswa();}catch(e){} window.scrollTo(0,0);
 }
 function isiHalamanBintang(){
   /* V4.28 - Isi hero + jalan level + permata ala prototipe, data tetap dari ambilBintang() */
@@ -2397,7 +2397,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V4.32";
+var VERSI_APLIKASI="V4.33";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
@@ -2695,7 +2695,143 @@ var pesanKelinciAcak=["Semangat, Chaca! Kelinci selalu di sini nemenin! \uD83D\u
 /* V.56e - Maskotnya bernama WITA! Apa pun bentuk hewannya (singa, kelinci, panda...), yang ngomong tetap Wita 💖 */
 function namaKarakter(){ return "Wita"; }
 function namaSiswaPesan(){ return (typeof siswaNama!=="undefined" && siswaNama)?siswaNama:"Kamu"; }
-function klikKarakterPojok(){ if(window.__karakterDidrag){ window.__karakterDidrag=false; return; } kelinciAcak(); }
+/* ================= V4.33 - MASKOT JADI ASISTEN =================
+   Klik maskot (di luar tes) = panel 3 baris dari DATA ASLI siswa:
+   1) target latihan hari ini, 2) nilai tes terendah buat diulang,
+   3) permata menuju kupon. Tiap baris bisa diklik langsung ke tempatnya.
+   Lagi tes/latihan (page-kuis) klik maskot tetap gelembung semangat aja. */
+function halamanSiswaAktif(){
+  try{
+    if(typeof siswaNama==="undefined"||!siswaNama) return false;
+    var ids=["page-siswa","page-kuis","page-hasil","page-bintang","page-profil"];
+    for(var i=0;i<ids.length;i++){ var p=el(ids[i]); if(p&&!p.classList.contains("hidden")) return true; }
+  }catch(e){}
+  return false;
+}
+function tampilkanMaskotSiswa(){
+  /* V4.33 - satu pintu tampilnya maskot: dipanggil habis login manual,
+     login otomatis, balik Beranda, dan tiap pindah tab siswa.
+     Dulu login manual lupa manggil ini, makanya maskot suka ngilang. */
+  try{
+    if(typeof siswaNama==="undefined"||!siswaNama) return;
+    var w=el("kelinci-wrap"); if(w) w.style.display="flex";
+    segarkanKarakterPojok();
+  }catch(e){}
+}
+function tutupPanelMaskot(){ var p=el("panel-maskot"); if(p) p.classList.remove("buka"); }
+function barisPanelMaskot(ikon,judul,sub,aman,aksi){
+  var b=document.createElement(aman?"div":"button");
+  if(!aman) b.type="button";
+  b.className="pm-baris"+(aman?" aman":"");
+  var i=document.createElement("span"); i.className="pm-ikon"; i.textContent=ikon; b.appendChild(i);
+  var t=document.createElement("span");
+  var j=document.createElement("div"); j.className="pm-judul"; j.textContent=judul; t.appendChild(j);
+  if(sub){ var s2=document.createElement("div"); s2.className="pm-sub"; s2.textContent=sub; t.appendChild(s2); }
+  b.appendChild(t);
+  if(!aman){ var a=document.createElement("span"); a.className="pm-panah"; a.textContent="›"; b.appendChild(a);
+    b.addEventListener("click",function(){ tutupPanelMaskot(); try{ aksi(); }catch(e){} }); }
+  return b;
+}
+function bukaLatihanMateriPanel(judulMateri,subbabJudul,mapelNilai,kelasNilai){
+  try{ navKe("latihan"); }catch(e){}
+  try{
+    var kandidat=(typeof materiCache!=="undefined"?materiCache:[]).filter(function(x){ return x.judul===judulMateri; });
+    var m=kandidat.find(function(x){ return (!kelasNilai||String(x.kelas||"").toUpperCase()===String(kelasNilai).toUpperCase())&&(!mapelNilai||String(x.mapel||"").toLowerCase()===String(mapelNilai).toLowerCase()); })||kandidat[0];
+    if(!m) return;
+    if(typeof isiKelasTestSiswa==="function") isiKelasTestSiswa(); /* V4.33 - bangun ulang opsi kelas dari materiCache terbaru, biar preselect nggak nyangkut di opsi lama */
+    var sk=el("siswa-test-kelas");
+    if(sk&&m.kelas){ sk.value=String(m.kelas).toUpperCase(); isiMapelTestSiswa(); }
+    var sm=el("siswa-test-mapel");
+    if(sm&&m.mapel){ sm.value=m.mapel; isiMateriTestDropdown(); }
+    var st=el("siswa-materi-test");
+    if(st){ st.value=m.id; isiSubbabTestSiswa(); }
+    var ss=el("siswa-subbab-test");
+    if(ss&&subbabJudul){ for(var i=0;i<ss.options.length;i++){ if(ss.options[i].textContent===subbabJudul){ ss.value=ss.options[i].value; break; } } }
+    tampilkanInfoMateriTest();
+  }catch(e){}
+}
+function bukaPanelMaskot(){
+  if(!halamanSiswaAktif()){ tutupPanelMaskot(); return; } /* V4.33 - panel cuma buat akun siswa */
+  var p=el("panel-maskot"); if(!p) return;
+  while(p.firstChild) p.removeChild(p.firstChild);
+  var nama=namaSiswaPesan();
+  var sapaan=["Wita bangga sama "+nama+"! 💖","Semangat ya, "+nama+"! Wita temenin! 🐰","Halo "+nama+"! Ini kabar belajarmu hari ini ✨"];
+  var h=document.createElement("div"); h.className="pm-sapaan";
+  h.textContent=sapaan[Math.floor(Math.random()*sapaan.length)];
+  p.appendChild(h);
+  var hariIni=(typeof tanggalHariIniISO==="function")?tanggalHariIniISO():"";
+  var latihanHariIni=0;
+  try{ latihanHariIni=(typeof nilaiCache!=="undefined"?nilaiCache:[]).filter(function(x){
+    return samaSiswa(x)&&modeNilai(x)==="latihan"&&tanggalISOdariNilai(x)===hariIni; }).length; }catch(e){}
+  var streak=0; try{ streak=ambilBintang().streak||0; }catch(e){}
+  if(latihanHariIni>0){
+    p.appendChild(barisPanelMaskot("✅","Latihan hari ini beres!",
+      (streak>0?("Api mainmu "+streak+" hari berturut-turut 🔥"):"Hebat, target hari ini tercapai!"),true,null));
+  }else{
+    p.appendChild(barisPanelMaskot("🎯","Target hari ini: 1x latihan",
+      (streak>0?("Biar api "+streak+" harimu nggak padam 🔥"):"Yuk mulai, sebentar aja!"),false,
+      function(){ navKe("latihan"); }));
+  }
+  var grup={};
+  try{ (typeof nilaiCache!=="undefined"?nilaiCache:[]).forEach(function(x){
+    if(!samaSiswa(x)||modeNilai(x)!=="tes") return;
+    var v=(x.nilaiTotal!==undefined&&x.nilaiTotal!==null)?Number(x.nilaiTotal):Number(x.nilai);
+    if(isNaN(v)) return;
+    var sub=x.subbabJudul||x.subbab||"";
+    var kunci=(x.materi||"")+"|"+sub;
+    if(!grup[kunci]||v>grup[kunci].nilai) grup[kunci]={materi:x.materi||"",subbab:sub,nilai:v,mapel:x.mapel||"",kelas:x.kelas||""};
+  }); }catch(e){}
+  var terendah=null;
+  Object.keys(grup).forEach(function(k){ if(!terendah||grup[k].nilai<terendah.nilai) terendah=grup[k]; });
+  if(!terendah){
+    p.appendChild(barisPanelMaskot("📚","Belum ada nilai tes","Coba tes pertamamu yuk!",false,
+      function(){ navKe("tes"); }));
+  }else if(terendah.nilai>=85){
+    p.appendChild(barisPanelMaskot("🌟","Semua nilaimu udah bagus!",
+      "Nilai terendahmu "+Math.round(terendah.nilai)+", hebat banget!",true,null));
+  }else{
+    var label=terendah.materi+(terendah.subbab?(" • "+terendah.subbab):"");
+    p.appendChild(barisPanelMaskot("📚","Ulang yang ini yuk",
+      label+" • nilai "+Math.round(terendah.nilai),false,
+      (function(mt,sb,mp,kl){ return function(){ bukaLatihanMateriPanel(mt,sb,mp,kl); }; })(terendah.materi,terendah.subbab,terendah.mapel,terendah.kelas)));
+  }
+  var permata=0,harga=5;
+  try{ permata=hitungPermata(); }catch(e){}
+  try{ if(typeof HARGA_KUPON!=="undefined") harga=HARGA_KUPON; }catch(e){}
+  if(permata>=harga){
+    p.appendChild(barisPanelMaskot("💎","Permatamu cukup buat tukar kupon!",
+      permata+" permata • buka Toko Hadiah yuk",false,function(){ navKe("bintang"); setTimeout(function(){ var tw=el("toko-hadiah-wrap"); if(tw) tw.scrollIntoView({behavior:"smooth",block:"start"}); },120); }));
+  }else{
+    p.appendChild(barisPanelMaskot("💎","Kurang "+(harga-permata)+" permata lagi",
+      "Buat tukar kupon • sekarang "+permata+" 💎",false,function(){ navKe("bintang"); }));
+  }
+  var kb=el("kelinci-bubble"); if(kb) kb.style.display="none";
+  p.classList.add("buka");
+  try{
+    var btn=el("karakter-btn"), r=btn.getBoundingClientRect();
+    var pw=p.offsetWidth, ph=p.offsetHeight;
+    var kiri=Math.max(12,Math.min(r.right-pw,window.innerWidth-pw-12));
+    var atas=(r.top>ph+16)?(r.top-ph-8):(r.bottom+8);
+    atas=Math.max(12,Math.min(atas,window.innerHeight-ph-12));
+    p.style.left=kiri+"px"; p.style.top=atas+"px";
+  }catch(e){}
+}
+function klikKarakterPojok(){
+  if(window.__karakterDidrag){ window.__karakterDidrag=false; return; }
+  if(!halamanSiswaAktif()){ tutupPanelMaskot(); return; } /* V4.33 - di login/guru maskot nggak buka panel */
+  var kuis=el("page-kuis");
+  if(kuis&&!kuis.classList.contains("hidden")){ kelinciAcak(); return; }
+  var p=el("panel-maskot");
+  if(p&&p.classList.contains("buka")){ tutupPanelMaskot(); return; }
+  bukaPanelMaskot();
+}
+document.addEventListener("click",function(ev){
+  var p=el("panel-maskot");
+  if(!p||!p.classList.contains("buka")) return;
+  var t=ev.target;
+  if(t&&((t.closest&&t.closest("#panel-maskot"))||(t.closest&&t.closest("#karakter-btn")))) return;
+  tutupPanelMaskot();
+});
 function kunciPosisiKarakter(){ return "posisiKarakter_"+(kodeSiswaAktif||"UMUM")+"_"+(siswaNama||""); }
 function pulihkanPosisiKarakter(){
   try{
@@ -2719,6 +2855,7 @@ function pasangGeserKarakter(){
     target.addEventListener("contextmenu", function(e){ e.preventDefault(); return false; });
     var geser=null;
     function mulaiGeser(x, y){
+      try{tutupPanelMaskot();}catch(e){}
       var r=w.getBoundingClientRect();
       w.style.left=r.left+"px"; w.style.top=r.top+"px"; w.style.right="auto"; w.style.bottom="auto";
       geser={dx:x-r.left, dy:y-r.top, gerak:false, mulaiX:x, mulaiY:y, lebar:r.width};
@@ -2758,7 +2895,7 @@ function segarkanKarakterPojok(){
 }
 function kelinciNgomong(pesan){
   try{
-    var ps=el("page-siswa"); if(!ps||ps.classList.contains("hidden")) return; /* V4.31 - maskot hanya di akun siswa */
+    if(!halamanSiswaAktif()) return; /* V4.33 - maskot hanya di akun siswa, tapi boleh ngomong di Beranda/Tes/Hasil/Bintangku/Profil */
     var w=el("kelinci-wrap"); if(w) w.style.display="flex";
     /* V.56c - pesannya pakai NAMA AKUN yang login + nama karakter profil (bukan hardcode "Chaca"/"Kelinci") */
     var teks=String(pesan||"").replace(/Chaca/g, namaSiswaPesan()).replace(/Kelinci/g, namaKarakter()).replace(/🐰/g, avatarSiswa());
@@ -5075,7 +5212,22 @@ try{
   var btnMulai=null;
   var inp=el("login-nama"); if(inp){ inp.addEventListener("keydown", function(e){ if(e.key==="Enter") loginSiswa(); }); }
 }catch(e){ alert("Error: "+e.message); }
-</script><div id="popup-kartu" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;align-items:center;justify-content:center;padding:16px"><div class="card" style="max-width:360px;width:100%;text-align:center"><h2 id="popup-kartu-judul" style="font-size:20px"></h2><div id="popup-kartu-isi"></div><div style="height:12px"></div><button type="button" class="btn btn-green" onclick="tutupPopupKartu()">✅ Oke, Siap!</button></div></div><div id="kartu-unduh" style="position:fixed;left:-9999px;top:0;width:320px"><div id="ku-desain" class="kartu-desain emas" style="height:460px"><div class="kd-plak" style="font-size:13px">WITA'S LEARNING BY WITA GEMINI</div><div class="kd-avatar-wrap" style="width:96px;height:96px"><div id="ku-avatar" class="kd-avatar" style="font-size:64px">🦄</div></div><div id="ku-nama" class="kd-nama" style="font-size:18px"></div><div id="ku-materi" class="kd-materi" style="font-size:14px"></div><div class="kd-pembatas">─ ◆ ─</div><div class="kd-label" style="font-size:12px">NILAIKU</div><div id="ku-nilai" class="kd-nilai" style="font-size:76px"></div><div><span id="ku-tier" class="kd-tier" style="font-size:14px"></span></div><div style="margin-top:10px"><span class="pita" style="font-size:12px">✦ Belajar sambil bermain ✦</span></div></div></div><!-- V.56h - Geser maskot pakai listener WINDOW (tanpa setPointerCapture) -->
+</script><div id="popup-kartu" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;align-items:center;justify-content:center;padding:16px"><div class="card" style="max-width:360px;width:100%;text-align:center"><h2 id="popup-kartu-judul" style="font-size:20px"></h2><div id="popup-kartu-isi"></div><div style="height:12px"></div><button type="button" class="btn btn-green" onclick="tutupPopupKartu()">✅ Oke, Siap!</button></div></div><div id="kartu-unduh" style="position:fixed;left:-9999px;top:0;width:320px"><div id="ku-desain" class="kartu-desain emas" style="height:460px"><div class="kd-plak" style="font-size:13px">WITA'S LEARNING BY WITA GEMINI</div><div class="kd-avatar-wrap" style="width:96px;height:96px"><div id="ku-avatar" class="kd-avatar" style="font-size:64px">🦄</div></div><div id="ku-nama" class="kd-nama" style="font-size:18px"></div><div id="ku-materi" class="kd-materi" style="font-size:14px"></div><div class="kd-pembatas">─ ◆ ─</div><div class="kd-label" style="font-size:12px">NILAIKU</div><div id="ku-nilai" class="kd-nilai" style="font-size:76px"></div><div><span id="ku-tier" class="kd-tier" style="font-size:14px"></span></div><div style="margin-top:10px"><span class="pita" style="font-size:12px">✦ Belajar sambil bermain ✦</span></div></div></div><style>
+/* V4.33 - Panel Asisten Maskot */
+#panel-maskot{position:fixed;z-index:10001;width:min(320px,calc(100vw - 24px));background:linear-gradient(180deg,#fff7ed,#ffffff);border:2px solid #fdba74;border-radius:20px;box-shadow:0 16px 40px rgba(124,45,18,.28);padding:14px;font-family:'Fredoka','Baloo 2','Segoe UI',sans-serif;display:none;box-sizing:border-box}
+#panel-maskot.buka{display:block;animation:panelMaskotPop .22s ease}
+@keyframes panelMaskotPop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.pm-sapaan{font-weight:800;font-size:15.5px;color:#7c2d12;line-height:1.45}
+.pm-baris{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid #ffedd5;border-radius:14px;padding:10px 12px;margin-top:8px;cursor:pointer;font-family:inherit;box-sizing:border-box}
+.pm-baris:active{transform:scale(.98)}
+.pm-baris.aman{cursor:default;background:#f0fdf4;border-color:#bbf7d0}
+.pm-ikon{font-size:22px;flex:0 0 auto;line-height:1}
+.pm-judul{font-weight:800;font-size:14.5px;color:#7c2d12;line-height:1.35}
+.pm-sub{font-size:12.5px;color:#9a3412;opacity:.85;margin-top:1px;line-height:1.4}
+.pm-panah{margin-left:auto;color:#fb923c;font-weight:900;font-size:16px;flex:0 0 auto}
+</style>
+<div id="panel-maskot" role="dialog" aria-label="Panel asisten maskot"></div>
+<!-- V.56h - Geser maskot pakai listener WINDOW (tanpa setPointerCapture) -->
 <div id="kelinci-wrap" style="display:none;position:fixed;right:14px;bottom:76px;z-index:9999;flex-direction:column;align-items:flex-end;gap:6px;touch-action:none;-webkit-touch-callout:none">
   <div id="kelinci-bubble" style="display:none;max-width:230px;background:#fff7ed;border:2px solid #fb923c;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.55;color:#7c2d12;box-shadow:0 6px 18px rgba(0,0,0,.18)"></div>
   <button type="button" id="karakter-btn" onclick="klikKarakterPojok()" style="width:56px;height:56px;border-radius:50%;border:3px solid #fff;background:#fff7ed;font-size:30px;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none" title="Sapa temanmu!">🐱</button>
