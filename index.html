@@ -241,7 +241,64 @@ body.punya-nav .wrap{ padding-bottom:96px; }
 #page-materi-detail{padding-bottom:120px}
 #btn-simpan-soal{margin-bottom:12px}
 .v15-spacer-bawah{height:90px}
-</style><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script></head><body>
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><style>
+/* V4.25 - Tampilan depan Ikuti Tes (prototipe langit susu) */
+#siswa-tab-test{background:linear-gradient(180deg,#d9e9fd 0%,#eaf3fe 45%,#f4f9ff 100%);margin:-10px -10px 0;padding:20px 12px 26px;border-radius:0 0 30px 30px;min-height:calc(100dvh - 150px);box-sizing:border-box}
+#judul-ikuti{text-align:center;font-size:32px;font-weight:900;color:#2456b8;margin:4px 0 16px;letter-spacing:.2px}
+#kartu-ikuti{background:#fff;border-radius:28px;padding:26px 22px 24px;box-shadow:0 16px 38px rgba(37,99,235,.12);margin-bottom:0}
+.ikuti-langkah{margin-bottom:18px}
+.ikuti-langkah label{display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:16px;font-weight:800;color:#334155}
+.ikuti-nomor{width:30px;height:30px;border-radius:50%;background:#d7e0ec;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;flex:none;transition:background .2s}
+.ikuti-langkah.aktif label{color:#2456b8}
+.ikuti-langkah.aktif .ikuti-nomor{background:#3b6fd4}
+.ikuti-langkah.selesai .ikuti-nomor{background:#35b26f}
+.ikuti-langkah.terkunci label{color:#9aa7ba}
+.ikuti-select-wrap{position:relative}
+#kartu-ikuti .ikuti-select-wrap select{width:100%;height:58px;padding:0 62px 0 18px;border:2px solid #c9d9f4;border-radius:16px;background:#fff;font-size:16px;font-weight:700;color:#334155;appearance:none;-webkit-appearance:none;outline:none;box-sizing:border-box}
+#kartu-ikuti .ikuti-select-wrap select.terisi{background:#eef4ff;border-color:#3b6fd4;color:#2456b8}
+#kartu-ikuti .ikuti-select-wrap select:disabled{background:#f7f9fc;border-color:#e6ebf2;color:#c3ccd9}
+.ikuti-panah{position:absolute;right:11px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:#e3edfd;color:#3b6fd4;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.ikuti-panah::before{content:"";width:9px;height:9px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);border-radius:1px}
+.ikuti-langkah.selesai .ikuti-panah{background:#3b6fd4;color:#fff}
+.ikuti-langkah.terkunci .ikuti-panah{background:#eef1f6;color:#c0c9d6}
+#kartu-ikuti #info-materi-test{background:#f4f8ff;border:2px dashed #c9d9f4;border-radius:16px;padding:13px 16px;margin:2px 0 4px;font-size:14px;line-height:1.55;color:#5b6b82}
+#kartu-ikuti #info-materi-test.hint-pop{display:block!important}
+#kartu-ikuti #info-materi-test:empty{display:none!important}
+.ikuti-info-judul{font-weight:900;color:#2456b8;font-size:15px;margin-bottom:2px}
+.ikuti-pemisah{border-top:2px dashed #dbe5f2;margin:20px 0 6px}
+.ikuti-jumlah-baris{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0}
+.ikuti-jumlah-label label{margin:0;font-size:16px;font-weight:800;color:#26344a}
+.ikuti-tersedia{font-size:13px;color:#8a97ab;margin-top:3px}
+.ikuti-tersedia:empty{display:none}
+.ikuti-stepper{display:flex;align-items:center;gap:4px;border:2px solid #d7e3f5;border-radius:999px;padding:4px;background:#fff;flex:none}
+.ikuti-stepper button{width:42px;height:42px;border-radius:50%;border:none;font-size:22px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .12s,opacity .15s;touch-action:manipulation}
+.ikuti-stepper button:active{transform:scale(.9)}
+.ikuti-kurang{background:#fff;border:2px solid #dbe4f0!important;color:#7c8aa0}
+.ikuti-tambah{background:#3b6fd4;color:#fff}
+.ikuti-stepper button:disabled{opacity:.32;cursor:default}
+#kartu-ikuti .ikuti-stepper input{width:46px;padding:0;border:none;background:transparent;text-align:center;font-size:19px;font-weight:900;color:#2456b8;outline:none;-moz-appearance:textfield;appearance:textfield}
+#kartu-ikuti .ikuti-stepper input::-webkit-outer-spin-button,#kartu-ikuti .ikuti-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.ikuti-total{background:#fff6df;border:2px solid #f3dfae;border-radius:18px;padding:16px 18px 14px;margin-top:14px;text-align:center}
+.ikuti-total-judul{font-size:16px;font-weight:900;color:#8a5a12}
+.ikuti-total-bar{height:10px;border-radius:99px;background:#f0e2bd;margin:12px auto 10px;max-width:420px;overflow:hidden}
+.ikuti-total-isi{height:100%;border-radius:99px;background:#35b26f;transition:width .35s ease}
+.ikuti-total-pesan{font-size:14px;font-weight:700;color:#8a5a12}
+#kartu-ikuti .ikuti-mulai{margin-top:18px;border-radius:999px;padding:17px;font-size:18px;background:linear-gradient(90deg,#3b6fd4,#5b93e8);box-shadow:0 8px 20px rgba(59,111,212,.35)}
+#kartu-ikuti .ikuti-mulai:disabled{background:#b9c9e2;box-shadow:none;cursor:not-allowed}
+#nav-aplikasi button.active{background:#e3edfd;border-radius:16px}
+@media(max-width:420px){#kartu-ikuti{padding:22px 16px 20px}.ikuti-jumlah-label label{font-size:15px}.ikuti-stepper button{width:38px;height:38px}#kartu-ikuti .ikuti-stepper input{width:38px;font-size:17px}#judul-ikuti{font-size:28px}}
+</style><style>
+/* V4.26 - Warna box opsi PG setelah dijawab: benar hijau, salah merah lembut */
+#box-opsi .opt{transition:background .25s ease,border-color .25s ease}
+#box-opsi .opt.benar{background:#c9f2d4!important;border:2px solid #2fae62!important;color:#14532d!important;opacity:1}
+#box-opsi .opt.benar .huruf{background:#2fae62!important;color:#fff!important}
+#box-opsi .opt.salah{background:#fde7e7!important;border:2px solid #efa9a9!important;color:#8a3434!important;opacity:1}
+#box-opsi .opt.salah .huruf{background:#e59a9a!important;color:#fff!important}
+</style><style>
+/* V4.27 - Kotak pembahasan rata tengah dan full selebar area opsi */
+.box-pembahasan,.box-pembahasan div,.box-pembahasan p{text-align:center!important}
+#box-opsi .box-pembahasan{grid-column:1/-1;margin-top:0}
+</style></head><body>
 <div class="topbar"><div><h1>Wita's Learning <span style="font-size:11px;background:#16a34a;padding:2px 7px;border-radius:99px">ONLINE</span> <span id="label-versi" style="font-size:11px;background:#fff;color:#2563eb;padding:2px 7px;border-radius:99px;font-weight:900">V2.42</span></h1><p id="top-sub">📷 Instagram: @krisnagita97</p></div><img id="foto-profil-topbar" class="hidden" alt="Foto profil" title="Profilku" onclick="try{if(el('page-login')&&!el('page-login').classList.contains('hidden'))return;navKe('profil')}catch(e){}" style="width:44px;height:44px;object-fit:cover;border-radius:50%;border:2px solid #fff;cursor:pointer;flex:none;margin-left:auto"><button id="btn-segarkan" style="display:none;" type="button" onclick="segarkanAplikasi()" title="Muat ulang: ambil versi + data terbaru" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-right:8px">🔄 Segarkan</button><button id="btn-kirim-materi" style="display:none;" type="button" onclick="kirimMateriKeCloud()" title="Sesekali aja: kirim materi + soal dari perangkat ke Supabase" style="width:auto;padding:9px 12px;font-size:13px;background:#f59e0b;color:#fff;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-right:8px">☁️ Kirim Materi ke Cloud</button><span id="jejak-perubahan-guru" style="display:none;font-size:12px;font-weight:800;color:#fff;margin-right:8px;align-self:center"></span><button type="button" onclick="logout()" id="btn-logout" class="hidden" style="width:auto;padding:9px 12px;font-size:13px;background:#fff;color:#2563eb;border:none;border-radius:10px;font-weight:800;cursor:pointer">Keluar</button></div>
 <div class="wrap">
 <div id="js-status">Memuat...</div>
@@ -344,7 +401,7 @@ body.kunci-balita #balita-gembok{display:flex}
 <div id="siswa-tab-balita" class="hidden"><div class="card" style="background:linear-gradient(180deg,#fdf2f8,#eff6ff);border:2px solid #fbcfe8">
 <button type="button" id="balita-btn-games" class="btn btn-gray" style="padding:10px 16px;font-size:15px;margin-bottom:8px" onclick="navKe('games')">⬅️ Pilih Games Lain</button>
 <h2 id="balita-judul-luar" style="font-size:26px;text-align:center;margin:4px 0">🧸 ZONA BALITA</h2>
-<div id="balita-isi"></div></div></div><button type="button" id="balita-gembok" aria-label="Orang tua: tahan untuk keluar" title="Orang tua: tahan untuk keluar">🔒</button><div id="balita-keluar-overlay"><div id="balita-keluar-kartu" style="background:#fffdf7;border-radius:28px;padding:26px 22px;text-align:center;max-width:340px;width:100%;box-sizing:border-box;box-shadow:0 18px 44px rgba(61,52,40,.30);color:#3d3428;font-family:'Baloo 2','Fredoka','Comic Sans MS','Segoe UI',sans-serif"></div></div><div id="siswa-tab-test"><div class="card" id="kartu-ikuti"><button type="button" id="btn-balik-games" class="btn btn-gray hidden" style="padding:10px 16px;font-size:15px;margin-bottom:12px" onclick="navKe('games')">⬅️ Pilih Games Lain</button><h2 style="font-size:18px" id="judul-ikuti">📝 Ikuti Tes</h2><div id="banner-mode-tes" class="hidden" style="background:#fff7ed;border:2px solid #fdba74;border-radius:10px;padding:10px;font-weight:700;font-size:13px;margin:8px 0">🎮 Mode Latihan — nilainya DISIMPAN di Papan Nilai Latihan, bebas salah! Latihan sampai bisa ya! Tanpa kode, boleh ngulang berkali-kali.</div>
+<div id="balita-isi"></div></div></div><button type="button" id="balita-gembok" aria-label="Orang tua: tahan untuk keluar" title="Orang tua: tahan untuk keluar">🔒</button><div id="balita-keluar-overlay"><div id="balita-keluar-kartu" style="background:#fffdf7;border-radius:28px;padding:26px 22px;text-align:center;max-width:340px;width:100%;box-sizing:border-box;box-shadow:0 18px 44px rgba(61,52,40,.30);color:#3d3428;font-family:'Baloo 2','Fredoka','Comic Sans MS','Segoe UI',sans-serif"></div></div><div id="siswa-tab-test"><h2 id="judul-ikuti">📝 Ikuti Tes</h2><div class="card" id="kartu-ikuti"><button type="button" id="btn-balik-games" class="btn btn-gray hidden" style="padding:10px 16px;font-size:15px;margin-bottom:12px" onclick="navKe('games')">⬅️ Pilih Games Lain</button><div id="banner-mode-tes" class="hidden" style="background:#fff7ed;border:2px solid #fdba74;border-radius:10px;padding:10px;font-weight:700;font-size:13px;margin:8px 0">🎮 Mode Latihan — nilainya DISIMPAN di Papan Nilai Latihan, bebas salah! Latihan sampai bisa ya! Tanpa kode, boleh ngulang berkali-kali.</div>
 <div id="pilih-mode-latihan" class="hidden" style="margin:10px 0">
 <div style="font-weight:800;font-size:13px;margin-bottom:6px">🎮 Mau latihan dengan cara apa?</div>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
@@ -354,13 +411,17 @@ body.kunci-balita #balita-gembok{display:flex}
 </div>
 <p class="hint" style="margin:6px 0 0"></p>
 </div>
-<label>1. Pilih Kelas:</label><select id="siswa-test-kelas" onchange="isiMapelTestSiswa()"></select>
-<label>2. Pilih Mata Pelajaran:</label><select id="siswa-test-mapel" onchange="isiMateriTestDropdown()" disabled></select>
-<label>3. Pilih Materi Tes:</label><select id="siswa-materi-test" onchange="isiSubbabTestSiswa()" disabled></select>
-<label>4. Pilih Subbab:</label><select id="siswa-subbab-test" onchange="tampilkanInfoMateriTest()" disabled></select>
-<div id="info-materi-test" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;margin-top:10px;font-size:13px;line-height:1.6"></div>
-<div id="area-latihan-biasa"><label>Jumlah Soal Pilihan Ganda:</label><input type="number" id="siswa-jumlah-pg" min="0" max="1000" value="10" placeholder="Contoh: 10"><label>Jumlah Soal Esai:</label><input type="number" id="siswa-jumlah-esai" min="0" max="1000" value="0" placeholder="Contoh: 5"><label>Jumlah Soal Pasangkan:</label><input type="number" id="siswa-jumlah-pasangkan" min="0" max="1000" value="0" placeholder="Contoh: 2"><p class="hint" id="hint-jumlah-tes"></p>
-<button type="button" class="btn" onclick="mulaiKuisDariTabTest()" style="margin-top:18px">▶ Mulai Mengerjakan Soal</button></div>
+<div class="ikuti-langkah"><label for="siswa-test-kelas"><span class="ikuti-nomor">1</span>Pilih Kelas</label><div class="ikuti-select-wrap"><select id="siswa-test-kelas" onchange="isiMapelTestSiswa()"></select><span class="ikuti-panah"></span></div></div>
+<div class="ikuti-langkah"><label for="siswa-test-mapel"><span class="ikuti-nomor">2</span>Pilih Mata Pelajaran</label><div class="ikuti-select-wrap"><select id="siswa-test-mapel" onchange="isiMateriTestDropdown()" disabled></select><span class="ikuti-panah"></span></div></div>
+<div class="ikuti-langkah"><label for="siswa-materi-test"><span class="ikuti-nomor">3</span>Pilih Materi Tes</label><div class="ikuti-select-wrap"><select id="siswa-materi-test" onchange="isiSubbabTestSiswa()" disabled></select><span class="ikuti-panah"></span></div></div>
+<div class="ikuti-langkah"><label for="siswa-subbab-test"><span class="ikuti-nomor">4</span>Pilih Subbab</label><div class="ikuti-select-wrap"><select id="siswa-subbab-test" onchange="tampilkanInfoMateriTest()" disabled></select><span class="ikuti-panah"></span></div></div>
+<div id="info-materi-test" class="ikuti-info"></div>
+<div id="area-latihan-biasa"><div class="ikuti-pemisah"></div>
+<div class="ikuti-jumlah-baris"><div class="ikuti-jumlah-label"><label for="siswa-jumlah-pg"><span style="color:#94a3b8">○</span> Jumlah Soal Pilihan Ganda</label><div class="ikuti-tersedia" id="tersedia-pg"></div></div><div class="ikuti-stepper"><button type="button" class="ikuti-kurang" data-target="siswa-jumlah-pg" aria-label="Kurangi Jumlah Soal Pilihan Ganda">−</button><input type="number" id="siswa-jumlah-pg" min="0" max="1000" value="10" inputmode="numeric"><button type="button" class="ikuti-tambah" data-target="siswa-jumlah-pg" aria-label="Tambah Jumlah Soal Pilihan Ganda">+</button></div></div>
+<div class="ikuti-jumlah-baris"><div class="ikuti-jumlah-label"><label for="siswa-jumlah-esai">✏️ Jumlah Soal Esai</label><div class="ikuti-tersedia" id="tersedia-esai"></div></div><div class="ikuti-stepper"><button type="button" class="ikuti-kurang" data-target="siswa-jumlah-esai" aria-label="Kurangi Jumlah Soal Esai">−</button><input type="number" id="siswa-jumlah-esai" min="0" max="1000" value="0" inputmode="numeric"><button type="button" class="ikuti-tambah" data-target="siswa-jumlah-esai" aria-label="Tambah Jumlah Soal Esai">+</button></div></div>
+<div class="ikuti-jumlah-baris"><div class="ikuti-jumlah-label"><label for="siswa-jumlah-pasangkan">🧩 Jumlah Soal Pasangkan</label><div class="ikuti-tersedia" id="tersedia-pasangkan"></div></div><div class="ikuti-stepper"><button type="button" class="ikuti-kurang" data-target="siswa-jumlah-pasangkan" aria-label="Kurangi Jumlah Soal Pasangkan">−</button><input type="number" id="siswa-jumlah-pasangkan" min="0" max="1000" value="0" inputmode="numeric"><button type="button" class="ikuti-tambah" data-target="siswa-jumlah-pasangkan" aria-label="Tambah Jumlah Soal Pasangkan">+</button></div></div>
+<div class="ikuti-total"><div class="ikuti-total-judul" id="ikuti-total-judul">Total soal yang dipilih: 10 soal</div><div class="ikuti-total-bar"><div class="ikuti-total-isi" id="ikuti-total-isi" style="width:100%"></div></div><div class="ikuti-total-pesan" id="ikuti-total-pesan">Hebat! Tes ini bisa dapat kartu dan bintang ⭐</div></div><p class="hint" id="hint-jumlah-tes"></p>
+<button type="button" class="btn ikuti-mulai" id="btn-mulai-ikuti" onclick="mulaiKuisDariTabTest()" disabled>▶ Mulai Mengerjakan Soal</button></div>
 <p id="siswa-error" class="error"></p><div id="box-kartu-balik" class="hidden" style="background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:12px;margin-top:14px">
 <h3 style="font-size:15px;margin:0 0 6px">🎴 Kartu Balik (Memory Match)</h3>
 <p class="sub" id="kbalik-info" style="text-align:left;margin:0 0 8px"></p>
@@ -1499,13 +1560,13 @@ function tampilkanMateriSoal(){ tampilkanPanelSubbabSoal(); }
 function perbaruiKartuPWA(){ try{ var kartu=el("pwa-card"); if(!kartu) return; var sudahPasang=false; try{ sudahPasang = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || !!window.navigator.standalone; }catch(e){} kartu.style.display = sudahPasang ? "none" : ""; }catch(err){} }
 
 /* V2.42 Tema warna Tes/Latihan/Games secantik Duel */
-function temaHalamanIkuti(mode){var k=el("kartu-ikuti");if(!k)return;var tema={tes:["linear-gradient(135deg,#eff6ff,#f5f3ff)","#bfdbfe"],latihan:["linear-gradient(135deg,#fff7ed,#fdf2f8)","#fed7aa"],kb:["linear-gradient(135deg,#fffbeb,#fdf2f8)","#fde68a"],seret:["linear-gradient(135deg,#ecfdf5,#eff6ff)","#a7f3d0"]};var t=tema[mode]||tema.tes;k.style.background=t[0];k.style.border="2px solid "+t[1];var jd=el("judul-ikuti");if(jd){jd.style.textAlign="center";jd.style.fontSize="22px";}}
+function temaHalamanIkuti(mode){var k=el("kartu-ikuti");if(!k)return;var tema={tes:["#ffffff","transparent"],latihan:["linear-gradient(135deg,#fff7ed,#fdf2f8)","#fed7aa"],kb:["linear-gradient(135deg,#fffbeb,#fdf2f8)","#fde68a"],seret:["linear-gradient(135deg,#ecfdf5,#eff6ff)","#a7f3d0"]};var t=tema[mode]||tema.tes;k.style.background=t[0];k.style.border="2px solid "+t[1];var jd=el("judul-ikuti");if(jd){jd.style.textAlign="center";jd.style.fontSize=(mode==="tes"?"32px":"26px");jd.style.color=(mode==="tes"?"#2456b8":"");}}
 function tampilSiswaTab(tab){ hide("btn-balik-games"); hide("siswa-tab-duel"); hide("siswa-tab-game-umum"); hide("siswa-tab-pulau"); hide("siswa-tab-arena"); hide("siswa-tab-balita"); try{speechSynthesis.cancel()}catch(e){} if(window.arenaTimer){clearInterval(arenaTimer);arenaTimer=null;} var kn=el("kartu-nilai-siswa"); if(kn) kn.classList.toggle("hidden",tab!=="beranda"); if(tab==="beranda"){ modeTesAktif="beranda"; show("siswa-tab-beranda"); hide("siswa-tab-test"); hide("siswa-tab-materi"); hide("siswa-tab-games"); isiBeranda(); tampilkanTantanganHarian(); tampilkanPetaPetualangan(); tampilkanKoleksiKartu(); segarkanAvatar(); perbaruiKartuPWA(); } else if(tab==="latihan"){ modeTesAktif="latihan"; hide("siswa-tab-beranda"); show("siswa-tab-test"); hide("siswa-tab-materi"); hide("siswa-tab-games"); var bn=el("banner-mode-tes"); if(bn) bn.classList.remove("hidden"); var jd=el("judul-ikuti"); if(jd) jd.textContent="🎮 Ayo Latihan!"; temaHalamanIkuti("latihan"); try{ perbaruiPanelKartuBalik(); }catch(e){} } else if(tab==="test"){ modeTesAktif="tes"; hide("siswa-tab-beranda"); show("siswa-tab-test"); hide("siswa-tab-materi"); hide("siswa-tab-games"); var bn2=el("banner-mode-tes"); if(bn2) bn2.classList.add("hidden"); var jd2=el("judul-ikuti"); if(jd2) jd2.textContent="📝 Ikuti Tes"; temaHalamanIkuti("tes"); try{ perbaruiPanelKartuBalik(); }catch(e){} } else if(tab==="games"){ modeTesAktif="games"; hide("siswa-tab-beranda"); hide("siswa-tab-test"); hide("siswa-tab-materi"); show("siswa-tab-games"); try{duelIsiPilihanMateri();}catch(e){} } else { hide("siswa-tab-beranda"); hide("siswa-tab-test"); hide("siswa-tab-games"); show("siswa-tab-materi"); } window.scrollTo(0,0); }
 function isiKelasTestSiswa(){ var sel=el("siswa-test-kelas"); if(!sel) return; var cur=sel.value; sel.innerHTML=""; var o0=document.createElement("option"); o0.value=""; o0.textContent="-- Pilih Kelas dulu --"; sel.appendChild(o0); var list=daftarKelasUnik(); if(list.length===0) list=[siswaKelas||"4A"]; list.forEach(function(k){ var o=document.createElement("option"); o.value=k; o.textContent="Kelas "+k; sel.appendChild(o); }); if(siswaKelas&&list.indexOf(siswaKelas)>=0&&!cur) sel.value=siswaKelas; else if(cur && list.indexOf(cur)>=0) sel.value=cur; isiMapelTestSiswa(); }
 function isiMapelTestSiswa(){ var kelas=el("siswa-test-kelas").value; var sel=el("siswa-test-mapel"); if(!sel) return; var cur=sel.value; sel.innerHTML=""; /* V.56s - simpan pilihan Mapel dulu, biar tidak ke-reset tiap polling */ var o0=document.createElement("option"); o0.value=""; o0.textContent=kelas?"-- Pilih Mata Pelajaran --":"-- Pilih Kelas dulu --"; sel.appendChild(o0); sel.disabled=!kelas; if(!kelas){ el("siswa-materi-test").innerHTML=""; var om=document.createElement("option"); om.value=""; om.textContent="-- Pilih Mata Pelajaran dulu --"; el("siswa-materi-test").appendChild(om); el("siswa-materi-test").disabled=true; var bx=el("info-materi-test"); if(bx) bx.innerHTML=""; return; } var list=daftarMapelUnik(kelas); list.forEach(function(mp){ var o=document.createElement("option"); o.value=mp; o.textContent=mp; sel.appendChild(o); }); if(cur && list.indexOf(cur)>=0) sel.value=cur; /* V.56s - balikin pilihan Mapel kalau masih ada */ else if(list.length===1) sel.value=list[0]; isiMateriTestDropdown(); }
 function isiMateriTestDropdown(){ var kelas=el("siswa-test-kelas").value; var mapel=el("siswa-test-mapel").value; var sel=el("siswa-materi-test"); if(!sel) return; var cur=sel.value; sel.innerHTML=""; /* V.56s - simpan pilihan Materi dulu */ if(!mapel){ var o0=document.createElement("option"); o0.value=""; o0.textContent="-- Pilih Mata Pelajaran dulu --"; sel.appendChild(o0); sel.disabled=true; var bx=el("info-materi-test"); if(bx) bx.innerHTML=""; return; } sel.disabled=false; var list=materiCache.filter(function(m){ return (!kelas||String(m.kelas||"").toUpperCase()===String(kelas).toUpperCase())&&m.mapel===mapel; }); if(list.length===0){ var oE=document.createElement("option"); oE.value=""; oE.textContent="Belum ada materi tes untuk Kelas "+kelas+" • "+mapel; sel.appendChild(oE); var bx2=el("info-materi-test"); if(bx2) bx2.innerHTML="Belum ada materi tes untuk kelas & mapel ini."; return; } list.forEach(function(m){ var o=document.createElement("option"); o.value=m.id; o.textContent=m.judul; sel.appendChild(o); }); if(cur && list.some(function(m){return m.id===cur;})) sel.value=cur; /* V.56s - balikin pilihan Materi kalau masih ada */ isiSubbabTestSiswa(); }
 function isiSubbabTestSiswa(){ var id=el("siswa-materi-test").value; var m=materiCache.find(function(x){return x.id===id}); var sel=el("siswa-subbab-test"); if(!sel) return; var cur=sel.value; sel.innerHTML=""; /* V.56s - simpan pilihan Subbab dulu */ if(!m){ sel.disabled=true; return; } sel.disabled=false; (m.subbabs||[]).forEach(function(sb){ var o=document.createElement("option"); o.value=sb.id; o.textContent=sb.judul; sel.appendChild(o); }); if(cur && (m.subbabs||[]).some(function(sb){return sb.id===cur;})) sel.value=cur; /* V.56s - balikin pilihan Subbab kalau masih ada */ tampilkanInfoMateriTest(); }
-function tampilkanInfoMateriTest(){ var id=el("siswa-materi-test").value; var m=materiCache.find(function(x){return x.id===id}); var box=el("info-materi-test"); if(!m||!box) return; var sbId=el("siswa-subbab-test")?el("siswa-subbab-test").value:""; var daftarSoal=sbId?soalDiSubbab(m,sbId):(m.soal||[]); var pg=daftarSoal.filter(function(x){return jenisSoal(x)==="pg";}).length; var es=daftarSoal.filter(function(x){return jenisSoal(x)==="esai";}).length; var pa=daftarSoal.filter(function(x){return jenisSoal(x)==="pasangkan";}).length; var nJenis=(pg>0?1:0)+(es>0?1:0)+(pa>0?1:0); var jenisTes=nJenis>1?"Tes Kombinasi (campur)":(es>0?"Tes Esai":(pa>0?"Tes Pasangkan":"Tes Pilihan Ganda")); var sbInfo=getSubbab(m, sbId); box.style.display="block"; box.innerHTML="📖 Subbab: <b>"+(sbInfo?sbInfo.judul:"-")+"</b> • "+daftarSoal.length+" soal ("+pg+" PG + "+es+" Esai + "+pa+" Pasangkan) • "+jenisTes; try{ if(typeof modeTesAktif!=="undefined" && modeTesAktif==="tes"){ var sudahHariIni=cariTesHariIni(m.judul, sbInfo?sbInfo.judul:"", sbId); if(sudahHariIni){ var nSudah=(sudahHariIni.nilaiTotal!==undefined && sudahHariIni.nilaiTotal!==null ? sudahHariIni.nilaiTotal : sudahHariIni.nilai); var jSudah=""; try{ if(sudahHariIni.tanggal){ var pp=String(sudahHariIni.tanggal).split(" "); if(pp.length>1) jSudah=pp[1]; } }catch(e){} box.innerHTML+="<div style='margin-top:8px;background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;color:#92400e'>✅ Hari ini sudah tes ini • Nilai tadi: <b>"+(nSudah!==undefined && nSudah!==null ? nSudah : "-")+"</b>"+(jSudah?" (jam "+escapeHtml(jSudah)+")":"")+" — pilih tes materi lain dulu ya! Besok boleh coba lagi. 💪</div>"; } } }catch(e){} var inpPG=el("siswa-jumlah-pg"); var inpEs=el("siswa-jumlah-esai"); var inpPa=el("siswa-jumlah-pasangkan"); if(inpPG){ inpPG.max=pg; } if(inpEs){ inpEs.max=es; } if(inpPa){ inpPa.max=pa; } if(el("hint-jumlah-tes")){ el("hint-jumlah-tes").style.display="none"; el("hint-jumlah-tes").textContent=""; } try{ perbaruiPanelKartuBalik(); }catch(e){} }
+function tampilkanInfoMateriTest(){ var id=el("siswa-materi-test").value; var m=materiCache.find(function(x){return x.id===id}); var box=el("info-materi-test"); if(!m||!box) return; var sbId=el("siswa-subbab-test")?el("siswa-subbab-test").value:""; var daftarSoal=sbId?soalDiSubbab(m,sbId):(m.soal||[]); var pg=daftarSoal.filter(function(x){return jenisSoal(x)==="pg";}).length; var es=daftarSoal.filter(function(x){return jenisSoal(x)==="esai";}).length; var pa=daftarSoal.filter(function(x){return jenisSoal(x)==="pasangkan";}).length; var nJenis=(pg>0?1:0)+(es>0?1:0)+(pa>0?1:0); var jenisTes=nJenis>1?"Tes Kombinasi (campur)":(es>0?"Tes Esai":(pa>0?"Tes Pasangkan":"Tes Pilihan Ganda")); var sbInfo=getSubbab(m, sbId); box.style.display="block"; box.innerHTML="<div class='ikuti-info-judul'>ⓘ "+escapeHtml(m.judul||"")+" — "+escapeHtml(sbInfo?sbInfo.judul:"-")+"</div><div>Stok soal tersedia: "+pg+" pilihan ganda, "+es+" esai, "+pa+" pasangkan.</div>"; try{ if(typeof modeTesAktif!=="undefined" && modeTesAktif==="tes"){ var sudahHariIni=cariTesHariIni(m.judul, sbInfo?sbInfo.judul:"", sbId); if(sudahHariIni){ var nSudah=(sudahHariIni.nilaiTotal!==undefined && sudahHariIni.nilaiTotal!==null ? sudahHariIni.nilaiTotal : sudahHariIni.nilai); var jSudah=""; try{ if(sudahHariIni.tanggal){ var pp=String(sudahHariIni.tanggal).split(" "); if(pp.length>1) jSudah=pp[1]; } }catch(e){} box.innerHTML+="<div style='margin-top:8px;background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;color:#92400e'>✅ Hari ini sudah tes ini • Nilai tadi: <b>"+(nSudah!==undefined && nSudah!==null ? nSudah : "-")+"</b>"+(jSudah?" (jam "+escapeHtml(jSudah)+")":"")+" — pilih tes materi lain dulu ya! Besok boleh coba lagi. 💪</div>"; } } }catch(e){} var inpPG=el("siswa-jumlah-pg"); var inpEs=el("siswa-jumlah-esai"); var inpPa=el("siswa-jumlah-pasangkan"); if(inpPG){ inpPG.max=pg; } if(inpEs){ inpEs.max=es; } if(inpPa){ inpPa.max=pa; } if(el("hint-jumlah-tes")){ el("hint-jumlah-tes").style.display="none"; el("hint-jumlah-tes").textContent=""; } try{ perbaruiPanelKartuBalik(); }catch(e){} }
 function mulaiKuisDariTabTest(){ try{ var id=el("siswa-materi-test").value; subbabKuisId=el("siswa-subbab-test")?el("siswa-subbab-test").value:""; tesKuisId=null; var m=materiCache.find(function(x){return x.id===id}); if(!m||!subbabKuisId||soalDiSubbab(m,subbabKuisId).length===0){ el("siswa-error").textContent="Sub Bab ini belum ada soalnya."; el("siswa-error").style.display="block"; return; } var jPG=el("siswa-jumlah-pg")?parseInt(el("siswa-jumlah-pg").value,10):10; var jEs=el("siswa-jumlah-esai")?parseInt(el("siswa-jumlah-esai").value,10):0; var jPa=el("siswa-jumlah-pasangkan")?parseInt(el("siswa-jumlah-pasangkan").value,10):0; if(isNaN(jPG)) jPG=0; if(isNaN(jEs)) jEs=0; if(isNaN(jPa)) jPa=0; if(jPG<0) jPG=0; if(jEs<0) jEs=0; if(jPa<0) jPa=0; if(jPG===0 && jEs===0 && jPa===0){ el("siswa-error").textContent="Isi dulu: Jumlah PG, Esai, atau Pasangkan minimal 1. Contoh: PG 10 + Esai 0 + Pasangkan 0."; el("siswa-error").style.display="block"; return; } el("siswa-error").style.display="none"; if(el("siswa-materi")) el("siswa-materi").value=id; mulaiKuisDenganCampuran(jPG, jEs, jPa); }catch(e){ alert("Gagal mulai tes: "+e.message+"\nCoba refresh halaman, lalu pilih materi lagi."); } }
 function acakArray(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 /* V.22 - Anti-nyontek: acak urutan opsi A-D tiap siswa. Kunci ikut pindah bersama teksnya, jadi "nomor 3 = B" tidak berlaku lagi. Bank soal asli TIDAK diubah (disalin dulu). */
@@ -1894,7 +1955,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V4.24";
+var VERSI_APLIKASI="V4.27";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
@@ -6398,4 +6459,64 @@ function bacaTaruh(jenis,huruf,slot){
  if(hasil)bacaUcap(bacaEjaanHasil()+"!",{sinkronHasil:true});
  else bacaUcap(bacaEjaan(suku||huruf)+"!");}
 
+</script><script>
+/* V4.25 - Sinkron tampilan depan Ikuti Tes: langkah, stepper, total, tombol mulai */
+(function(){
+ function ambil(id){return document.getElementById(id);}
+ function angka(inp){var v=parseInt(inp&&inp.value,10);return isNaN(v)||v<0?0:v;}
+ function perbarui(){
+  var sels=[ambil("siswa-test-kelas"),ambil("siswa-test-mapel"),ambil("siswa-materi-test"),ambil("siswa-subbab-test")];
+  if(!sels[0])return;
+  var langkah=document.querySelectorAll("#kartu-ikuti .ikuti-langkah");
+  sels.forEach(function(sel,i){
+   var wrap=langkah[i];if(!sel||!wrap)return;
+   var selesai=!!sel.value, terkunci=sel.disabled&&!selesai;
+   wrap.classList.toggle("selesai",selesai);
+   wrap.classList.toggle("terkunci",terkunci);
+   wrap.classList.toggle("aktif",!selesai&&!terkunci);
+   sel.classList.toggle("terisi",selesai);
+   var nomor=wrap.querySelector(".ikuti-nomor");
+   if(nomor)nomor.textContent=selesai?"✓":String(i+1);
+  });
+  var stokDiketahui=!!(sels[3]&&sels[3].value);
+  var ids=["siswa-jumlah-pg","siswa-jumlah-esai","siswa-jumlah-pasangkan"];
+  var tersediaIds=["tersedia-pg","tersedia-esai","tersedia-pasangkan"];
+  var total=0;
+  ids.forEach(function(id,i){
+   var inp=ambil(id);if(!inp)return;
+   var maks=parseInt(inp.max,10);if(isNaN(maks))maks=1000;
+   if(stokDiketahui&&angka(inp)>maks&&document.activeElement!==inp)inp.value=maks;
+   total+=Math.min(angka(inp),stokDiketahui?maks:angka(inp));
+   var t=ambil(tersediaIds[i]);
+   if(t)t.textContent=stokDiketahui?("tersedia "+maks+" soal"):"";
+   var kurang=document.querySelector('.ikuti-kurang[data-target="'+id+'"]');
+   var tambah=document.querySelector('.ikuti-tambah[data-target="'+id+'"]');
+   if(kurang)kurang.disabled=angka(inp)<=0;
+   if(tambah)tambah.disabled=stokDiketahui&&angka(inp)>=maks;
+  });
+  var judul=ambil("ikuti-total-judul"),isi=ambil("ikuti-total-isi"),pesan=ambil("ikuti-total-pesan");
+  if(judul)judul.textContent="Total soal yang dipilih: "+total+" soal";
+  if(isi){isi.style.width=Math.min(total/10*100,100)+"%";isi.style.background=total>=10?"#35b26f":"#f2b544";}
+  var latihan=(typeof modeTesAktif!=="undefined"&&modeTesAktif==="latihan");
+  if(pesan)pesan.textContent=latihan?(total>0?"Latihan bebas, boleh ngulang berkali-kali 💪":"Pilih jumlah soalnya dulu ya"):(total>=10?"Hebat! Tes ini bisa dapat kartu dan bintang ⭐":"Kurang "+(10-total)+" soal lagi biar bisa dapat kartu dan bintang ⭐");
+  var btn=ambil("btn-mulai-ikuti");
+  if(btn)btn.disabled=!(sels.every(function(x){return x&&x.value;})&&total>0);
+ }
+ document.querySelectorAll("#kartu-ikuti .ikuti-kurang,#kartu-ikuti .ikuti-tambah").forEach(function(b){
+  b.addEventListener("click",function(){
+   var inp=ambil(b.getAttribute("data-target"));if(!inp)return;
+   var maks=parseInt(inp.max,10);if(isNaN(maks))maks=1000;
+   var sub=ambil("siswa-subbab-test");
+   var batas=(sub&&sub.value)?maks:1000;
+   var v=angka(inp)+(b.classList.contains("ikuti-tambah")?1:-1);
+   if(v<0)v=0;if(v>batas)v=batas;
+   inp.value=v;perbarui();
+  });
+ });
+ ["siswa-test-kelas","siswa-test-mapel","siswa-materi-test","siswa-subbab-test","siswa-jumlah-pg","siswa-jumlah-esai","siswa-jumlah-pasangkan"].forEach(function(id){
+  var e=ambil(id);if(e){e.addEventListener("change",function(){setTimeout(perbarui,30);});e.addEventListener("input",perbarui);}
+ });
+ perbarui();
+ setInterval(perbarui,700);
+})();
 </script></body></html>
