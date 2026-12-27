@@ -1894,7 +1894,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V4.23";
+var VERSI_APLIKASI="V4.24";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
@@ -5140,7 +5140,7 @@ var BALITA_DATA={
   {e:"☂️",id:"Payung",en:"Umbrella"},{e:"🥄",id:"Sendok",en:"Spoon"},
   {e:"🥛",id:"Gelas",en:"Glass"},{e:"🪥",id:"Sikat Gigi",en:"Toothbrush"},{e:"🧼",id:"Sabun",en:"Soap"},
   {e:"🏍️",id:"Motor",en:"Motorcycle"},{e:"🚌",id:"Bus",en:"Bus"},
-  {e:"🌙",id:"Bulan",en:"Moon"},{e:"⭐",id:"Bintang",en:"Star"},{e:"☁️",id:"Awan",en:"Cloud"}]},
+  {e:"🌙",id:"Bulan",en:"Moon"},{e:"⭐",id:"Bintang",en:"Star"},{e:"📖",id:"Buku",en:"Book"}]},
  huruf:{warna:"#f3a8c6",bg:"#fde3ee",ikon:"Aa",judul:{id:"Huruf A I U E O",en:"Letters A I U E O"},items:["A","I","U","E","O"].map(function(h){return{e:h,id:h,en:h}})},
  angka:{warna:"#9cc8ee",bg:"#e0eefb",ikon:"123",judul:{id:"Angka 1 sampai 10",en:"Numbers 1 to 10"},items:[
   {e:"1",id:"satu",en:"one"},{e:"2",id:"dua",en:"two"},{e:"3",id:"tiga",en:"three"},{e:"4",id:"empat",en:"four"},{e:"5",id:"lima",en:"five"},
@@ -5282,26 +5282,21 @@ function balitaLayar(h){var y=balita.tetapScroll?window.scrollY:0;balita.tetapSc
  el("balita-isi").innerHTML=h;window.scrollTo(0,y);}
 
 function balitaSetBahasa(lang){if(balita.lang===lang)return;balita.lang=lang;balita.ketukToken=(balita.ketukToken||0)+1;balitaPanaskanSuara();try{speechSynthesis.cancel();}catch(e){}balitaGambar();}
-function balitaMuatJumlah(){if(balita.jumlah)return balita.jumlah;
- var def={hewan:5,benda:5,huruf:5,angka:5,warna:5};
- try{var j=JSON.parse(localStorage.getItem("zona_balita_kosakata")||"null");if(j)for(var k in def)if(j[k])def[k]=j[k];}catch(e){}
- for(var k2 in def){var maks=BALITA_DATA[k2].items.length;def[k2]=Math.max(4,Math.min(maks,def[k2]));}
- balita.jumlah=def;return def;}
-function balitaItems(k){return BALITA_DATA[k].items.slice(0,balitaMuatJumlah()[k]);}
-function balitaSetJumlah(k,d){var j=balitaMuatJumlah();var maks=BALITA_DATA[k].items.length;
- j[k]=Math.max(4,Math.min(maks,j[k]+d));
- try{localStorage.setItem("zona_balita_kosakata",JSON.stringify(j));}catch(e){}
- balita.tetapScroll=true;balitaMenu();}
+function balitaMuatPilih(){if(balita.pilih)return balita.pilih; var kat=["hewan","benda","huruf","angka","warna"],def={},lama=null,baru=null; try{lama=JSON.parse(localStorage.getItem("zona_balita_kosakata")||"null");}catch(e){} try{baru=JSON.parse(localStorage.getItem("zona_balita_kosakata_pilih")||"null");}catch(e){} kat.forEach(function(k){var maks=BALITA_DATA[k].items.length,arr=null; if(baru&&Array.isArray(baru[k]))arr=baru[k].filter(function(i){return i>=0&&i<maks;}); if(!arr||!arr.length){var n=lama&&lama[k]?lama[k]:5;n=Math.max(4,Math.min(maks,n));arr=[];for(var i=0;i<n;i++)arr.push(i);} arr=arr.filter(function(v,i){return arr.indexOf(v)===i;}).sort(function(a,b){return a-b;}); for(var x=0;arr.length<Math.min(4,maks)&&x<maks;x++)if(arr.indexOf(x)<0)arr.push(x); arr.sort(function(a,b){return a-b;}); def[k]=arr;}); balita.pilih=def;return def;}
+function balitaSimpanPilih(){try{localStorage.setItem("zona_balita_kosakata_pilih",JSON.stringify(balita.pilih));var j={};for(var k in balita.pilih)j[k]=balita.pilih[k].length;localStorage.setItem("zona_balita_kosakata",JSON.stringify(j));}catch(e){}}
+function balitaItems(k){return balitaMuatPilih()[k].map(function(i){return BALITA_DATA[k].items[i];});}
+function balitaSetJumlah(k,d){var arr=balitaMuatPilih()[k],maks=BALITA_DATA[k].items.length; if(d>0){for(var i=0;i<maks;i++)if(arr.indexOf(i)<0){arr.push(i);break;}} else if(arr.length>4)arr.pop(); arr.sort(function(a,b){return a-b;}); balitaSimpanPilih();balita.tetapScroll=true;balitaMenu();}
+function balitaToggleItem(k,i){var arr=balitaMuatPilih()[k],pos=arr.indexOf(i); if(pos>=0){if(arr.length<=4)return;arr.splice(pos,1);}else arr.push(i); arr.sort(function(a,b){return a-b;}); balitaSimpanPilih();balita.tetapScroll=true;balitaMenu();}
 function balitaToggleAtur(){balita.atur=!balita.atur;balita.tetapScroll=true;balitaMenu();}
-function balitaPanelAtur(){var en=false,j=balitaMuatJumlah();
+function balitaPanelAtur(){var en=false,pilih=balitaMuatPilih();
  var gaya={hewan:["#fde8d7","#f08a4b"],benda:["#fdebd7","#e07b39"],huruf:["#e9e2fb","#9a7fe0"],angka:["#e0eefb","#4a90d9"],warna:["#fdf0c3","#e0a81c"]};
  var namaKat={hewan:en?"Animals":"Hewan",benda:en?"Things Around Me":"Benda di Sekitarku",huruf:en?"Letters A I U E O":"Huruf A I U E O",angka:en?"Numbers 1 to 10":"Angka 1 sampai 10",warna:en?"Colors":"Warna"};
  var satuan={hewan:en?"animals":"hewan",benda:en?"things":"benda",huruf:en?"letters":"huruf",angka:en?"numbers":"angka",warna:en?"colors":"warna"};
  var h='<div class="balita-panel-atur" style="background:#fff;border:3px solid #ddd2f5;border-radius:28px;padding:20px;margin-top:18px;text-align:left;box-shadow:0 5px 0 rgba(61,52,40,.08)">'+
  '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span style="font-size:27px;font-weight:800">⚙️ '+(en?"Set Vocabulary":"Atur Kosakata")+'</span>'+
  '<button type="button" onclick="balitaToggleAtur()" style="border:0;background:#f3eefc;border-radius:999px;padding:8px 18px;font-weight:800;font-size:15px;color:#6b5f8f;cursor:pointer;font-family:'+BALITA_FONT+'">'+(en?"Close":"Tutup")+'</button></div>'+
- '<div style="font-size:16px;font-weight:600;color:#7a6f61;margin-top:6px;line-height:1.45">'+(en?"Choose how many words are active in Learn and Quiz. The active ones are always the first ones in order.":"Tentukan berapa kosakata yang aktif di Materi dan Tes. Yang aktif selalu yang pertama sesuai urutan.")+'</div>';
- ["hewan","benda","huruf","angka","warna"].forEach(function(k){var c=BALITA_DATA[k],n=j[k],maks=c.items.length,g=gaya[k];
+ '<div style="font-size:16px;font-weight:600;color:#7a6f61;margin-top:6px;line-height:1.45">'+(en?"Choose how many words are active in Learn and Quiz. The active ones are always the first ones in order.":"Klik kosakata untuk memilih yang ditampilkan di Materi dan Tes. Minimal 4 yang aktif, tombol − dan + tetap bisa dipakai.")+'</div>';
+ ["hewan","benda","huruf","angka","warna"].forEach(function(k){var c=BALITA_DATA[k],n=pilih[k].length,maks=c.items.length,g=gaya[k];
   h+='<div style="background:'+g[0]+';border-radius:24px;padding:16px;margin-top:16px">'+
   '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">'+
   '<span style="background:#fff;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:'+(k==="huruf"?"24px":k==="angka"?"20px":"28px")+';font-weight:800;color:'+g[1]+';flex:none">'+c.ikon+'</span>'+
@@ -5311,12 +5306,12 @@ function balitaPanelAtur(){var en=false,j=balitaMuatJumlah();
   '<span style="font-size:32px;font-weight:800;min-width:38px;text-align:center">'+n+'</span>'+
   '<button type="button" onclick="balitaSetJumlah(\''+k+'\',1)" style="border:0;background:'+g[1]+';border-radius:50%;width:52px;height:52px;font-size:30px;font-weight:800;color:#fff;cursor:pointer;flex:none;opacity:'+(n>=maks?".45":"1")+'">+</button></div>'+
   '<div style="background:rgba(255,255,255,.75);border-radius:999px;height:12px;margin-top:14px;overflow:hidden"><div style="background:'+g[1]+';height:100%;border-radius:999px;width:'+Math.round(n/maks*100)+'%"></div></div>'+
-  '<div style="font-size:13px;font-weight:800;letter-spacing:.6px;color:#7a6f61;margin-top:14px">'+(en?"ACTIVE NOW:":"YANG AKTIF SEKARANG:")+'</div>'+
+  '<div style="font-size:13px;font-weight:800;letter-spacing:.6px;color:#7a6f61;margin-top:14px">'+(en?"ACTIVE NOW:":"KLIK UNTUK MEMILIH:")+'</div>'+
   '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">';
-  c.items.forEach(function(it,i){var aktif=i<n;
+  c.items.forEach(function(it,i){var aktif=pilih[k].indexOf(i)>=0;
    var isi=k==="warna"?('<span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:'+it.c+';vertical-align:-2px;margin-right:6px"></span>'+it.id):
      k==="huruf"?it.e:k==="angka"?(it.e+" "+it.id):(it.e+" "+it.id);
-   h+='<span style="border:2px solid '+(aktif?g[1]:"transparent")+';background:'+(aktif?"#fff":"rgba(255,255,255,.45)")+';border-radius:999px;padding:6px 14px;font-size:16px;font-weight:800;color:#3d3428;opacity:'+(aktif?"1":".38")+'">'+isi+'</span>';});
+   h+='<button type="button" aria-pressed="'+aktif+'" onclick="balitaToggleItem(\''+k+'\','+i+')" style="border:2px '+(aktif?"solid "+g[1]:"dashed #d8cbb8")+';background:'+(aktif?"#fff":"rgba(255,255,255,.45)")+';border-radius:999px;padding:6px 14px;font-size:16px;font-weight:800;color:#3d3428;opacity:'+(aktif?"1":".45")+';cursor:pointer;font-family:'+BALITA_FONT+'">'+isi+'</button>';});
   h+='</div></div>';});
  return h+'</div>';}
 function balitaMenu(){balitaBatalTes();balitaPanaskanSuara();var en=false;
@@ -5399,7 +5394,7 @@ function balitaMateri(){balitaPanaskanSuara();var d=BALITA_DATA[balita.kat];
  aktif.forEach(function(it,i){
   h+='<button type="button" class="balita-kartu" onpointerdown="balitaKetukMateri('+i+',this)" style="grid-column:span '+(banyak?1:(aktif.length>5?2:(i<3?2:3)))+';background:#fffefa;border:3px solid '+tepi[i%6]+';border-radius:26px;padding:22px 6px;min-height:clamp('+(banyak?"148px,21vh,205px":"168px,26vh,240px")+');box-shadow:0 4px 0 rgba(61,52,40,.07);cursor:pointer;font-family:'+BALITA_FONT+';color:#3d3428;display:flex;flex-direction:column;align-items:center;justify-content:center">'+balitaIsiKartu(it,true)+'</button>';});
  balitaLayar(h+'</div>'+balitaToggleBawah());}
-function balitaKetukMateri(i,btn){var it=BALITA_DATA[balita.kat].items[i];
+function balitaKetukMateri(i,btn){var it=balitaItems(balita.kat)[i];
  balita.ketukToken=(balita.ketukToken||0)+1;var token=balita.ketukToken;
  if(balita.lang==="bi"){var urutan=(balita.kat==="angka"||balita.kat==="huruf")?["id","en"]:["en","id"];
   balitaUcapCampurE(balitaNamaItem(it,urutan[0])+"!",function(){
