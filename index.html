@@ -635,7 +635,7 @@ body:has(#page-login:not(.hidden)) .topbar{background:linear-gradient(100deg,#43
 </head><body>
 <div class="topbar">
 <div class="tb-logo" aria-hidden="true"><span class="tb-buku">📖</span><span class="tb-bintang">⭐</span></div>
-<div class="tb-teks"><h1>Wita's Learning <span class="tb-online">ONLINE</span> <span id="label-versi" class="tb-versi">V4.41</span></h1><p id="top-sub">📷 Instagram: @krisnagita97</p><span id="jejak-perubahan-guru" style="display:none"></span></div>
+<div class="tb-teks"><h1>Wita's Learning <span class="tb-online">ONLINE</span> <span id="label-versi" class="tb-versi">V4.42</span></h1><p id="top-sub">📷 Instagram: @krisnagita97</p><span id="jejak-perubahan-guru" style="display:none"></span></div>
 <img id="foto-profil-topbar" class="hidden" alt="Foto profil" title="Profilku" onclick="try{if(el('page-login')&&!el('page-login').classList.contains('hidden'))return;navKe('profil')}catch(e){}">
 <button id="btn-segarkan" style="display:none" type="button" class="tb-btn" onclick="segarkanAplikasi()" title="Muat ulang: ambil versi + data terbaru">🔄 Segarkan</button>
 <button id="btn-kirim-materi" style="display:none" type="button" class="tb-btn" onclick="kirimMateriKeCloud()" title="Sesekali aja: kirim materi + soal dari perangkat ke Supabase">☁️ Kirim Materi ke Cloud</button>
@@ -1116,6 +1116,29 @@ function supaSnapshot(tabel, rows){
   });
   return {empty: docs.length === 0, docs: docs, forEach: function(fn){ docs.forEach(fn); }};
 }
+
+/* V4.42 OFFLINE: antrean nilai saja. Soal/materi tetap hanya ditarik saat tombol cloud/Upgrade diklik. */
+var ANTREAN_NILAI_KEY="wita_antrean_nilai_v442";
+function antreanNilaiAmbil(){ try{ var a=JSON.parse(localStorage.getItem(ANTREAN_NILAI_KEY)||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+function antreanNilaiSimpan(a){ try{ localStorage.setItem(ANTREAN_NILAI_KEY,JSON.stringify(a)); }catch(e){} }
+function antreanNilaiTambah(baris){ var a=antreanNilaiAmbil(); if(!a.some(function(x){return String(x.id)===String(baris.id);})){ a.push(baris); antreanNilaiSimpan(a); } }
+var __antreanNilaiJalan=false;
+async function antreanNilaiKirim(){
+  if(__antreanNilaiJalan || !navigator.onLine) return;
+  var a=antreanNilaiAmbil(); if(!a.length) return;
+  __antreanNilaiJalan=true;
+  try{
+    while(a.length){
+      var baris=a[0];
+      var res=await fetch(SUPABASE_URL+"/rest/v1/nilai?on_conflict=id",{method:"POST",headers:supaHeaders("return=minimal,resolution=merge-duplicates"),body:JSON.stringify(baris)});
+      if(!res.ok) break;
+      a.shift(); antreanNilaiSimpan(a);
+    }
+  }catch(e){} finally{ __antreanNilaiJalan=false; }
+}
+window.addEventListener("online",function(){ antreanNilaiKirim(); });
+document.addEventListener("visibilitychange",function(){ if(!document.hidden) antreanNilaiKirim(); });
+setTimeout(function(){ antreanNilaiKirim(); },1500);
 function supaKoleksi(nama){
   var q = {__nama: nama, __order: null, __limit: null};
   q.orderBy = function(f, dir){ q.__order = {f: f, dir: dir || "asc"}; return q; };
@@ -1145,10 +1168,16 @@ function supaKoleksi(nama){
   q.add = async function(data){
     var baris = dokumenKeSupa(nama, data);
     { baris.id = data.id || (typeof uid === "function" ? uid() : ("id_" + Date.now() + "_" + Math.floor(Math.random()*1e6))); }
-    var res = await fetch(SUPABASE_URL + "/rest/v1/" + nama, {method: "POST", headers: supaHeaders("return=representation"), body: JSON.stringify(baris)});
-    if(!res.ok){ var _pesan=""; try{ _pesan=await res.text(); }catch(e){} throw new Error("Supabase " + nama + " menjawab " + res.status + (_pesan ? " - " + _pesan.slice(0,300) : "")); }
-    var arr = await res.json();
-    return {id: String((arr && arr[0] && arr[0].id !== undefined) ? arr[0].id : baris.id)};
+    if(nama==="nilai" && !navigator.onLine){ antreanNilaiTambah(baris); return {id: String(baris.id)}; }
+    try{
+      var res = await fetch(SUPABASE_URL + "/rest/v1/" + nama, {method: "POST", headers: supaHeaders("return=representation"), body: JSON.stringify(baris)});
+      if(!res.ok){ var _pesan=""; try{ _pesan=await res.text(); }catch(e){} throw new Error("Supabase " + nama + " menjawab " + res.status + (_pesan ? " - " + _pesan.slice(0,300) : "")); }
+      var arr = await res.json();
+      return {id: String((arr && arr[0] && arr[0].id !== undefined) ? arr[0].id : baris.id)};
+    }catch(e){
+      if(nama==="nilai"){ antreanNilaiTambah(baris); return {id: String(baris.id)}; }
+      throw e;
+    }
   };
   q.doc = function(id){
     return {
@@ -2397,7 +2426,7 @@ function tambahBintang(n){ if(!n) return ambilBintang(); var d=ambilBintang(); d
 
 /* ================= V.55 - MODE DUOLINGO: Api Main, Permata, Kelinci ================= */
 /* V.55 - LABEL VERSI: 1 tempat aja! Tiap upgrade, cukup ganti angka di sini -> badge + tab browser ikut berubah */
-var VERSI_APLIKASI="V4.41";
+var VERSI_APLIKASI="V4.42";
 /* V.56i/V.56j - SAMAKAN SISWA tanpa peduli huruf besar/kecil + spasi.
    Dulu: nama dibandingkan harus PERSIS. Kalau nilai tersimpan atas nama "Chaca"
    tapi login ketik "chaca", Beranda + Profil + Nilai bilang "Belum ada tes" padahal udah tes.
